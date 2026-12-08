@@ -1,6 +1,6 @@
 /* Field Book service worker: keeps the app AND downloaded multi-GB job files
    working seamlessly with no signal via OPFS + IndexedDB chunks (206 Range). */
-const V = 'fb-shell-v10';
+const V = 'fb-shell-v11';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const RUNTIME = 'fb-runtime-v1';
