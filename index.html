@@ -294,6 +294,45 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:700
 .packrow.on .packtitle{color:var(--muted);text-decoration:line-through;text-decoration-color:#0004}
 .packspec{font-size:14px;color:var(--ink);margin-top:4px;line-height:1.35}
 .packwhy{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35;background:#F8FAFC;border-left:3px solid var(--amber);padding:4px 8px;border-radius:0 6px 6px 0}
+.jobwrap{display:flex;flex-direction:column}
+.jobwrap .tag{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0}
+.jobdl{background:#F4F8FA;border:1.5px solid #D5E2EA;border-top:1px dashed #CBD9E4;border-radius:0 0 var(--radius) var(--radius);padding:12px 16px;box-shadow:0 2px 0 var(--steel2),0 12px 24px -10px rgba(13,34,56,.12)}
+.jobdl.saved{background:#EFFAF3;border-color:#B4E2C6}
+.jobdl.upd{background:#FFF8E6;border-color:#F2D27A}
+.dlhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dlstat{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px}
+.jobdl.saved .dlstat{color:var(--green)}
+.jobdl.upd .dlstat{color:#8A5300}
+.dlstat small{font-weight:600;color:var(--muted)}
+.dlbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dlbtn{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:0;font:700 15px var(--cond);letter-spacing:.03em;background:var(--teal);color:#fff;box-shadow:0 3px 0 #0B7A74;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.dlbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0B7A74}
+.dlbtn.ghost{background:#fff;color:var(--navy);border:1.5px solid #C8D6E2;box-shadow:0 2px 0 #C8D6E2}
+.dlbtn.amber{background:var(--amber);color:var(--navy);box-shadow:0 3px 0 #B97F00}
+.dlbtn.danger{background:#fff;color:var(--red);border:1.5px solid #F0C2C0;box-shadow:none;flex:0 0 auto;font-size:14px}
+.dlbar{height:8px;background:#DCE7EE;border-radius:99px;overflow:hidden;margin-top:9px}
+.dlbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .2s ease;border-radius:99px}
+.offfiles{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.offfile{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid #DDE7EE;background:#fff;cursor:pointer;font:inherit;color:var(--navy);text-decoration:none}
+.offfile:active{background:#F1F7FA}
+.offfile .fic{width:38px;height:38px;border-radius:10px;background:#E3F5F3;color:var(--teal);display:grid;place-items:center;font-size:19px;flex:none}
+.offfile.ready .fic{background:#E2F3E8;color:var(--green)}
+.offfile .ftxt{flex:1;min-width:0}
+.offfile .ftxt b{display:block;font-size:15px;line-height:1.25}
+.offfile .ftxt small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.3}
+.offpill{font:700 11px var(--cond);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#EEF3F7;color:var(--muted);flex:none}
+.offpill.ok{background:#E2F3E8;color:var(--green)}
+.offpill.warn{background:#FFF4D6;color:#7C4D00}
+.fview{position:fixed;inset:0;z-index:95;background:#0B1929;display:flex;flex-direction:column}
+.fvhdr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff22}
+.fvhdr .fvtit{flex:1;min-width:0;font:700 16px var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fvhdr .fvact{display:flex;gap:8px;align-items:center}
+.fvhdr button,.fvhdr a{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid #ffffff30;background:#ffffff18;color:#fff;font:700 14px var(--body);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.fvbody{flex:1;display:flex;flex-direction:column;background:#000;overflow:hidden}
+.fvbody iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
+.fvbody video{flex:1;width:100%;height:100%;max-height:100%;background:#000}
+.fvfoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy);color:#cfdbe6;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff22}
+.fvfoot a,.fvfoot button{padding:8px 14px;border-radius:10px;border:0;background:var(--teal);color:#fff;font:700 14px var(--cond);text-decoration:none;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -318,8 +357,11 @@ const TAGM={COPY:'Take a photo or write it down',EXTRACT:'Remove or disconnect s
 let DB={models:[],jobs:[],trouble:[],reports:[],uploads:[]},dir='fwd',lastH='';
 function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;$('#toastbox').append(el);setTimeout(()=>el.remove(),2400)}
 function burst(x,y){const cs=['#10A39A','#F2A900','#1E8A4C','#7FE0D6'];for(let i=0;i<14;i++){const b=document.createElement('i');b.className='burst';const a=Math.random()*Math.PI*2,d=40+Math.random()*60;b.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%4]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*360}deg`;document.body.append(b);setTimeout(()=>b.remove(),1000)}}
-/* ---------- no signal: saved copy of the data, photos and unsent saves (IndexedDB on this phone) ---------- */
-const IDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no IndexedDB'));const r=indexedDB.open('fieldbook',1);r.onupgradeneeded=()=>{const d=r.result;['kv','photos'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)});if(!d.objectStoreNames.contains('outbox'))d.createObjectStore('outbox',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+/* ---------- no signal: saved copy of the data, photos, offline files and unsent saves ---------- */
+const FILES_FN=SB_URL+'/functions/v1/fb-files';
+const CHUNK_SZ=4*1024*1024;
+const RT_CACHE='fb-runtime-v1';
+const IDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no IndexedDB'));const r=indexedDB.open('fieldbook',2);r.onupgradeneeded=()=>{const d=r.result;['kv','photos','files','file_chunks'].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s)});if(!d.objectStoreNames.contains('outbox'))d.createObjectStore('outbox',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
  const run=(s,mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction(s,mode),q=fn(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)}));
  return{get:(s,k)=>run(s,'readonly',o=>o.get(k)).catch(()=>undefined),put:(s,k,v)=>run(s,'readwrite',o=>k==null?o.put(v):o.put(v,k)).then(()=>true,()=>false),del:(s,k)=>run(s,'readwrite',o=>o.delete(k)).catch(()=>undefined),all:s=>run(s,'readonly',o=>o.getAll()).then(x=>x||[],()=>[]),keys:s=>run(s,'readonly',o=>o.getAllKeys()).then(x=>x||[],()=>[])}})();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -328,15 +370,135 @@ const isAuth=e=>/Signed out/i.test((e&&e.message)||'');
 const isNet=e=>!navigator.onLine||/fetch|network|timeout|load failed|offline|connection|abort|not defined|createClient/i.test((e&&e.message)||String(e||''));
 const QMSG='No signal: saved on this phone. It sends by itself later.';
 const NET={at:0,from:'',busy:false,last:0,saved:new Set(),out:0,pf:false,fl:false,pending:false};
-function setDB(data){DB={models:data.models||[],jobs:data.jobs||[],trouble:data.trouble||[],reports:data.reports||[],uploads:data.uploads||[]}}
+const PINNED={},FILES=new Map(),DL=new Map();
+let EST=null;
+const fmtBytes=b=>b>=1e9?(b/1e9).toFixed(2)+' GB':b>=1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round((b||0)/1024))+' KB';
+const safeOpfs=k=>'fb_'+String(k).replace(/[^a-zA-Z0-9._-]/g,'_').slice(-110);
+const offUrl=(k,n)=>`offline-file/${encodeURIComponent(k)}/${encodeURIComponent(n||'file')}`;
+function setDB(data){
+ const jobs=[...(data.jobs||[])],models=[...(data.models||[])],ji=new Set(jobs.map(x=>x.id)),mi=new Set(models.map(x=>x.id));
+ Object.values(PINNED).forEach(e=>{const s=e&&e.snapshot;if(s&&s.job&&!ji.has(s.job.id)){jobs.push(s.job);ji.add(s.job.id)}if(s&&s.model&&!mi.has(s.model.id)){models.push(s.model);mi.add(s.model.id)}});
+ DB={models,jobs,trouble:data.trouble||[],reports:data.reports||[],uploads:data.uploads||[]};
+}
 function saveCopy(){return IDB.put('kv','data',{at:NET.at||Date.now(),data:DB})}
 async function load(){let r;try{r=await within(api.rpc('fb_data',{tok:TOK()}),12000)}catch(e){r={error:e}}
  if(!r.error){setDB(r.data);NET.at=Date.now();NET.from='live';await saveCopy();return true}
  if(isAuth(r.error))throw r.error;
  const c=await IDB.get('kv','data');if(!c)throw r.error;setDB(c.data);NET.at=c.at;NET.from='saved';return false}
 const addDays=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('en-CA')};
-/* photos kept on the phone: every job from 2 days ago onward */
-function keepIds(){const from=addDays(today(),-2),s=new Set();DB.jobs.filter(j=>j.job_date>=from).forEach(j=>(j.dbphotos||[]).forEach(p=>s.add(p.id)));return s}
+function keepIds(){const from=addDays(today(),-2),s=new Set();DB.jobs.filter(j=>j.job_date>=from||PINNED[j.id]).forEach(j=>(j.dbphotos||[]).forEach(p=>s.add(p.id)));return s}
+async function refEst(){try{if(navigator.storage&&navigator.storage.estimate)EST=await navigator.storage.estimate()}catch(e){}}
+async function signPaths(paths){
+ if(!paths.length)return{};
+ if(window.__FB_MOCK&&window.__FB_MOCK.signFiles)return window.__FB_MOCK.signFiles(paths);
+ const res=await within(fetch(FILES_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({tok:TOK(),action:'sign',paths})}),30000);
+ const js=await res.json().catch(()=>({}));if(!res.ok)throw new Error(js.error||'HTTP '+res.status);return js.urls||{};
+}
+async function writeChunksIdb(key,parts,mime,totExp,sig,onB){
+ const old=FILES.get(key);if(old&&old.storage==='chunks'&&old.chunkCount)for(let i=0;i<old.chunkCount;i++)await IDB.del('file_chunks',`${key}#${i}`);
+ let pend=new Uint8Array(CHUNK_SZ),fill=0,cc=0,wr=0;
+ const flushC=async len=>{const sl=len===pend.byteLength?pend:pend.slice(0,len);if(!await IDB.put('file_chunks',`${key}#${cc}`,sl))throw new Error('Phone storage full');cc++;pend=new Uint8Array(CHUNK_SZ);fill=0};
+ for(const pt of parts){
+  const resp=await fetch(pt.url,{signal:sig});if(!resp.ok)throw new Error(`HTTP ${resp.status} downloading ${key}`);
+  const rdr=resp.body?resp.body.getReader():null;
+  if(!rdr){const arr=new Uint8Array(await resp.arrayBuffer());let o=0;while(o<arr.byteLength){const tk=Math.min(CHUNK_SZ-fill,arr.byteLength-o);pend.set(arr.subarray(o,o+tk),fill);fill+=tk;o+=tk;wr+=tk;onB(tk);if(fill===CHUNK_SZ)await flushC(CHUNK_SZ)}continue}
+  while(true){const{value,done}=await rdr.read();if(done)break;let o=0;while(o<value.byteLength){const tk=Math.min(CHUNK_SZ-fill,value.byteLength-o);pend.set(value.subarray(o,o+tk),fill);fill+=tk;o+=tk;wr+=tk;onB(tk);if(fill===CHUNK_SZ)await flushC(CHUNK_SZ)}}
+ }
+ if(fill>0||cc===0)await flushC(fill);
+ return{key,mime,size:wr||totExp,storage:'chunks',chunkSize:CHUNK_SZ,chunkCount:cc};
+}
+async function saveStreamFile(it,signed,sig,onB){
+ const parts=it.parts&&it.parts.length?it.parts.map(p=>({url:signed[p.storage_path]||p.url,size:p.size||0})):[{url:(it.storage_path&&signed[it.storage_path])||it.url,size:it.size||0}];
+ if(parts.some(p=>!p.url))throw new Error('Missing URL for '+it.name);
+ const mime=it.mime||'application/octet-stream',key=it.key;
+ let meta=null;
+ if(navigator.storage&&navigator.storage.getDirectory&&!window.__FB_FORCE_IDB_CHUNKS){
+  try{
+   const root=await navigator.storage.getDirectory(),on=safeOpfs(key),fh=await root.getFileHandle(on,{create:true});
+   if(fh.createWritable){
+    const w=await fh.createWritable();let wr=0;
+    try{
+     for(const pt of parts){
+      const resp=await fetch(pt.url,{signal:sig});if(!resp.ok)throw new Error(`HTTP ${resp.status} downloading ${it.name}`);
+      if(resp.body&&resp.body.getReader){const rd=resp.body.getReader();while(true){const{value,done}=await rd.read();if(done)break;await w.write(value);wr+=value.byteLength;onB(value.byteLength)}}
+      else{const buf=new Uint8Array(await resp.arrayBuffer());await w.write(buf);wr+=buf.byteLength;onB(buf.byteLength)}
+     }
+     await w.close();meta={key,mime,size:wr||it.size||0,storage:'opfs',opfsName:on};
+    }catch(e){try{await w.abort()}catch(_){}throw e}
+   }
+  }catch(e){if(e&&e.name==='AbortError')throw e;meta=null}
+ }
+ if(!meta)meta=await writeChunksIdb(key,parts,mime,it.size||0,sig,onB);
+ const full=Object.assign({},meta,{name:it.name,ver:it.ver||'1',at:Date.now()});
+ if(!await IDB.put('files',key,full))throw new Error('Failed saving metadata');
+ FILES.set(key,full);return full;
+}
+async function rmOfflineFile(key){
+ const m=FILES.get(key)||(await IDB.get('files',key));if(!m)return;
+ if(m.storage==='opfs'&&navigator.storage&&navigator.storage.getDirectory){try{await (await navigator.storage.getDirectory()).removeEntry(m.opfsName)}catch(e){}}
+ else if(m.storage==='chunks'&&m.chunkCount)for(let i=0;i<m.chunkCount;i++)await IDB.del('file_chunks',`${key}#${i}`);
+ await IDB.del('files',key);FILES.delete(key);
+}
+function jobAssets(j){
+ if(!j)return[];
+ const seen=new Set(),out=[],push=(raw,isM)=>{
+  if(!raw||(!raw.storage_path&&!raw.url&&!raw.gdrive_id))return;
+  const k=raw.storage_path||(raw.gdrive_id?'gd:'+raw.gdrive_id:'');if(!k||seen.has(k))return;seen.add(k);
+  out.push({id:raw.id||k,key:k,name:raw.name||(raw.storage_path?raw.storage_path.split('/').pop():(raw.title||'file').replace(/[^\w.-]+/g,'_')+'.pdf'),title:raw.title||raw.name||'File',sub:raw.sub||(isM?'Official manufacturer manual (PDF)':''),kind:isM?'manual':(raw.kind||'pdf'),mime:raw.mime||(/\.html?$/i.test(raw.storage_path||'')?'text/html':/\.mp4$/i.test(raw.storage_path||'')?'video/mp4':'application/pdf'),size:raw.size||0,storage_path:raw.storage_path||null,parts:raw.parts||null,is_primary_pdf:!!raw.is_primary_pdf,ver:raw.ver||'1'});
+ };
+ (j.files||[]).forEach(x=>push(x,false));
+ const m=model(j.model_id);if(m)(m.manuals||[]).forEach(x=>push(x,true));
+ return out;
+}
+function jVer(j){const m=model(j.model_id);return[j.updated_at||'',(j.steps||[]).length,(j.pack||[]).length,(j.dbphotos||[]).length,(j.videos||[]).length,JSON.stringify(j.files||[]),JSON.stringify((m&&m.manuals)||[])].join('|')}
+function jOffMeta(j){
+ const items=jobAssets(j),fBytes=items.reduce((a,x)=>a+(x.size||0),0),pids=(j.dbphotos||[]).map(p=>p.id),mp=pids.filter(id=>!NET.saved.has(id));
+ const nf=items.filter(it=>{const m=FILES.get(it.key);return!m||(it.ver&&m.ver!==it.ver)||(it.size&&m.size!==it.size)});
+ const pin=PINNED[j.id],all=!!pin&&mp.length===0&&nf.length===0,upd=!!pin&&(pin.ver!==jVer(j)||mp.length>0||nf.length>0);
+ return{items,totalBytes:fBytes+pids.length*195000,fBytes,photoIds:pids,missingPhotos:mp,needFiles:nf,pinned:pin,allSaved:all,updateReady:upd,dl:DL.get(j.id)||null};
+}
+async function cacheUrls(urls){
+ if(!urls.length||!window.caches)return;
+ try{const c=await caches.open(RT_CACHE);await Promise.all(urls.map(async u=>{try{if(await c.match(u))return;const r=await fetch(u,{mode:'cors'}).catch(()=>fetch(u,{mode:'no-cors'}));if(r&&(r.ok||r.type==='opaque'))await c.put(u,r)}catch(_){}}))}catch(_){}
+}
+function updJobDlUi(id){const j=job(id);if(!j)return;$$(`[data-jobdl="${id}"]`).forEach(el=>{el.outerHTML=el.dataset.full==='1'?offFilesCard(j):jobDlBar(j)});wireDl()}
+async function dlJob(id,force){
+ if(DL.has(id)||!TOK())return;
+ if(!navigator.onLine)return toast('Need Wi-Fi or cell signal once to download this job.');
+ askPersist();const ab=new AbortController();let j=job(id);const im=j?jOffMeta(j):{totalBytes:0};
+ DL.set(id,{done:0,total:Math.max(im.totalBytes,1),label:'Checking updates…',abort:ab});updJobDlUi(id);
+ try{
+  try{await load()}catch(e){if(isAuth(e))throw e}
+  j=job(id);if(!j)throw new Error('Job not found');
+  const m=jOffMeta(j),ft=force?m.items:m.needFiles,mp=force?m.photoIds:m.missingPhotos;
+  const bt=ft.reduce((a,x)=>a+Math.max(x.size||0,1),0)+mp.length*195000;
+  const dl=DL.get(id);dl.total=Math.max(bt,1);dl.done=0;
+  const pths=[];ft.forEach(it=>{if(it.parts&&it.parts.length)it.parts.forEach(p=>pths.push(p.storage_path));else if(it.storage_path)pths.push(it.storage_path)});
+  const sm=pths.length?await signPaths(pths):{};
+  let lp=0;const bump=(d,l)=>{const cur=DL.get(id);if(!cur)return;cur.done=Math.min(cur.total,cur.done+d);if(l)cur.label=l;const now=Date.now();if(now-lp>120){lp=now;updJobDlUi(id)}};
+  const pq=[...mp];
+  const pw=async()=>{while(pq.length){if(ab.signal.aborted)throw new DOMException('Cancelled','AbortError');const pid=pq.shift();const{data,error}=await within(api.rpc('fb_photo',{tok:TOK(),pid}),45000);if(error)throw error;if(data&&await IDB.put('photos',pid,data))NET.saved.add(pid);bump(195000,'Saving photos…')}};
+  if(pq.length)await Promise.all([pw(),pw(),pw()]);
+  for(const it of ft){
+   if(ab.signal.aborted)throw new DOMException('Cancelled','AbortError');
+   bump(0,`Saving ${it.name}…`);await saveStreamFile(it,sm,ab.signal,n=>bump(n));
+   if(/\.html?$/i.test(it.name)&&it.mime==='text/html'){try{const rs=await fetch(offUrl(it.key,it.name));if(rs.ok){const tx=await rs.text(),sc=[...tx.matchAll(/<script[^>]+src=["'](https:\/\/[^"']+)["']/gi)].map(x=>x[1]);if(sc.length)await cacheUrls(sc)}}catch(_){}}
+  }
+  const th=(j.videos||[]).map(v=>ytId(v.url)).filter(Boolean).map(y=>`https://i.ytimg.com/vi/${y}/mqdefault.jpg`);
+  if(th.length)await cacheUrls(th);
+  PINNED[id]={at:Date.now(),ver:jVer(j),bytes:m.totalBytes,keys:m.items.map(x=>x.key),snapshot:{job:j,model:model(j.model_id)||null}};
+  await IDB.put('kv','pinned_jobs',PINNED);await refEst();DL.delete(id);updJobDlUi(id);updNet();
+  const c=document.querySelector(`[data-jobdl="${id}"]`);if(c){const r=c.getBoundingClientRect();burst(r.left+r.width/2,Math.max(80,r.top+20))}
+  toast(`Saved on phone (${fmtBytes(m.totalBytes)}) ✓ Ready with no signal`);rerender();
+ }catch(e){DL.delete(id);updJobDlUi(id);if(e&&e.name==='AbortError')toast('Download stopped');else toast('Download paused: '+(e&&e.message?e.message:'check signal'))}
+}
+async function rmJobPkg(id){
+ const e=PINNED[id];if(!e)return;delete PINNED[id];await IDB.put('kv','pinned_jobs',PINNED);
+ const used=new Set();Object.values(PINNED).forEach(p=>(p.keys||[]).forEach(k=>used.add(k)));
+ for(const k of e.keys||[])if(!used.has(k))await rmOfflineFile(k);
+ await refEst();prefetch();toast('Removed offline files from phone');dir='still';route();
+}
+async function dlAllPinned(){for(const id of Object.keys(PINNED))await dlJob(id,false)}
 async function countOut(){NET.out=(await IDB.keys('outbox')).length;updNet()}
 async function prefetch(){if(NET.pf||!navigator.onLine||!TOK())return;NET.pf=true;
  try{const keep=keepIds(),have=await IDB.keys('photos');
@@ -371,7 +533,8 @@ function netHtml(){const out=NET.out?` · ${NET.out} save${NET.out>1?'s':''} wai
  if(NET.out)return `<div class="wait">Sending ${NET.out} save${NET.out>1?'s':''} you made with no signal…</div>`;return''}
 function offlBox(j){if(!j)return'';const keep=keepIds(),ids=(j.dbphotos||[]).map(p=>p.id).filter(id=>keep.has(id)),n=ids.filter(id=>NET.saved.has(id)).length,done=n>=ids.length;
  return `<div class="offl ${done?'':'wip'}" data-offl="${esc(j.id)}"><i></i><span>${done?'<b>Ready for no signal.</b>':'<b>Saving for no signal…</b>'} Steps, notes${ids.length?` and ${n} of ${ids.length} photos`:''} are on this phone.</span></div>`}
-function offSummary(){const keep=keepIds();return `<b>On this phone:</b> ${DB.jobs.length} job${DB.jobs.length===1?'':'s'}, ${[...keep].filter(id=>NET.saved.has(id)).length} of ${keep.size} photos for the coming jobs.${NET.at?`<br><b>Last update:</b> ${hhmm(NET.at)}`:''}${NET.out?`<br><b>Waiting to send:</b> ${NET.out}`:''}`}
+function offSummary(){const keep=keepIds();const sf=[...FILES.values()].reduce((a,f)=>a+(f.size||0),0);const fr=EST&&EST.quota&&EST.usage!=null?fmtBytes(Math.max(0,EST.quota-EST.usage)):'';
+ return `<b>On this phone:</b> ${DB.jobs.length} job${DB.jobs.length===1?'':'s'}, ${[...keep].filter(id=>NET.saved.has(id)).length} of ${keep.size} photos, <b>${FILES.size}</b> offline files (${fmtBytes(sf)}).<br><b>Downloaded jobs pinned offline:</b> ${Object.keys(PINNED).length}${fr?`<br><b>Phone browser space free:</b> ${fr}`:''}${NET.at?`<br><b>Last update:</b> ${hhmm(NET.at)}`:''}${NET.out?`<br><b>Waiting to send:</b> ${NET.out}`:''}`}
 function updNet(){const b=$('#netbar');if(b)b.innerHTML=netHtml();$$('[data-offl]').forEach(el=>{const j=job(el.dataset.offl);if(j)el.outerHTML=offlBox(j)});const s=$('#offsum');if(s)s.innerHTML=offSummary()}
 function askPersist(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}
 
@@ -498,24 +661,40 @@ function partsHeroHtml(j){const pack=j.pack||[];if(!pack.length)return'';const p
  return `<div class="card packhero ${done?'done':''}"><div class="packtop"><span class="lbl">📦 BEFORE YOU START · PICK UP & PACK</span><span class="packcnt">${pn} of ${pack.length} ready${done?' ✓':''}</span></div><h2>Parts & Materials List</h2><p class="muted" style="margin:2px 0 0;font-size:14px">${done?'All materials packed ✓ Tap any picture to double-check a part.':'Verify every part & picture below before starting. Tap any photo to zoom.'}</p>${pp.length?`<div class="packstrip">${pp.map((x,li)=>`<button type="button" data-pkph="${li}" class="${pk[x.pi]?'on':''}" title="${esc(x.type)}"><img data-pkid="${esc(x.id||'')}" data-pksrc="${esc(x.src||'')}" alt=""><small>${esc(normPack(pack[x.pi]).t)}</small></button>`).join('')}</div>`:''}<a class="btn ${done?'ghost':''}" href="#sec-${esc(j.id)}-pack">${done?`Review all ${pack.length} parts & photos`:`Open pickup checklist (${pack.length} items w/ photos) →`}</a></div>`}
 function packRowHtml(raw,i,pk,pkMap){const p=normPack(raw),hasImg=p.photo_id||p.img,li=hasImg?pkMap.get(i):null;
  return `<div class="packrow ${pk[i]?'on':''}"><label class="chkpick"><input type="checkbox" data-pack="${i}" ${pk[i]?'checked':''}></label>${hasImg?`<button type="button" class="packthumb" data-pkph="${li}" aria-label="Zoom ${esc(p.t)}"><img data-pkid="${esc(p.photo_id||'')}" data-pksrc="${esc(p.img||'')}" alt=""></button>`:''}<div class="packinfo" data-pkchk="${i}">${p.cat||p.qty?`<div class="packmeta">${p.cat?`<span class="pkcat">${esc(p.cat)}</span>`:''}${p.qty?`<span class="pkqty">${esc(p.qty)}</span>`:''}</div>`:''}<div class="packtitle">${esc(p.t)}</div>${p.spec?`<div class="packspec">${esc(p.spec)}</div>`:''}${p.why?`<div class="packwhy">${esc(p.why)}</div>`:''}</div></div>`}
+const priPdf=j=>{const it=jobAssets(j);return it.find(x=>x.is_primary_pdf)||it.find(x=>x.kind==='pdf')||null};
+function jobDlBar(j){
+ if(!j)return'';const m=jOffMeta(j);
+ if(m.dl){const pct=Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100));return `<div class="jobdl" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">Downloading… ${pct}% <small>${fmtBytes(m.dl.done)} / ${fmtBytes(m.dl.total)}</small></span><button type="button" class="dlbtn danger" data-dlstop="${esc(j.id)}">Stop</button></div><div class="dlbar"><i style="width:${pct}%"></i></div></div>`}
+ if(m.allSaved&&!m.updateReady){const w=m.pinned&&m.pinned.at?hhmm(m.pinned.at):'';return `<div class="jobdl saved" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">✓ Saved on phone · ${fmtBytes(m.totalBytes)}<small>${w?' · '+esc(w):''}</small></span></div><div class="dlbtns"><button type="button" class="dlbtn ghost" data-dljob="${esc(j.id)}" data-force="1">↻ Update job</button><a class="dlbtn" href="#job-${esc(j.id)}">Open offline →</a></div></div>`}
+ if(m.pinned)return `<div class="jobdl upd" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">🔔 New files / changes ready <small>${fmtBytes(m.totalBytes)}</small></span></div><div class="dlbtns"><button type="button" class="dlbtn amber" data-dljob="${esc(j.id)}">↻ Update job on phone</button></div></div>`;
+ return `<div class="jobdl" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">Not on phone yet <small>${m.items.length} file${m.items.length===1?'':'s'} + ${m.photoIds.length} photos · ${fmtBytes(m.totalBytes)}</small></span></div><div class="dlbtns"><button type="button" class="dlbtn" data-dljob="${esc(j.id)}">📥 Download job to phone · ${fmtBytes(m.totalBytes)}</button></div></div>`;
+}
+const jobCardDl=(j,big)=>`<div class="jobwrap">${jobCard(j,big)}${jobDlBar(j)}</div>`;
+const A_IC={guide:'📐',pdf:'📄',video:'🎬',manual:'📚'};
+function offFilesCard(j){
+ if(!j)return'';const m=jOffMeta(j),pct=m.dl?Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100)):0,sc=m.allSaved&&!m.updateReady?'saved':m.pinned?'upd':'';
+ return `<div class="card offpack ${sc}" data-jobdl="${esc(j.id)}" data-full="1"><div class="packtop"><span class="lbl">📥 OFFLINE ACCESS · WORKS WITH NO SIGNAL</span><span class="packcnt">${m.dl?`${pct}% saving`:m.allSaved?`Saved ✓ · ${fmtBytes(m.totalBytes)}`:`${fmtBytes(m.totalBytes)} total`}</span></div><h2 style="margin:0 0 4px">Job Files &amp; Full Explanation</h2><p class="muted" style="margin:0;font-size:14px">${m.allSaved&&!m.updateReady?'All explanations, 3D guides, PDFs, videos, manuals &amp; photos are saved on this phone.':'Download once on Wi-Fi so every explanation, manual, 3D guide, video &amp; photo opens with zero signal.'}</p>${m.dl?`<div class="dlbar" style="margin-top:12px"><i style="width:${pct}%"></i></div><div class="dlhead" style="margin-top:6px"><span class="muted" style="font-size:13px">${esc(m.dl.label)} (${fmtBytes(m.dl.done)} / ${fmtBytes(m.dl.total)})</span></div><div class="dlbtns"><button type="button" class="dlbtn danger" data-dlstop="${esc(j.id)}">Stop download</button></div>`:`<div class="dlbtns"><button type="button" class="dlbtn ${m.allSaved&&!m.updateReady?'ghost':m.pinned?'amber':''}" data-dljob="${esc(j.id)}" ${m.allSaved?'data-force="1"':''}>${m.allSaved&&!m.updateReady?'↻ Update job on phone':m.pinned?'↻ Download updates now':`📥 Download job to phone · ${fmtBytes(m.totalBytes)}`}</button>${m.pinned?`<button type="button" class="dlbtn danger" data-dlrm="${esc(j.id)}">Remove</button>`:''}</div>`}<div class="offfiles"><a class="offfile ready" href="#sec-${esc(j.id)}-explain"><span class="fic">📘</span><span class="ftxt"><b>Complete Job &amp; Unit Explanation</b><small>All ${(j.steps||[]).length} steps, parts, safety alerts, video steps &amp; unit notes</small></span><span class="offpill ok">Offline ✓</span></a>${m.items.map(it=>{const s=FILES.has(it.key);return `<button type="button" class="offfile ${s?'ready':''}" data-openjob="${esc(j.id)}" data-filekey="${esc(it.key)}"><span class="fic">${A_IC[it.kind]||'📄'}</span><span class="ftxt"><b>${esc(it.title)}</b><small>${esc(it.sub||it.name)} · ${fmtBytes(it.size)}</small></span><span class="offpill ${s?'ok':'warn'}">${s?'Offline ✓':'Cloud'}</span></button>`}).join('')}</div></div>`;
+}
+function guideBtn(j){const p=priPdf(j);if(p){const s=FILES.has(p.key);return `<button type="button" class="btn guidebtn" data-openjob="${esc(j.id)}" data-filekey="${esc(p.key)}">${ic('photos')}<span>${esc(p.title)}<small>${s?'Saved on phone ✓ Opens with no signal':'Tap to open or download for offline'}</small></span></button>`}return j.pdf_url?`<a class="btn" href="${esc(j.pdf_url)}" target="_blank" rel="noopener">📄 Open PDF guide & setup sheet</a>`:''}
 function vToday(){const t=today();const up=DB.jobs.filter(j=>j.job_date>=t&&j.status!=='Done').sort((a,b)=>a.job_date.localeCompare(b.job_date));const n=up[0];
  const dateL=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'America/Los_Angeles'});
  if(!n)return page({nav:'today',eyebrow:dateL,title:greet()+', Bohdan',body:installCard()+`<div class="card empty"><h2>No jobs on the board</h2><p>New jobs come in from ServiceTitan every morning at 3:37 AM.</p></div>`});
  const st=stages(n);
  return page({nav:'today',eyebrow:dateL,title:greet()+', Bohdan',body:stag([
   installCard(),
-  jobCard(n,true),
+  jobCardDl(n,true),
   partsHeroHtml(n),
   (n.videos||[]).length?`<a class="btn ghost vidlink" href="#sec-${esc(n.id)}-videos">▶ Watch ${n.videos.length} video${n.videos.length>1?'s':''} before you go</a>`:'',
-  n.pdf_url?`<a class="btn" href="${esc(n.pdf_url)}" target="_blank" rel="noopener">📄 Open PDF guide & setup sheet</a>`:'',
+  guideBtn(n),
   nextHtml(n,st),offlBox(n),
-  `<a class="btn ghost" href="#job-${esc(n.id)}">See the whole job</a>`,
-  up.length>1?`<div class="card"><h2>Coming up</h2>${up.slice(1).map(j=>jobCard(j)).join('<div style="height:10px"></div>')}</div>`:''])})}
+  `<a class="btn ghost" href="#job-${esc(n.id)}">See the whole job &amp; offline files</a>`,
+  up.length>1?`<div class="card"><h2>Coming up</h2>${up.slice(1).map(j=>jobCardDl(j)).join('<div style="height:12px"></div>')}</div>`:''])})}
 function vJob(id){const j=job(id);if(!j)return vMissing();const st=stages(j);const dn=st.filter(x=>x.done).length;const m=model(j.model_id);
  return page({nav:'jobs',back:'#today',backL:'Today',eyebrow:`Job ${esc(j.job_no)} · ${esc(j.window_text||'')}`,title:esc(j.title),bar:dn/st.length*100,barL:`${dn} of ${st.length} parts of the day done`,body:stag([
   partsHeroHtml(j),
+  offFilesCard(j),
   videosCard(j),
-  j.pdf_url?`<a class="btn" href="${esc(j.pdf_url)}" target="_blank" rel="noopener">📄 Open PDF guide & setup sheet</a>`:'',
+  guideBtn(j),
   nextHtml(j,st),offlBox(j),
   `<h2 style="margin:30px 2px 0;padding-top:4px">Your day on this job</h2>`,roadHtml(j,st),
   `<h2 style="margin:30px 2px 0;padding-top:4px">Need something?</h2>`,tilesHtml(j),
@@ -528,7 +707,15 @@ function vSec(id,name){const j=job(id);if(!j)return vMissing();const pack=j.pack
  if(name==='call')return secPage(j,'Who to call','Phone numbers',stag([contactsCard(j),`<button class="btn amber" data-call="dylan">Call Dylan (boss)</button>`,`<button class="btn ghost" data-call="shawn">Call Shawn (backup)</button>`]));
  if(name==='photos')return secPage(j,'Site photos','From past visits',stag([photosCard(j)||'<div class="card empty">No photos yet.</div>']));
  if(name==='old')return secPage(j,'The old unit','What is there now',stag([equipCard(j)||'<div class="card empty">No equipment saved.</div>',j.model_id?`<a class="btn ghost" href="#unit-${esc(j.model_id)}">Manuals and known problems</a>`:'']));
- if(name==='notes')return secPage(j,'Office notes','What the office said',stag([j.plain_summary?`<div class="card plain"><h2>In plain words</h2><p style="margin:0;font-size:18px">${esc(j.plain_summary)}</p></div>`:'',j.office_notes?`<div class="card"><h2>Exactly what the office wrote</h2><p id="onotes" style="margin:0;white-space:pre-line;line-height:1.45">${esc(j.office_notes)}</p><button class="btn ghost" id="copyNotes">📋 Copy notes</button></div>`:'',j.pdf_url?`<a class="btn" href="${esc(j.pdf_url)}" target="_blank" rel="noopener">📄 Open PDF guide & setup sheet</a>`:'']));
+ if(name==='notes')return secPage(j,'Office notes','What the office said',stag([j.plain_summary?`<div class="card plain"><h2>In plain words</h2><p style="margin:0;font-size:18px">${esc(j.plain_summary)}</p></div>`:'',j.office_notes?`<div class="card"><h2>Exactly what the office wrote</h2><p id="onotes" style="margin:0;white-space:pre-line;line-height:1.45">${esc(j.office_notes)}</p><button class="btn ghost" id="copyNotes">📋 Copy notes</button></div>`:'',guideBtn(j)]));
+ if(name==='explain'){const m=model(j.model_id),steps=j.steps||[],vids=j.videos||[];return secPage(j,'Complete Job Explanation','100% Offline Dossier · Every step & manual note',stag([
+  j.plain_summary||j.office_notes?`<div class="card plain"><h2>In plain words</h2>${j.plain_summary?`<p style="margin:0;font-size:17px">${esc(j.plain_summary)}</p>`:''}${j.office_notes?`<p class="muted" style="margin:10px 0 0;font-size:14px;white-space:pre-line">${esc(j.office_notes)}</p>`:''}</div>`:'',
+  equipCard(j),
+  m?`<div class="card"><h2>Unit: ${esc(m.brand+' '+m.model)}</h2><p class="muted" style="margin:0 0 8px">${esc(m.type||'')} · ${esc(m.refrigerant||'')}</p><ul style="padding-left:18px;margin:0">${(m.specs||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${(m.known_issues||[]).length?`<div class="note warn" style="margin-top:12px"><b>Watch out (from other techs):</b><ul style="padding-left:18px;margin:6px 0 0">${m.known_issues.map(k=>`<li>${esc(k.text||k)}</li>`).join('')}</ul></div>`:''}</div>`:'',
+  offFilesCard(j),
+  steps.length?`<div class="card"><h2>All ${steps.length} Job Steps</h2>${steps.map((s,si)=>`<div style="border-top:${si?'1px solid #E6ECF0':'0'};padding-top:${si?'14px':'0'};margin-top:${si?'14px':'0'}"><div class="packtop"><span class="lbl">STEP ${si+1}</span>${s.minutes?`<span class="packcnt">${esc(s.minutes)} min</span>`:''}</div><h3 style="margin:0 0 6px;color:var(--navy)">${esc(s.title)}</h3>${s.note?`<div class="note ${esc(s.note.tone||'warn')}" style="margin:6px 0">${esc(s.note.text)}</div>`:''}<ol style="padding-left:20px;margin:6px 0 0">${(s.tasks||[]).map(t=>`<li style="margin:5px 0"><b>${esc(TAGN[t.tag]||t.tag||'')}:</b> ${esc(t.text)}</li>`).join('')}</ol>${s.ok?`<p style="margin:6px 0 0;color:var(--green);font-size:14px"><b>✓ Check:</b> ${esc(s.ok)} ${esc(s.okSub||'')}</p>`:''}${s.stop?`<p style="margin:4px 0 0;color:var(--red);font-size:14px"><b>✕ Stop if:</b> ${esc(s.stop)} ${esc(s.stopSub||'')}</p>`:''}</div>`).join('')}</div>`:'',
+  vids.length?`<div class="card"><h2>Video Walkthrough Notes (Offline)</h2>${vids.map((v,i)=>`<div style="border-top:${i?'1px solid #E6ECF0':'0'};padding-top:${i?'12px':'0'};margin-top:${i?'12px':'0'}"><b>${i+1}. ${esc(v.title)}</b>${v.why?`<p class="muted" style="margin:4px 0;font-size:14px">${esc(v.why)}</p>`:''}${v.watch?`<p style="margin:4px 0;font-size:14px"><b>Watch:</b> ${esc(v.watch)}</p>`:''}${(v.how||[]).length?`<ol style="padding-left:20px;margin:4px 0;font-size:14px">${v.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:''}</div>`).join('')}</div>`:'',
+  `<a class="btn" href="#job-${esc(j.id)}">← Back to the job</a>`]))}
  if(name==='videos')return secPage(j,'Watch first','Videos for this job',stag([videosCard(j,true)||'<div class="card empty">No videos for this job yet.</div>',`<a class="btn ghost" href="#job-${esc(j.id)}">Back to the job</a>`]));
  if(name==='snap')return secPage(j,'Snap the new nameplate','Part 4 of the day',stag([snapCard(j),`<a class="btn ghost" href="#sec-${esc(j.id)}-finish">Next: finish the job →</a>`]));
  if(name==='finish')return secPage(j,'Finish the job','Part 5 of the day',stag([`<form class="card" id="resform"><h2>Write down what you found</h2><p class="muted" style="margin:0">Fill what you have. Empty is OK.</p>${[['megger','Megger reading'],['oil','Oil / acid test'],['recovered','Pounds of gas recovered'],['new_model','New model'],['new_serial','New serial'],['vacuum','Vacuum result (microns)'],['charge','Extra gas added']].map(([k,l])=>`<label class="f">${l}<input name="${k}" value="${esc(r[k]||'')}"></label>`).join('')}<label class="f">Status<select name="status">${['Scheduled','In progress','Done'].map(x=>`<option ${j.status===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Notes<textarea name="notes" rows="3">${esc(r.notes||'')}</textarea></label><button class="btn">Save</button></form>`,
@@ -586,17 +773,17 @@ const unitList=q=>DB.models.filter(m=>!q||JSON.stringify(m).toLowerCase().includ
 function vUnit(id){const m=model(id);if(!m)return vMissing();const w=(m.specs||[]).find(s=>/lb/i.test(s)),p=(m.specs||[]).find(s=>/V/.test(s)&&/ph/i.test(s));
  return page({nav:'units',back:'#units',backL:'Units',eyebrow:'The unit',title:esc(m.brand+' '+m.model),body:stag([
   `<div class="plate" data-tilt><div class="brandline">${esc(m.brand).toUpperCase()}</div><div class="model">${esc(m.model)}</div><dl><dt>What it is</dt><dd>${esc(m.type||'')}</dd><dt>Gas inside</dt><dd>${esc(m.refrigerant||'')}${/A2L/i.test(m.refrigerant||'')?'. No flames near it.':''}</dd>${w?`<dt>Weight</dt><dd>${esc(w)}</dd>`:''}${p?`<dt>Power</dt><dd>${esc(p)}</dd>`:''}</dl></div>`,
-  `<div class="card"><h2>Manuals</h2>${(m.manuals||[]).map(x=>`<a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('')||'<p class="muted">None yet.</p>'}</div>`,
+  `<div class="card"><h2>Manuals</h2>${(m.manuals||[]).map(x=>x.storage_path?`<button type="button" class="btn ghost" data-openfile="${esc(x.storage_path)}" data-filename="${esc(x.storage_path.split('/').pop())}" data-title="${esc(x.title)}">${FILES.has(x.storage_path)?'✓ ':''}${esc(x.title)}${x.size?` (${fmtBytes(x.size)})`:''}</button>`:`<a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('')||'<p class="muted">None yet.</p>'}</div>`,
   (m.known_issues||[]).length?`<div class="card watch"><h2>Watch out: from other techs</h2><ul style="padding-left:18px;margin:0">${m.known_issues.map(k=>`<li>${esc(k.text||k)}${k.source?` <a href="${esc(k.source)}" target="_blank" rel="noopener">source</a>`:''}</li>`).join('')}</ul></div>`:'',
   `<div class="card"><h2>All specs</h2><ul style="padding-left:18px;margin:0">${(m.specs||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${m.notes?`<p class="muted">${esc(m.notes)}</p>`:''}</div>`,
   `<div class="card"><h2>Jobs on this unit</h2>${DB.jobs.filter(j=>j.model_id===id).map(j=>`<p style="margin:6px 0"><a href="#job-${esc(j.id)}">${esc(fmtDate(j.job_date))}: ${esc(j.title)}</a></p>`).join('')||'<p class="muted">None.</p>'}</div>`])})}
-function vJobs(){return page({nav:'jobs',eyebrow:'Every job',title:'Jobs',body:`<input class="search" id="q" type="search" placeholder="Search job, customer, city" aria-label="Search jobs"><div id="list">${jobList('')}</div>${DB.reports.length?`<div class="card"><h2>Daily reports</h2>${DB.reports.map(r=>`<p style="margin:8px 0"><b>${esc(fmtDate(r.report_date))}</b>: ${esc(r.title||'')}${r.pdf_url?` · <a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:''}</p>`).join('')}</div>`:''}`})}
-const jobList=q=>DB.jobs.filter(j=>!q||JSON.stringify(j).toLowerCase().includes(q)).map(j=>`<div style="margin-top:14px">${jobCard(j)}</div>`).join('')||'<p class="empty">No jobs match.</p>';
+function vJobs(){const pc=Object.keys(PINNED).length;return page({nav:'jobs',eyebrow:'Every job',title:'Jobs',body:`<input class="search" id="q" type="search" placeholder="Search job, customer, city" aria-label="Search jobs">${pc?`<button type="button" class="btn ghost" data-dlall style="margin-top:12px">↻ Update all downloaded jobs (${pc})</button>`:''}<div id="list">${jobList('')}</div>${DB.reports.length?`<div class="card"><h2>Daily reports</h2>${DB.reports.map(r=>`<p style="margin:8px 0"><b>${esc(fmtDate(r.report_date))}</b>: ${esc(r.title||'')}${r.pdf_url?` · <a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:''}</p>`).join('')}</div>`:''}`})}
+const jobList=q=>DB.jobs.filter(j=>!q||JSON.stringify(j).toLowerCase().includes(q)).map(j=>`<div style="margin-top:14px">${jobCardDl(j)}</div>`).join('')||'<p class="empty">No jobs match.</p>';
 function vFixes(){return page({nav:'fixes',eyebrow:'Saved so the same problem is quicker next time',title:'Fixes',body:`<details class="card more"><summary>+ Log a fix</summary><form id="fixform"><label class="f">Unit<select name="model_id"><option value="">—</option>${DB.models.map(m=>`<option value="${esc(m.id)}">${esc(m.brand+' '+m.model)}</option>`).join('')}</select></label><label class="f">Problem<input name="problem" required></label><label class="f">What you found<textarea name="findings" rows="2"></textarea></label><label class="f">What fixed it<textarea name="fix" rows="2"></textarea></label><button class="btn">Save fix</button></form></details>
  ${DB.trouble.map(f=>{const m=model(f.model_id);return `<div class="card"><div class="muted" style="font-size:14px">${new Date(f.created_at).toLocaleDateString()}${m?' · '+esc(m.brand+' '+m.model):''}</div><h2 style="font-size:22px;margin-top:4px">${esc(f.problem)}</h2>${f.findings?`<p><b>Found:</b> ${esc(f.findings)}</p>`:''}${f.fix?`<p><b>Fix:</b> ${esc(f.fix)}</p>`:''}${(f.sources||[]).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||'Source')}</a>`).join(' · ')}</div>`}).join('')||'<p class="empty">No fixes logged yet.</p>'}`})}
 function vHelp(){return page({nav:'help',help:false,eyebrow:'How to use Field Book',title:'Never done this before? Read this once.',body:stag([
   installCard(true)||`<div class="ok"><b>✓ Field Book is on your Home Screen</b><p>It opens like an app and works with no signal.</p></div>`,
-  `<div class="card"><h2>No signal? It still works.</h2><p style="margin:0">Every time you open Field Book with signal, it saves your jobs, steps, notes and site photos on this phone. In a basement with no signal, it all still opens.</p><p style="margin:8px 0 0">If you save something with no signal (results, nameplate photo, a fix), it waits on the phone and sends by itself when signal comes back.</p><div class="offsum" id="offsum">${offSummary()}</div><button class="btn ghost" data-sync>Update now</button></div>`,
+  `<div class="card"><h2>No signal? It still works.</h2><p style="margin:0">Tap <b>Download job to phone</b> on any job (on <b>Today</b> or <b>Jobs</b>) while you have Wi-Fi. Every explanation, 3D guide, setup PDF, video, manual &amp; photo saves onto this phone.</p><p style="margin:8px 0 0">If you save something with no signal (results, nameplate photo, a fix), it waits on the phone and sends by itself when signal comes back.</p><div class="offsum" id="offsum">${offSummary()}</div>${Object.keys(PINNED).length?`<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${Object.entries(PINNED).map(([jid,p])=>`<div class="dlhead" style="background:#F8FAFC;padding:8px 10px;border-radius:10px;border:1px solid #DCE7EE"><span style="font-size:14px;font-weight:700">${esc((p.snapshot&&p.snapshot.job&&p.snapshot.job.title)||jid).slice(0,42)} <small class="muted">(${fmtBytes(p.bytes||0)})</small></span><button type="button" class="dlbtn danger" style="min-height:36px;padding:4px 10px" data-dlrm="${esc(jid)}">Remove</button></div>`).join('')}</div>`:''}<button class="btn ghost" data-sync>Update now</button></div>`,
   `<div class="card"><h2>Getting tomorrow's job</h2><p style="margin:0">New jobs are added every evening and at 3:37 AM. Open Field Book once with signal (home Wi-Fi is best) the night before or in the morning. It updates by itself as soon as it opens, and again whenever signal comes back.</p></div>`,
   `<div class="card"><p style="margin:0">Every job is split into small steps. Each step shows a drawing of what you will really see, with numbered yellow pins. The numbers in the drawing match the numbered instructions underneath. Arrows point at the exact part to touch.</p></div>`,
   `<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="pin">1</span><b>Yellow pin = do instruction 1 HERE</b></div></div>`,
@@ -608,16 +795,44 @@ function vMissing(){return page({nav:'today',title:'Not found',body:'<div class=
 
 /* ---------- wiring ---------- */
 function tiltAll(){$$('[data-tilt],#stage').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*8}deg) rotateX(${(el.id==='stage'?9:0)-y*8}deg) translateZ(0)`});el.addEventListener('pointerleave',()=>el.style.transform='')})}
+function openFileViewer(it,srcUrl){
+ const off=srcUrl.startsWith('offline-file/'),v=document.createElement('div');v.className='fview';
+ const isV=it.kind==='video'||/\.mp4$/i.test(it.name||'');
+ v.innerHTML=`<div class="fvhdr"><span class="fvtit">${esc(it.title||it.name||'File')}</span><div class="fvact"><a href="${esc(srcUrl)}" target="_blank" rel="noopener">↗ Tab</a><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">↓ Save</a><button type="button" data-fvx>Close</button></div></div><div class="fvbody">${isV?`<video controls playsinline preload="metadata" src="${esc(srcUrl)}"></video>`:`<iframe title="${esc(it.title||'Viewer')}" src="${esc(srcUrl)}"></iframe>`}</div><div class="fvfoot"><span>${off?'✓ Saved on this phone (works with no signal)':'Streaming from cloud · tap Download job to keep offline'}</span><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save to Phone Files</a></div>`;
+ v.querySelector('[data-fvx]').onclick=()=>v.remove();document.body.append(v);
+}
+async function openJobFile(jobId,fk){
+ const j=job(jobId),its=j?jobAssets(j):[],it=its.find(x=>x.key===fk)||FILES.get(fk);
+ if(!it)return toast('File not found');
+ if(FILES.has(it.key))return openFileViewer(it,offUrl(it.key,it.name));
+ if(!navigator.onLine)return toast('Not saved on phone yet. Tap Download job when you have signal.');
+ if(it.parts&&it.parts.length){toast('Large multi-part file — starting Download to save on phone…');dlJob(jobId,false);return}
+ try{toast('Opening file…');const u=(await signPaths([it.storage_path]))[it.storage_path];if(!u)throw new Error('Unavailable');openFileViewer(it,u)}catch(e){toast('Could not open: '+(e.message||'error'))}
+}
+async function openFileByPath(sp,nm,ti){
+ if(FILES.has(sp))return openFileViewer({name:nm,title:ti,kind:'manual'},offUrl(sp,nm));
+ if(!navigator.onLine)return toast('Manual not saved offline yet. Download a job using this unit while online.');
+ try{toast('Opening manual…');const u=(await signPaths([sp]))[sp];if(!u)throw new Error('Unavailable');openFileViewer({name:nm,title:ti,kind:'manual'},u)}catch(e){toast('Could not open: '+(e.message||'error'))}
+}
+function wireDl(){
+ $$('[data-dljob]').forEach(b=>b.onclick=()=>dlJob(b.dataset.dljob,b.dataset.force==='1'));
+ $$('[data-dlstop]').forEach(b=>b.onclick=()=>{const d=DL.get(b.dataset.dlstop);if(d&&d.abort)d.abort.abort()});
+ $$('[data-dlrm]').forEach(b=>b.onclick=()=>rmJobPkg(b.dataset.dlrm));
+ $$('[data-dlall]').forEach(b=>b.onclick=()=>dlAllPinned());
+ $$('[data-openjob]').forEach(b=>b.onclick=()=>openJobFile(b.dataset.openjob,b.dataset.filekey));
+ $$('[data-openfile]').forEach(b=>b.onclick=()=>openFileByPath(b.dataset.openfile,b.dataset.filename,b.dataset.title));
+}
 function wire(h){
  requestAnimationFrame(()=>{const b=$('#hbar');if(b)b.style.width=b.dataset.w+'%'});
  tiltAll();
+ wireDl();
  $$('[data-call]').forEach(b=>b.onclick=()=>call(b.dataset.call));
  $$('[data-setc]').forEach(b=>b.onclick=()=>{const c=store.get('fb-contacts',{});delete c[b.dataset.setc];store.set('fb-contacts',c);call(b.dataset.setc)});
  $$('[data-back]').forEach(a=>a.addEventListener('click',()=>dir='back'));
  $$('[data-sync]').forEach(b=>b.onclick=()=>refresh(true));
  $$('[data-insthide]').forEach(b=>b.onclick=()=>{store.set('fb-inst-hide',true);dir='still';route()});
  const ib=$('#instbtn');if(ib)ib.onclick=async()=>{if(!BIP)return;BIP.prompt();try{await BIP.userChoice}catch(e){}BIP=null;dir='still';route()};
- const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();$('#list').innerHTML=h==='units'?unitList(v):jobList(v);tiltAll()};
+ const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();$('#list').innerHTML=h==='units'?unitList(v):jobList(v);tiltAll();wireDl()};
  const ff=$('#fixform');if(ff)ff.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(ff));Object.keys(d).forEach(k=>{if(!d[k])d[k]=null});const r=await send('fb_add_fix',{tok:TOK(),fix:d});if(r.error)return toast('Not saved: '+r.error.message);DB.trouble.unshift(r.queued?Object.assign({created_at:new Date().toISOString()},d):r.data);saveCopy();toast(r.queued?QMSG:'Fix saved');route()};
  let m;
  const jm=h.match(/^job-(.+)$/)||h.match(/^step-(.+)-\d+$/)||h.match(/^sec-(.+)-[a-z]+$/);
@@ -676,7 +891,10 @@ function wireLogin(){let code='';const dots=$$('[data-d]'),m=$('#lmsg');const sh
 function vNoSignal(){return `<div class="login"><div class="card"><div style="font:700 38px var(--cond);color:var(--navy)">Field Book</div><p style="margin:8px 0 16px">No signal right now. Field Book needs signal <b>one time</b> to save your jobs on this phone. After that it works with no signal.</p><button class="btn" id="retry">Try again</button></div></div>`}
 async function start(){
  if(!TOK()){$('#app').innerHTML=vLogin(navigator.onLine?'':'No signal. You need signal to type your code the first time.');wireLogin();return}
- IDB.keys('photos').then(k=>{NET.saved=new Set(k);updNet()});countOut();
+ const [sp,sf,pk]=await Promise.all([IDB.get('kv','pinned_jobs'),IDB.all('files'),IDB.keys('photos')]);
+ if(sp&&typeof sp==='object')Object.assign(PINNED,sp);
+ (sf||[]).forEach(f=>{if(f&&f.key)FILES.set(f.key,f)});
+ NET.saved=new Set(pk||[]);await refEst();updNet();countOut();
  const c=await IDB.get('kv','data');
  if(c&&c.data){setDB(c.data);NET.at=c.at;NET.from=navigator.onLine?'start':'saved';route();refresh();return}
  try{await load()}catch(e){
