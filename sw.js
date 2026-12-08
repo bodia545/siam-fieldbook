@@ -1,6 +1,6 @@
 /* Field Book service worker: keeps the app itself on the phone so it opens with no signal.
    Job data and photos are saved by the app (IndexedDB), not here. */
-const V = 'fb-shell-v2';
+const V = 'fb-shell-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const RUNTIME = 'fb-runtime-v1';
