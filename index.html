@@ -835,7 +835,7 @@ function openFileViewer(it,srcUrl,startSec){
  const off=srcUrl.startsWith('offline-file/'),seek=+(startSec!=null?startSec:it.start)||0,v=document.createElement('div');v.className='fview';
  const isV=it.kind==='video'||/\.mp4$/i.test(it.name||'');
  v.innerHTML=`<div class="fvhdr"><span class="fvtit">${esc(it.title||it.name||'File')}</span><div class="fvact"><a href="${esc(srcUrl)}" target="_blank" rel="noopener">↗ Tab</a><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">↓ Save</a><button type="button" data-fvx>Close</button></div></div><div class="fvbody">${isV?`<video controls playsinline preload="metadata" src="${esc(srcUrl)}"></video>`:`<iframe title="${esc(it.title||'Viewer')}" src="${esc(srcUrl)}"></iframe>`}</div><div class="fvfoot"><span>${off?'✓ Saved on this phone (works with no signal)':'Streaming from cloud · tap Download job to keep offline'}</span><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save to Phone Files</a></div>`;
- v.querySelector('[data-fvx]').onclick=()=>v.remove();
+ v.querySelector('[data-fvx]').onclick=()=>{v.remove();if(srcUrl.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(srcUrl),1000)};
  const ve=isV?v.querySelector('video'):null;if(ve&&seek>0)ve.addEventListener('loadedmetadata',()=>{try{if(seek<ve.duration)ve.currentTime=seek}catch(_){}},{once:true});
  document.body.append(v);
 }
@@ -846,7 +846,7 @@ async function openJobFile(jobId,fk,startSec){
  if(FILES.has(it.key))return openFileViewer(it,offUrl(it.key,it.name),startSec);
  if(!navigator.onLine)return toast('Not saved on phone yet. Tap Download job when you have signal.');
  if(it.parts&&it.parts.length){toast('Large multi-part file — starting Download to save on phone…');dlJob(jobId,false);return}
- try{toast('Opening file…');const u=(await signPaths([it.storage_path]))[it.storage_path];if(!u)throw new Error('Unavailable');openFileViewer(it,u,startSec)}catch(e){toast('Could not open: '+(e.message||'error'))}
+ try{toast('Opening file…');const u=(await signPaths([it.storage_path]))[it.storage_path];if(!u)throw new Error('Unavailable');let vu=u;if(it.kind==='guide'||/\.html?$/i.test(it.name||'')){const rp=await fetch(u);if(!rp.ok)throw new Error('HTTP '+rp.status);vu=URL.createObjectURL(new Blob([await rp.arrayBuffer()],{type:'text/html;charset=utf-8'}))}openFileViewer(it,vu,startSec)}catch(e){toast('Could not open: '+(e.message||'error'))}
 }
 async function openFileByPath(sp,nm,ti){
  if(FILES.has(sp))return openFileViewer({name:nm,title:ti,kind:'manual'},offUrl(sp,nm));
@@ -874,7 +874,7 @@ function wire(h){
  const q=$('#q');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();$('#list').innerHTML=h==='units'?unitList(v):jobList(v);tiltAll();wireDl()};
  const ff=$('#fixform');if(ff)ff.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(ff));Object.keys(d).forEach(k=>{if(!d[k])d[k]=null});const r=await send('fb_add_fix',{tok:TOK(),fix:d});if(r.error)return toast('Not saved: '+r.error.message);DB.trouble.unshift(r.queued?Object.assign({created_at:new Date().toISOString()},d):r.data);saveCopy();toast(r.queued?QMSG:'Fix saved');route()};
  let m;
- const jm=h.match(/^job-(.+)$/)||h.match(/^step-(.+)-\d+$/)||h.match(/^sec-(.+)-[a-z]+$/);
+ const jm=h.match(/^(?:job|guide)-(.+)$/)||h.match(/^step-(.+)-\d+$/)||h.match(/^sec-(.+)-[a-z]+$/);
  const jj=jm?job(jm[1]):(h==='today'||!h?DB.jobs.filter(x=>x.job_date>=today()&&x.status!=='Done').sort((a,b)=>a.job_date.localeCompare(b.job_date))[0]:null);
  if(jj){$$('[data-ph]').forEach(b=>b.onclick=()=>lightbox(jj,+b.dataset.ph));$$('[data-pkph]').forEach(b=>b.onclick=()=>lightbox(jj,+b.dataset.pkph,packPhotos(jj)));loadImgs(jj);
   const si=$('#snapin');if(si){si.onchange=async()=>{const file=si.files[0];if(!file)return;const im=$('#snapimg');im.src=URL.createObjectURL(file);im.hidden=false;$('#snapstat').innerHTML='<div class="note">Sending the photo…</div>';
@@ -902,20 +902,21 @@ function wire(h){
   const tb=$('#tbtn');if(tb){let t=null,left=600;tb.onclick=()=>{if(t){clearInterval(t);t=null;left=600;$('#timer').textContent='10:00';tb.textContent='Start the 10-minute timer';return}tb.textContent='Stop / reset';t=setInterval(()=>{left--;$('#timer').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left<=0){clearInterval(t);t=null;try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}$('#timer').textContent='Done';tb.textContent='Start again';toast('10 minutes up: is it still under 500?')}},1000)}}
   const mic=$('#illmic');if(mic){let v=2400;const it=setInterval(()=>{if(!document.body.contains(mic))return clearInterval(it);v=v>480?Math.round(v*.9):2400;mic.textContent=v},400)}
  }
+ if(m=h.match(/^guide-(.+)$/)){const gj=job(m[1]),g=gj&&priGuide(gj);if(g)openJobFile(gj.id,g.key)}
 }
 let spkBtn=null;
 function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(spkBtn){spkBtn.dataset.sp='0';spkBtn.textContent=spkBtn.dataset.idle||'🔊 Listen';spkBtn=null}}
 function togVoice(btn,txt){const on=btn&&btn.dataset.sp==='1';stopVoice();if(on||!btn||!window.speechSynthesis||!txt)return;try{const u=new SpeechSynthesisUtterance(txt);u.rate=.98;btn.dataset.sp='1';btn.textContent='⏹ Stop voice';spkBtn=btn;u.onend=u.onerror=()=>{if(spkBtn===btn){btn.dataset.sp='0';btn.textContent=btn.dataset.idle||'🔊 Listen';spkBtn=null}};speechSynthesis.speak(u)}catch(e){toast('Voice not ready on this browser')}}
 function routeFocus(){const h=location.hash.slice(1)||'';const m=h.match(/^step-(.+)-(\d+)$/);if(!m)return'';const j=job(m[1]),s=j&&j.steps&&j.steps[+m[2]];if(!s)return'';return`Step ${+m[2]+1}: ${s.title}. ${s.note?s.note.text+'. ':''}${(s.tasks||[]).map((t,i)=>`Number ${i+1}: ${t.text}`).join('. ')}`}
 let lastIdx=0;
-async function route(){stopVoice();NET.pending=false;const h=location.hash.slice(1)||(store.get('fb-seen-help',false)?'today':'help');
+async function route(){stopVoice();document.querySelectorAll('.fview').forEach(el=>el.remove());NET.pending=false;const h=location.hash.slice(1)||(store.get('fb-seen-help',false)?'today':'help');
  if(h==='help')store.set('fb-seen-help',true);
  if(h==='lock'){const t=TOK();setTOK('');history.replaceState(null,'',location.pathname);try{await api.rpc('fb_logout',{tok:t})}catch(e){}start();return}
  let html,m;
  if(m=h.match(/^stop-(.+)-(\d+)-(\w+)$/)){const j=job(m[1]);const w=j&&j.steps[+m[2]]&&j.steps[+m[2]].widget;const why=m[3]==='m'?(w&&w.high):(w&&w.options&&w.options[+m[3]]&&w.options[+m[3]].result);html=vStop(m[1],m[2],why)}
  else if(m=h.match(/^step-(.+)-(\d+)$/))html=vStep(m[1],+m[2]);
  else if(m=h.match(/^sec-(.+)-([a-z]+)$/))html=vSec(m[1],m[2]);
- else if(m=h.match(/^job-(.+)$/))html=vJob(m[1]);
+ else if(m=h.match(/^(?:job|guide)-(.+)$/))html=vJob(m[1]);
  else if(m=h.match(/^unit-(.+)$/))html=vUnit(m[1]);
  else html=({jobs:vJobs,units:vUnits,fixes:vFixes,help:vHelp}[h]||vToday)();
  const keep=dir==='still'?window.scrollY:0;$('#app').innerHTML=html;window.scrollTo(0,keep);wire(h);dir='fwd'}
