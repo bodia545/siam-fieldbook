@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=2">
+<title>3D Economizer Wiring Guide · Belimo ZIP 71413 ↔ Symbio J21</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{--navy:#0b1d33;--ink:#13263d;--teal:#0f9e96;--yel:#ffd400;--red:#dc2626;--grn:#16a34a;--paper:#eef2f6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);overflow:hidden}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column}
+  #top{background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:4;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  #badge{background:var(--yel);color:var(--navy);font-weight:900;font-size:13.5px;border-radius:8px;padding:6px 10px;white-space:nowrap}
+  #title{font-weight:800;font-size:clamp(15px,2.1vw,20px);line-height:1.18;flex:1;min-width:0}
+  #title small{display:block;font-weight:600;font-size:12px;color:#5eead4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rstCam{border:1.5px solid #5eead4;background:rgba(15,158,150,.2);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:6px 10px;cursor:pointer;display:none;white-space:nowrap}
+  #stage{position:relative;flex:1;min-height:0;background:var(--paper)}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .lb{position:absolute;transform:translate(-50%,-100%);background:var(--navy);color:#fff;border:2px solid var(--yel);border-radius:8px;padding:3px 7px;font-weight:800;font-size:12px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+  .lb::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--yel)}
+  .lb.warn{background:#f59e0b;color:#111;border-color:#fff}
+  .lb.stop{background:var(--red);border-color:#fff}
+  .lb.go{background:var(--grn);border-color:#fff}
+  #hint{position:absolute;left:10px;top:8px;font-size:11.5px;font-weight:700;color:#334155;background:rgba(255,255,255,.9);padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;pointer-events:none}
+
+  #panel{background:#fff;padding:10px 14px 12px;border-top:4px solid var(--yel);z-index:4}
+  #steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px;scrollbar-width:thin}
+  .sp{flex:none;border:1.5px solid #cbd5e1;background:#f8fafc;color:var(--navy);font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .sp.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  #bul{list-style:none}
+  #bul li{display:flex;gap:8px;align-items:flex-start;font-size:clamp(14px,1.8vw,16.5px);font-weight:700;line-height:1.3;padding:3px 0;color:#94a3b8}
+  #bul li.on{color:var(--ink)}
+  #bul li .tg{flex:none;font-size:11px;font-weight:900;border-radius:5px;padding:3px 6px;margin-top:2px;background:#e2e8f0;color:#475569;min-width:54px;text-align:center}
+  #bul li.on .tg{background:var(--navy);color:#fff}
+  #bul li.on .tg.STOP{background:var(--red)}
+  #bul li.on .tg.SPLIT{background:#d97706}
+  #bul li.on .tg.GO{background:var(--grn)}
+  #prog{height:7px;background:#e2e8f0;border-radius:999px;margin-top:7px;overflow:hidden;cursor:pointer}
+  #prog i{display:block;height:100%;width:0;background:var(--teal)}
+  #ctrl{display:flex;gap:8px;align-items:center;margin-top:8px}
+  #ctrl button{flex:1;border:0;border-radius:9px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;padding:9px 6px;cursor:pointer}
+  #ctrl button.pp{background:var(--teal);flex:1.5}
+  #time{font-size:12.5px;color:#475569;font-weight:800;min-width:70px;text-align:right;white-space:nowrap}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div id="badge">WIRING ONLY</div>
+    <div id="title">Loading 3D Plugs &amp; Wires…<small>LEFT: Economizer Motor &amp; ZIP 71413 ↔ RIGHT: Symbio J21 · T-Stat Wire from Room Below</small></div>
+    <button id="rstCam" type="button">Reset View</button>
+  </div>
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div id="hint">Drag to rotate 360° · Scroll/Pinch to zoom · Tap any step below</div>
+  </div>
+  <div id="panel">
+    <div id="steps"></div>
+    <ul id="bul"></ul>
+    <div id="prog"><i></i></div>
+    <div id="ctrl">
+      <button id="bprev" type="button">◀ Prev</button>
+      <button id="bplay" class="pp" type="button">▶ Play</button>
+      <button id="bnext" type="button">Next ▶</button>
+      <span id="time">0:00</span>
+    </div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const GAP = 0.4, LEAD = 0.2;
+const LINES = []; let tcur = LEAD;
+function L(o){ o.start=tcur; o.end=o.start+o.dur; tcur=o.end+GAP; LINES.push(o); return o; }
+
+const C = {
+  bot:   {p:[-48, 2, 102],  l:[-48, -2, 0]},
+  sens:  {p:[-54, -14, 98], l:[-54, -15, 0]},
+  pwr:   {p:[12, 8, 106],   l:[12, 4, 0]},
+  cool:  {p:[12, 6, 102],   l:[12, 4, 0]},
+  pig:   {p:[12, 12, 112],  l:[10, 6, 0]},
+  all:   {p:[-6, 10, 152],  l:[-6, 4, 0]},
+};
+
+L({id:'s1', pill:'1st · Motor', dur:9, badge:'1ST WIRE', title:'Orange Belimo Actuator -> Bottom of ZIP', sub:'4 brass 1/4" spade tabs on bottom-right of Belimo ZIP', cam:C.bot,
+  bul:[['WIRE','ACT1 = Black wire (Common)',.08],['WIRE','ACT2 = Red wire (24V Power)',.28],['WIRE','ACT3 = White/Blue wire (2-10V Open/Close Signal)',.48],['WIRE','ACT5 = Orange wire (Damper Position Feedback)',.68]],
+  labels:[{t:'Belimo Actuator',at:[-78,24,4],f:0,k:'warn'},{t:'ACT1 Blk',at:[-25,-9,5],f:.08},{t:'ACT2 Red',at:[-19,-9,5],f:.28},{t:'ACT3 Wht/Blu',at:[-13,-9,5],f:.48},{t:'ACT5 Org',at:[-7,-9,5],f:.68}]});
+
+L({id:'s2', pill:'2nd · Sensors', dur:8, badge:'2ND WIRE', title:'OAT & SAT Sensors -> Bottom of ZIP', sub:'4 brass 1/4" tabs on bottom-left of Belimo ZIP', cam:C.sens,
+  bul:[['WIRE','OAT+ / OAT- = Outside Air sensor (inside East rain hood)',.1],['WIRE','SAT+ / SAT- = Supply Air probe (Door #2 after blower, away from heat)',.5]],
+  labels:[{t:'OAT (East Hood)',at:[-76,-6,4],f:.1,k:'go'},{t:'OAT+ / OAT-',at:[-46,-9,5],f:.2},{t:'SAT (After Fan)',at:[-76,-22,4],f:.5,k:'go'},{t:'SAT+ / SAT-',at:[-58,-9,5],f:.6}]});
+
+L({id:'s3', pill:'3rd · Power R/C', dur:8, badge:'3RD WIRE', title:'24V Power: Symbio J21 <-> ZIP <-> T-Stat', sub:'24V only (no high voltage on ZIP) · Top row of ZIP', cam:C.pwr,
+  bul:[['WIRE','Symbio J21-1 (R) <-> ZIP R <-> T-Stat R (24V Hot)',.12],['WIRE','Symbio J21-9 (C) <-> ZIP C <-> T-Stat C (Common)',.5]],
+  labels:[{t:'J21-1 (R) <-> ZIP R',at:[-4,6,5],f:.12},{t:'J21-9 (C) <-> ZIP C',at:[38,-2,5],f:.5}]});
+
+L({id:'s4', pill:'4th · Cool Y1/Y2', dur:9, badge:'4TH WIRE', title:'Cooling Goes INTO ZIP First, Then OUT to Symbio', sub:'DO NOT hook T-Stat Y straight to J21!', cam:C.cool,
+  bul:[['WIRE','T-Stat Y -> ZIP Y1 ... then ZIP CC1 -> Symbio J21-2 (Y1)',.1],['WIRE','T-Stat Y2 -> ZIP Y2 ... then ZIP CC2 -> Symbio J21-6 (Y2)',.5]],
+  labels:[{t:'T-Stat Y -> ZIP Y1',at:[-12,24,5],f:.1,k:'warn'},{t:'CC1 -> J21-2',at:[10,-12,5],f:.32,k:'go'},{t:'CC2 -> J21-6',at:[36,-12,5],f:.7,k:'go'}]});
+
+L({id:'s5', pill:'5th · 2 Pigtails', dur:10, badge:'5TH WIRE', title:'Make TWO Pigtails (G & O/B) + Leave W2 Empty', sub:'Split with 2 Wagos so BOTH ZIP and Symbio J21 see G & O/B', cam:C.pig,
+  bul:[['SPLIT','Pigtail 1 (Wago 1): T-Stat G -> BOTH ZIP G/OCC AND J21-4',.08],['SPLIT','Pigtail 2 (Wago 2): T-Stat O/B -> BOTH ZIP W1 AND J21-3',.42],['STOP','Leave Symbio J21-5 (W2) EMPTY until 90/100A breaker clears',.74]],
+  labels:[{t:'Wago 1: G Split',at:[38,31,6],f:.08,k:'warn'},{t:'Wago 2: O/B Split',at:[46,27,6],f:.42,k:'warn'},{t:'KEEP J21-5 EMPTY',at:[34,-34,4],f:.74,k:'stop'}]});
+
+L({id:'s6', pill:'All Wired', dur:6, badge:'COMPLETE', title:'Finished Wiring — Every Plug & Wire Connected', sub:'Motor + Sensors + ZIP 71413 + Symbio J21 + T-Stat', cam:C.all,
+  bul:[['GO','All 16 spade tabs on ZIP + J21 pins 1, 2, 3, 4, 6, 9 connected',0],['GO','Drag to rotate 360° or tap any step button to watch that step again',.4]],
+  labels:[{t:'Belimo ZIP 71413',at:[-34,30,3],f:0,k:'go'},{t:'Orange Actuator',at:[-78,24,4],f:0,k:'warn'},{t:'Symbio J21 Plug',at:[34,1,3],f:0,k:'go'},{t:'2 Wago Splits',at:[42,32,6],f:0,k:'warn'},{t:'KEEP J21-5 EMPTY',at:[34,-34,4],f:0,k:'stop'}]});
+
+const TOTAL = tcur + 0.4;
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xeef2f6);
+const camera = new THREE.PerspectiveCamera(42, 1, 1, 1500);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 28;
+controls.maxDistance = 320;
+let userCam = false;
+controls.addEventListener('start', () => { userCam = true; $('#rstCam').style.display='block'; });
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c4d2, 1.7));
+const sun = new THREE.DirectionalLight(0xffffff, 1.25); sun.position.set(45,90,75); scene.add(sun);
+const EDGE = new THREE.LineBasicMaterial({color:0x13263d});
+function mat(c,o={}){ return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.72,metalness:.06,flatShading:true},o)); }
+function edges(m){ m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,25),EDGE)); return m; }
+function box(w,h,d,c,x,y,z,parent=scene,o){ const m=edges(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o))); m.position.set(x,y,z); parent.add(m); return m; }
+function cyl(r,h,c,x,y,z,parent=scene,seg=20,o){ const m=edges(new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat(c,o))); m.position.set(x,y,z); parent.add(m); return m; }
+function grp(x=0,y=0,z=0,parent=scene){ const g=new THREE.Group(); g.position.set(x,y,z); parent.add(g); return g; }
+function txtTex(txt,w=256,h=128,bg='#0b1d33',fg='#fff',font='bold 64px Arial'){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); g.fillStyle=bg; g.fillRect(0,0,w,h); g.fillStyle=fg; g.font=font; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,w/2,h/2+2); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return {tex:t,canvas:c,ctx:g}; }
+function plate(txt,w,h,x,y,z,parent=scene,bg,fg,font,cw=256){ const t=txtTex(txt,cw,Math.round(cw*h/w),bg,fg,font); const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t.tex})); m.position.set(x,y,z); parent.add(m); return m; }
+function setHL(obj,on,t){ obj.traverse(o=>{ if(o.isMesh&&o.material&&o.material.emissive){ if(on){ const k=.32+.22*Math.sin(t*7); o.material.emissive.setRGB(k,k*.83,0);} else o.material.emissive.setRGB(0,0,0);} }); }
+const vis=(o,v)=>{ o.visible=v; };
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function mkWire(pts,color,r=.55){ const curve=new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3?p.clone():new THREE.Vector3(...p))); const g=new THREE.TubeGeometry(curve,80,r,8,false); const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:.45})); m.userData.n=g.index.count; g.setDrawRange(0,0); scene.add(m); return m; }
+const draw=(w,k)=> w.geometry.setDrawRange(0, Math.floor(w.userData.n*Math.max(0,Math.min(1,k))/6)*6);
+
+box(205,100,2,0xdbe3ec,-6,8,-6);
+
+const ZX=-34, ZY=10;
+const ZG = grp(ZX,ZY,0);
+box(56,36,5,0xf8fafc,0,0,0,ZG);
+plate('BELIMO ZIP 71413',26,2.8,-11,15.5,2.55,ZG,'#f8fafc','#ea580c','bold 34px Arial',384);
+box(20,9.5,.8,0x1d2a1a,-13,6,2.6,ZG);
+plate('ZIP: 98003 | HP(O)=Cool',18.8,8.4,-13,6,3.05,ZG,'#9fbf6a','#13200d','bold 22px Arial',320);
+[['▲',3,8],['▼',3,3],['OK',9,5.5],['◄',-2,5.5]].forEach(([t,x,y])=>{ box(3.6,3.6,1.1,0x334155,x,y,2.8,ZG); });
+
+const ZTOP=['R','C','G/OCC','Y1','Y2','W1','CC1','CC2'];
+const ZBOT=['SAT+','SAT-','OAT+','OAT-','ACT1','ACT2','ACT3','ACT5'];
+const ZP={};
+box(50,4.5,2,0x166534,0,-5,2.7,ZG);
+box(50,4.5,2,0x166534,0,-13.5,2.7,ZG);
+ZTOP.forEach((n,i)=>{
+  const x=-21+i*6;
+  ZP['t'+n]=V(ZX+x,ZY-5,4.1);
+  box(1.4,2.4,1.2,0xd4af37,x,-5,3.7,ZG);
+  plate(n,5.4,2,x,-1.6,2.6,ZG,'#f8fafc','#0b1d33',n.length>3?'bold 34px Arial':'bold 56px Arial');
+});
+ZBOT.forEach((n,i)=>{
+  const x=-21+i*6;
+  ZP['b'+n]=V(ZX+x,ZY-13.5,4.1);
+  box(1.4,2.4,1.2,0xd4af37,x,-13.5,3.7,ZG);
+  plate(n,5.4,2,x,-16.8,2.6,ZG,'#f8fafc','#0b1d33','bold 36px Arial');
+});
+
+const mot = grp(-78, 10, 0);
+box(13,18,7,0xea580c,0,0,0,mot);
+cyl(2.8,3,0xe2e8f0,0,4,3.6,mot,16).rotation.x=Math.PI/2;
+cyl(1.4,4.5,0x334155,0,4,4.4,mot,12).rotation.x=Math.PI/2;
+box(5,3,3,0x334155,0,-10,0,mot);
+plate('BELIMO',11,2.2,0,-1,3.6,mot,'#0b1d33','#fff','bold 38px Arial');
+plate('ACTUATOR',11,2,0,-4,3.6,mot,'#0b1d33','#ffd400','bold 32px Arial');
+
+const oatS = grp(-76, -12, 0);
+box(10,7,4,0xe2e8f0,0,0,0,oatS);
+box(8,2,4.4,0x475569,0,-1.8,0,oatS);
+plate('OAT',8,2.4,0,1.2,2.1,oatS,'#0b1d33','#5eead4','bold 54px Arial');
+
+const satS = grp(-76, -27, 0);
+cyl(1.0,11,0x94a3b8,2,0,0,satS,14).rotation.z=Math.PI/2;
+box(5.5,5.5,4,0x334155,-4.5,0,0,satS);
+plate('SAT',8,2.4,0,4.2,1.5,satS,'#0b1d33','#fde047','bold 54px Arial');
+
+const BX=34, BY=-15;
+const board = grp(BX, BY, 0);
+box(68,34,1.6,0x166534,0,0,-1,board);
+plate('SYMBIO 700 MAIN BOARD',34,3.2,-12,13,.2,board,'#166534','#fff','bold 34px Arial',512);
+plate('PLUG J21',16,3.2,18,13,.2,board,'#0b1d33','#ffd400','bold 34px Arial',256);
+box(60,7.5,3.4,0x1e293b,0,-5,.5,board);
+const PINS=['24V R','Y1','W1/O','G','W2','Y2','X2','—','GND C'];
+const PX={};
+PINS.forEach((n,i)=>{
+  const x=-24+i*6;
+  PX[i+1]=V(BX+x,BY-5,2.4);
+  cyl(1.1,.8,0xd4af37,x,-5,2.2,board,12).rotation.x=Math.PI/2;
+  plate(String(i+1),3.4,2.4,x,.4,.3,board,'#166534','#fff','bold 82px Arial');
+  plate(n,5.6,2.8,x,-11.2,.3,board,'#ffffff','#0b1d33',n.length>3?'bold 52px Arial':'bold 74px Arial');
+});
+const xW2 = plate('KEEP J21-5 EMPTY',14,2.8,PX[5].x,BY-19,2.5,scene,'#dc2626','#fff','bold 28px Arial');
+
+const ST={R:[0xdc2626,8],C:[0x2563eb,16],Y:[0xeab308,24],Y2:[0x7c3aed,32],G:[0x16a34a,40],O:[0xea580c,48]};
+const SY=36;
+cyl(3,9,0x64748b,28,48,2,scene,16);
+plate('T-STAT CABLE (2" Hole)',22,2.6,28,53,3,scene,'#0b1d33','#fff','bold 28px Arial',384);
+const stubTag={};
+Object.entries(ST).forEach(([n,[c,x]])=>{
+  mkWire([[28,44,2],[x,40,3],[x,SY,3]],c,.55).geometry.setDrawRange(0,1e9);
+  stubTag[n]=plate(n,4.4,2.4,x,SY+2.4,4.2,scene,'#ffffff','#0b1d33','bold 72px Arial');
+});
+const wagoG = grp(ST.G[1]-2, 27, 4); box(5.5,3.5,3,0x94a3b8,0,0,0,wagoG); box(1.2,2.2,3.2,0xea580c,-1.5,0,0,wagoG); box(1.2,2.2,3.2,0xea580c,0,0,0,wagoG); box(1.2,2.2,3.2,0xea580c,1.5,0,0,wagoG);
+const wagoO = grp(ST.O[1]-2, 23, 4); box(5.5,3.5,3,0x94a3b8,0,0,0,wagoO); box(1.2,2.2,3.2,0xea580c,-1.5,0,0,wagoO); box(1.2,2.2,3.2,0xea580c,0,0,0,wagoO); box(1.2,2.2,3.2,0xea580c,1.5,0,0,wagoO);
+
+const S=n=>V(ST[n][1],SY,3);
+const actW = [['ACT1',0x111111],['ACT2',0xdc2626],['ACT3',0xffffff],['ACT5',0xea580c]].map(([n,c],i)=>{
+  const p=ZP['b'+n]; return mkWire([[-78,0,1],[-78,-14+i*1.1,5],[-54,-16+i*1.2,6],[p.x,-12,6],[p.x,-7,5],p],c,.52);
+});
+const oatW = [['OAT+',0x78350f,0],['OAT-',0x78350f,1]].map(([n,c,i])=>{
+  const p=ZP['b'+n]; return mkWire([[-71,-12+i*1.5,2],[-63,-12+i,5],[p.x,-12,5],[p.x,-7,4.5],p],c,.48);
+});
+const satW = [['SAT+',0x2563eb,0],['SAT-',0x2563eb,1]].map(([n,c,i])=>{
+  const p=ZP['b'+n]; return mkWire([[-70,-27+i*1.5,2],[-63,-22+i,5],[p.x,-15,5],[p.x,-7,4.5],p],c,.48);
+});
+
+const W = {
+  jR: mkWire([PX[1],[PX[1].x-3,-7,6],[-5,2,6],[ZP['tR'].x,2,5],ZP['tR']],0xdc2626,.55),
+  tR: mkWire([S('R'),[ST.R[1],26,6],[ZP['tR'].x+2,15,6],ZP['tR']],0xdc2626,.55),
+  jC: mkWire([PX[9],[PX[9].x+2,-6,6],[35,0,6],[ZP['tC'].x,1,5],ZP['tC']],0x2563eb,.55),
+  tC: mkWire([S('C'),[ST.C[1],24,6],[ZP['tC'].x+2,14,6],ZP['tC']],0x2563eb,.55),
+  y1In:  mkWire([S('Y'),[ST.Y[1],28,7],[ZP['tY1'].x,18,7],ZP['tY1']],0xeab308,.55),
+  y1Out: mkWire([ZP['tCC1'],[ZP['tCC1'].x+4,0,6],[PX[2].x-2,-8,6],PX[2]],0xfacc15,.6),
+  y2In:  mkWire([S('Y2'),[ST.Y2[1],26,7],[ZP['tY2'].x,16,7],ZP['tY2']],0x7c3aed,.55),
+  y2Out: mkWire([ZP['tCC2'],[ZP['tCC2'].x+6,-2,6],[PX[6].x,-8,6],PX[6]],0xa855f7,.6),
+  gIn:   mkWire([S('G'),[ST.G[1]-2,27,4]],0x16a34a,.58),
+  gZip:  mkWire([[ST.G[1]-2,27,4],[12,20,7],[ZP['tG/OCC'].x,12,6],ZP['tG/OCC']],0x16a34a,.58),
+  gJ21:  mkWire([[ST.G[1]-2,27,4],[36,12,7],[PX[4].x,-6,6],PX[4]],0x16a34a,.58),
+  oIn:   mkWire([S('O'),[ST.O[1]-2,23,4]],0xea580c,.58),
+  oZip:  mkWire([[ST.O[1]-2,23,4],[14,16,7],[ZP['tW1'].x,10,6],ZP['tW1']],0xea580c,.58),
+  oJ21:  mkWire([[ST.O[1]-2,23,4],[46,8,7],[PX[3].x,-6,6],PX[3]],0xea580c,.58),
+};
+
+const LBL=document.getElementById('labels');
+function domLabel(text,k){ const d=document.createElement('div'); d.className='lb'+(k?' '+k:''); d.textContent=text; d.style.display='none'; LBL.appendChild(d); return d; }
+LINES.forEach(l=>(l.labels||[]).forEach(o=>{ o.el=domLabel(o.t,o.k); o.v=V(...o.at); }));
+
+const $=s=>document.querySelector(s);
+const stepsEl=$('#steps');
+LINES.forEach(l=>{
+  const b=document.createElement('button'); b.type='button'; b.className='sp'; b.textContent=l.pill;
+  b.onclick=()=>{
+    userCam=false; $('#rstCam').style.display='none';
+    seek(l.start+0.01);
+    if(!playing){ playing=true; $('#bplay').textContent='❚❚ Pause'; clock0=performance.now(); t0=tNow; loop(); }
+  };
+  stepsEl.appendChild(b); l.btn=b;
+});
+
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const byId=Object.fromEntries(LINES.map(l=>[l.id,l]));
+const fr=(id,t)=>{ const l=byId[id]; return (t-l.start)/l.dur; };
+const after=(id,f,t)=>fr(id,t)>=f;
+const between=(id,a,b,t)=>{ const x=fr(id,t); return x>=a&&x<b; };
+const seg=(id,a,b,t)=>clamp((fr(id,t)-a)/(b-a));
+function lineAt(t){ let cur=LINES[0]; for(const l of LINES){ if(t>=l.start-GAP) cur=l; } return cur; }
+
+let lastLine=null;
+function setText(l,t){
+  if(l!==lastLine){
+    $('#badge').textContent=l.badge;
+    $('#title').innerHTML=`${l.title}<small>${l.sub||''}</small>`;
+    $('#bul').innerHTML=l.bul.map(b=>`<li><span class="tg ${b[0]}">${b[0]}</span><span>${b[1]}</span></li>`).join('');
+    LINES.forEach(x=>x.btn.classList.toggle('active',x===l));
+    l.btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+    lastLine=l;
+  }
+  const f=fr(l.id,t); let nowI=-1; l.bul.forEach((b,i)=>{ if(f>=b[2]-.001) nowI=i; });
+  [...$('#bul').children].forEach((li,i)=>li.classList.toggle('on',i<=nowI));
+  $('#prog i').style.width=(100*clamp(t/TOTAL))+'%';
+  const s=Math.floor(t),m=Math.floor(s/60);
+  $('#time').textContent=`${m}:${String(s%60).padStart(2,'0')} / ${Math.floor(TOTAL/60)}:${String(Math.floor(TOTAL%60)).padStart(2,'0')}`;
+}
+
+const camP=V(0,0,0), camL=V(0,0,0);
+function camFor(t){
+  if(userCam){ controls.update(); return; }
+  const l=lineAt(t); const i=LINES.indexOf(l); const prev=LINES[Math.max(0,i-1)];
+  const k=ease(clamp((t-(l.start-GAP))/1.0));
+  const a=V(...prev.cam.p), b=V(...l.cam.p), la=V(...prev.cam.l), lb=V(...l.cam.l);
+  camP.copy(a.lerp(b,k)); camL.copy(la.lerp(lb,k));
+  if(camera.aspect < 0.85) camP.z *= 1.68;
+  camera.position.copy(camP); controls.target.copy(camL); controls.update();
+}
+
+const WTL=[
+  [W.jR,'s3',.12,.38],[W.tR,'s3',.18,.44],[W.jC,'s3',.5,.76],[W.tC,'s3',.56,.82],
+  [W.y1In,'s4',.1,.3],[W.y1Out,'s4',.26,.46],[W.y2In,'s4',.5,.7],[W.y2Out,'s4',.66,.86],
+  [W.gIn,'s5',.08,.18],[W.gZip,'s5',.16,.34],[W.gJ21,'s5',.22,.4],
+  [W.oIn,'s5',.42,.52],[W.oZip,'s5',.5,.68],[W.oJ21,'s5',.56,.74]
+];
+
+function state(T){
+  const hl=(o,c)=>setHL(o,c,T);
+  const af=[.08,.28,.48,.68];
+  actW.forEach((w,i)=>draw(w, fr('s1',T)<0?0:ease(seg('s1',af[i],af[i]+.18,T))));
+  oatW.forEach(w=>draw(w, fr('s2',T)<0?0:ease(seg('s2',.1,.4,T))));
+  satW.forEach(w=>draw(w, fr('s2',T)<0?0:ease(seg('s2',.5,.8,T))));
+  WTL.forEach(([w,line,a,b])=>draw(w, fr(line,T)<0?0:ease(seg(line,a,b,T))));
+  hl(mot, between('s1',0,1,T));
+  hl(oatS, between('s2',.1,.5,T)); hl(satS, between('s2',.5,1,T));
+  hl(wagoG, between('s5',.08,.42,T)); hl(wagoO, between('s5',.42,.78,T));
+  vis(xW2, after('s5',.72,T));
+}
+
+function placeLabels(t){
+  const W_=canvas.clientWidth,H_=canvas.clientHeight; const l=lineAt(t); const v=V(0,0,0);
+  LINES.forEach(L_=>(L_.labels||[]).forEach(o=>{
+    const on = (L_===l && fr(l.id,t)>=o.f);
+    if(!on){ o.el.style.display='none'; return; }
+    v.copy(o.v).project(camera);
+    if(v.z>1){ o.el.style.display='none'; return; }
+    o.el.style.display='block';
+    o.el.style.left=((v.x+1)/2*W_)+'px';
+    o.el.style.top=((1-v.y)/2*H_-6)+'px';
+  }));
+}
+
+function resize(){ const r=canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.fov=camera.aspect<.8?54:42; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+
+let playing=true,t0=0,clock0=performance.now(),tNow=0;
+$('#bplay').textContent='❚❚ Pause';
+function render(t){ t=clamp(t,0,TOTAL); const l=lineAt(t); setText(l,t); camFor(t); state(t); renderer.render(scene,camera); placeLabels(t); }
+function loop(){
+  if(playing){
+    tNow=t0+(performance.now()-clock0)/1000;
+    if(tNow>=TOTAL){ playing=false; $('#bplay').textContent='▶ Play'; tNow=TOTAL; }
+  }
+  render(tNow);
+  if(playing || userCam) requestAnimationFrame(loop);
+}
+function seek(t){ tNow=clamp(t,0,TOTAL); t0=tNow; clock0=performance.now(); render(tNow); }
+$('#rstCam').onclick=()=>{ userCam=false; $('#rstCam').style.display='none'; render(tNow); };
+$('#bplay').onclick=()=>{ playing=!playing; $('#bplay').textContent=playing?'❚❚ Pause':'▶ Play'; if(playing){ clock0=performance.now(); t0=tNow; loop(); } };
+$('#bnext').onclick=()=>{ userCam=false; $('#rstCam').style.display='none'; const i=LINES.indexOf(lineAt(tNow)); if(i<LINES.length-1) seek(LINES[i+1].start+0.01); };
+$('#bprev').onclick=()=>{ userCam=false; $('#rstCam').style.display='none'; const l=lineAt(tNow),i=LINES.indexOf(l); seek((tNow-l.start>2||i===0)?l.start+0.01:LINES[i-1].start+0.01); };
+$('#prog').onclick=e=>{ const r=e.currentTarget.getBoundingClientRect(); seek(TOTAL*(e.clientX-r.left)/r.width); };
+canvas.addEventListener('pointerdown',()=>{ if(!playing && !userCam) requestAnimationFrame(loop); });
+seek(0.2);
+loop();
+window.__ready=true;
+</script>
+</body>
+</html>
