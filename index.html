@@ -340,6 +340,39 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:700
 .fvbody video{flex:1;width:100%;height:100%;max-height:100%;background:#000}
 .fvfoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy);color:#cfdbe6;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff22}
 .fvfoot a,.fvfoot button{padding:8px 14px;border-radius:10px;border:0;background:var(--teal);color:#fff;font:700 14px var(--cond);text-decoration:none;cursor:pointer}
+
+/* --- Simplified Main Screen: Workplace Distance, Weather & 2x2 Action Grid (v13) --- */
+.tripwx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.twbox{background:#fff;border-radius:16px;padding:12px 13px;box-shadow:0 1px 0 var(--steel2),0 6px 18px #0d22380c;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.twlbl{font:700 11px var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.twbig{font:700 20px/1.15 var(--cond);color:var(--navy);margin:4px 0 2px}
+.twsub{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.twtip{margin-top:6px;padding:4px 8px;border-radius:8px;background:#FFF4D6;color:#6E4500;font-size:11.5px;font-weight:700;line-height:1.25}
+.twtip.ok{background:#E2F3E8;color:#14532D}
+.twlinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.twpill{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:8px;background:var(--steel);color:var(--navy);font:700 12px var(--cond);text-decoration:none}
+.twpill.go{background:var(--teal);color:#fff}
+.quickplain{background:#E6F6F4;border:1.5px solid #B6E4DF;border-left:5px solid var(--teal);border-radius:14px;padding:12px 14px;margin-top:12px}
+.quickplain .lbl{font:700 11.5px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:#0A6B64;margin-bottom:4px}
+.quickplain .pts{margin:0;padding-left:18px;font-size:14px;line-height:1.4;color:var(--navy)}
+.quickplain .pts li{margin:2px 0}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.acttile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:88px;padding:13px 14px;border-radius:16px;border:0;text-align:left;text-decoration:none;cursor:pointer;font-family:var(--body);box-shadow:0 3px 0 #CBD6E0;background:#fff;color:var(--navy);width:100%}
+.acttile:active{transform:translateY(2px)}
+.acttile .aic{font-size:22px;line-height:1;margin-bottom:5px}
+.acttile b{display:block;font:700 17px/1.15 var(--cond);letter-spacing:.01em}
+.acttile small{display:block;font-size:12px;line-height:1.25;opacity:.85;margin-top:2px}
+.acttile.pdf{background:#F2A900;color:var(--navy);box-shadow:0 4px 0 #B97F00}
+.acttile.d3{background:linear-gradient(135deg,#0D2238,#16324F);color:#fff;box-shadow:0 4px 0 #07131F}
+.acttile.d3 small{color:#7FE0D6;opacity:1}
+.acttile.parts{background:#EEF6F6;border:1.5px solid #C5E2DF;box-shadow:0 3px 0 #C5E2DF}
+.acttile.steps{background:#F1F4F8;border:1.5px solid #D3DDE7;box-shadow:0 3px 0 #CBD6E0}
+.accbox summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font:700 19px var(--cond);color:var(--navy)}
+.accbox summary::-webkit-details-marker{display:none}
+.accbox .chev{font-size:22px;color:var(--muted);transition:transform .2s}
+.accbox[open] .chev{transform:rotate(90deg)}
+.accbox .offpack{margin-top:12px;padding:0;box-shadow:none;background:transparent;border-radius:0}
+@media(max-width:360px){.tripwx,.actgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -707,34 +740,88 @@ function offFilesCard(j){
 function animBtn(j){const g=priGuide(j);if(!g)return'';const s=FILES.has(g.key);return `<button type="button" class="btn guidebtn anim3d" data-openjob="${esc(j.id)}" data-filekey="${esc(g.key)}"><span style="font-size:28px;line-height:1;flex:none">📐</span><span>3D Animated Guide · Look up everything in 3D<small>${s?'Saved on phone ✓ Opens with no signal':'Tap to open interactive 3D walkthrough'}</small></span></button>`}
 function guideBtn(j){const p=priPdf(j);if(p){const s=FILES.has(p.key);return `<button type="button" class="btn guidebtn" data-openjob="${esc(j.id)}" data-filekey="${esc(p.key)}"><span style="font-size:28px;line-height:1;flex:none">📄</span><span>${esc(p.title)}<small>${s?'Saved on phone ✓ Opens with no signal':'Tap to open or download for offline'}</small></span></button>`}return j.pdf_url?`<a class="btn guidebtn" href="${esc(j.pdf_url)}" target="_blank" rel="noopener"><span style="font-size:28px;line-height:1;flex:none">📄</span><span>Open PDF guide &amp; setup sheet<small>Arrows, start-up and commissioning</small></span></a>`:''}
 function manualsBtn(j){const m=model(j.model_id);if(!m)return'';const mc=(m.manuals||[]).length;return `<a class="btn ghost" href="#unit-${esc(m.id)}">📚 Unit &amp; Manuals${mc?` (${mc})`:''}</a>`}
+const SHOP={name:'Serenity Air Shop',short:'Puyallup Shop',addr:'3211 23rd St SW, Puyallup, WA 98373',lat:47.16194,lng:-122.32273};
+const CITY_LL={enumclaw:[47.2043,-121.9915],puyallup:[47.1854,-122.2929],tacoma:[47.2529,-122.4443],'university place':[47.2357,-122.5504],sumner:[47.2032,-122.2404],'federal way':[47.3223,-122.3126],kent:[47.3809,-122.2348],'black diamond':[47.3087,-122.0031],auburn:[47.3073,-122.2285],'bonney lake':[47.177,-122.1865],buckley:[47.1632,-122.0273],orting:[47.0979,-122.2032],spanaway:[47.104,-122.4346],graham:[47.0529,-122.2943],lakewood:[47.1718,-122.5185],fife:[47.2393,-122.3571],milton:[47.2482,-122.3132],edgewood:[47.2501,-122.2937],renton:[47.4829,-122.2171],seattle:[47.6062,-122.3321],olympia:[47.0379,-122.9007],'gig harbor':[47.3293,-122.5801],lacey:[47.0343,-122.8232],yelm:[46.942,-122.606]};
+function wmoInfo(c){const n=+c;if(n===0)return['☀️','Clear'];if(n>=1&&n<=3)return['⛅',n===1?'Mostly clear':n===2?'Partly cloudy':'Overcast'];if(n===45||n===48)return['🌫️','Fog'];if(n>=51&&n<=57)return['🌦️','Drizzle'];if(n>=61&&n<=65)return['🌧️','Rain'];if(n===66||n===67)return['🌨️','Freezing rain'];if(n>=71&&n<=77)return['❄️','Snow'];if(n>=80&&n<=82)return['🌧️','Showers'];if(n>=95)return['⛈️','Storm'];return['🌤️','Cloudy']}
+function jobCoords(j){const t=j&&j.results&&j.results._trip;if(t&&t.lat!=null&&t.lng!=null)return[+t.lat,+t.lng];const c=String((j&&j.city)||(j&&j.address)||'').split(',')[0].trim().toLowerCase();return CITY_LL[c]||null}
+function havMi(a,b){const R=3958.8,r=x=>x*Math.PI/180,dLat=r(b[0]-a[0]),dLon=r(b[1]-a[1]),h=Math.sin(dLat/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function tripWxHtml(j){
+ if(!j)return'';
+ const tr=(j.results&&j.results._trip)||{},cached=store.get('fb-tw-'+j.id,null);
+ const cFresh=cached&&cached.at&&(Date.now()-cached.at<2*3600*1000)&&cached.date===j.job_date;
+ const dist=cFresh&&cached.miles?cached:tr.shop_miles!=null?{miles:tr.shop_miles,mins:tr.shop_mins}:null;
+ const coords=jobCoords(j);
+ const fbMi=coords?Math.round(havMi([SHOP.lat,SHOP.lng],coords)*12.8)/10:null;
+ const fbMin=fbMi!=null?Math.max(5,Math.round(fbMi/36*60)):null;
+ const miShow=dist?dist.miles:fbMi,mnShow=dist?dist.mins:fbMin;
+ const qDst=encodeURIComponent(j.address||j.city||''),qOrg=encodeURIComponent(SHOP.addr);
+ const shopUrl=`https://www.google.com/maps/dir/?api=1&origin=${qOrg}&destination=${qDst}`;
+ const hereUrl=`https://www.google.com/maps/dir/?api=1&destination=${qDst}`;
+ const cityShort=String(j.city||j.address||'Job').split(',')[0].trim();
+ const wx=(cFresh&&cached.wx)||tr.wx||null;
+ const [wIc,wDesc]=wx?wmoInfo(wx.code):['🌤️','Tap Wi-Fi to load'];
+ const wet=wx&&((wx.prob!=null&&+wx.prob>=50)||[51,53,55,61,63,65,66,67,71,73,75,80,81,82,95].includes(+wx.code));
+ const wTip=wx?(wx.tip||(wet?'Rain/wet: cover flares & outdoor board':(+wx.low<=35?'Cold: watch condensation & lineset':'Dry weather window'))):'';
+ const dTxt=j.job_date?new Date(j.job_date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+ return `<div class="tripwx" data-tripwx="${esc(j.id)}">`
+  +`<div class="twbox"><div><div class="twlbl">🏢 Shop ↔ Job</div><div class="twbig">${miShow!=null?`${miShow} mi · ~${mnShow}m`:esc(cityShort)}</div><div class="twsub">${esc(SHOP.short)} → ${esc(cityShort)}${!dist&&fbMi?' (est)':''}</div></div>${qDst?`<div class="twlinks"><a class="twpill go" href="${shopUrl}" target="_blank" rel="noopener">Shop route</a><a class="twpill" href="${hereUrl}" target="_blank" rel="noopener">From here</a></div>`:''}</div>`
+  +`<div class="twbox"><div><div class="twlbl">${wIc} Weather${dTxt?' · '+esc(dTxt):''}</div><div class="twbig">${wx?`${wIc} ${Math.round(wx.high)}° / ${Math.round(wx.low)}°F`:'Forecast'}</div><div class="twsub">${wx?`${esc(wx.desc||wDesc)}${wx.prob!=null?` · ${wx.prob}% rain`:''}${wx.wind!=null?` · ${Math.round(wx.wind)} mph`:''}`:(navigator.onLine?'Checking forecast…':'Needs signal once')}</div></div>${wTip?`<div class="twtip ${wet?'':'ok'}">${wet?'☔ ':''}${esc(wTip)}</div>`:''}</div>`
+  +`</div>`;
+}
+async function hydTripWx(j){
+ if(!j||!navigator.onLine)return;
+ const cached=store.get('fb-tw-'+j.id,null);
+ if(cached&&cached.at&&(Date.now()-cached.at<2*3600*1000)&&cached.date===j.job_date&&cached.wx)return;
+ const coords=jobCoords(j);if(!coords)return;
+ const tr=(j.results&&j.results._trip)||{};
+ let miles=tr.shop_miles!=null?+tr.shop_miles:null,mins=tr.shop_mins!=null?+tr.shop_mins:null,wx=cached&&cached.wx?cached.wx:(tr.wx||null);
+ try{
+  const reqs=[];
+  if(miles==null)reqs.push(fetch(`https://router.project-osrm.org/route/v1/driving/${SHOP.lng},${SHOP.lat};${coords[1]},${coords[0]}?overview=false`).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.routes&&d.routes[0]){miles=Math.round(d.routes[0].distance/160.934)/10;mins=Math.round(d.routes[0].duration/60)}}).catch(()=>{}));
+  reqs.push(fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles&forecast_days=7`).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.daily&&d.daily.time){const i=Math.max(0,d.daily.time.indexOf(j.job_date));const [,desc]=wmoInfo(d.daily.weather_code[i]);wx=Object.assign({},wx||{},{date:d.daily.time[i],code:d.daily.weather_code[i],desc,high:d.daily.temperature_2m_max[i],low:d.daily.temperature_2m_min[i],prob:d.daily.precipitation_probability_max[i],wind:d.daily.wind_speed_10m_max[i]})}}).catch(()=>{}));
+  await Promise.all(reqs);
+  store.set('fb-tw-'+j.id,{at:Date.now(),date:j.job_date,miles,mins,wx});
+  $$(`[data-tripwx="${j.id}"]`).forEach(el=>{el.outerHTML=tripWxHtml(j)});
+ }catch(_){}
+}
+function plainQuickCard(j){
+ const s=String((j&&j.plain_summary)||'').trim();if(!s)return'';
+ const pts=s.split(/\s+(?=\d+[.)]\s)/).map(x=>x.replace(/^\d+[.)]\s*/,'').trim()).filter(Boolean);
+ const body=pts.length>1?`<ol class="pts">${pts.slice(0,5).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:`<p style="margin:0;font-size:14.5px;line-height:1.4;color:var(--navy)">${esc(s)}</p>`;
+ return `<div class="quickplain"><div class="lbl">⚡ At a glance · Read first</div>${body}</div>`;
+}
+function mainActionsHtml(j,inJob){
+ const g=priGuide(j),p=priPdf(j),ph=phList(j).length,steps=j.steps||[],sd=steps.filter((_,si)=>stepDone(j,si)).length,vCnt=(j.videos||[]).length,m=model(j.model_id);
+ const pdfTile=p?`<button type="button" class="acttile pdf" data-openjob="${esc(j.id)}" data-filekey="${esc(p.key)}"><span class="aic">📄</span><span><b>Simple PDF Guide</b><small>${FILES.has(p.key)?'Saved offline ✓':'Tap to open · arrows &amp; wiring'}</small></span></button>`:(j.pdf_url?`<a class="acttile pdf" href="${esc(j.pdf_url)}" target="_blank" rel="noopener"><span class="aic">📄</span><span><b>Open PDF Guide</b><small>Arrows &amp; start-up</small></span></a>`:'');
+ const d3Tile=g?`<button type="button" class="acttile d3" data-openjob="${esc(j.id)}" data-filekey="${esc(g.key)}"><span class="aic">📐</span><span><b>3D Guide &amp; Voice</b><small>${FILES.has(g.key)?'Saved offline ✓':'Animated 3D + photos'}</small></span></button>`:(vCnt?`<a class="acttile d3" href="#sec-${esc(j.id)}-videos"><span class="aic">▶</span><span><b>Watch First (${vCnt})</b><small>Videos for this job</small></span></a>`:'');
+ const photosTile=`<a class="acttile parts" href="#sec-${esc(j.id)}-photos"><span class="aic">📸</span><span><b>Site Photos (${ph})</b><small>Existing unit &amp; panel</small></span></a>`;
+ const fourthTile=inJob
+  ?(m?`<a class="acttile steps" href="#unit-${esc(m.id)}"><span class="aic">📚</span><span><b>Unit &amp; Manuals</b><small>${(m.manuals||[]).length} manuals &amp; codes</small></span></a>`:(vCnt?`<a class="acttile steps" href="#sec-${esc(j.id)}-videos"><span class="aic">▶</span><span><b>Video${vCnt===1?'':'s'} (${vCnt})</b><small>Watch how-to clip${vCnt===1?'':'s'}</small></span></a>`:''))
+  :`<a class="acttile steps" href="#job-${esc(j.id)}"><span class="aic">✅</span><span><b>Steps &amp; Tools</b><small>${sd}/${steps.length} done${vCnt?` · ${vCnt} video${vCnt===1?'':'s'}`:''}</small></span></a>`;
+ return `<div class="actgrid">${pdfTile}${d3Tile}${photosTile}${fourthTile}</div>`;
+}
 function vToday(){const t=today();const up=DB.jobs.filter(j=>j.job_date>=t&&j.status!=='Done').sort((a,b)=>a.job_date.localeCompare(b.job_date));const n=up[0];
  const dateL=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'America/Los_Angeles'});
  if(!n)return page({nav:'today',eyebrow:dateL,title:greet()+', Bohdan',body:installCard()+`<div class="card empty"><h2>No jobs on the board</h2><p>New jobs come in from ServiceTitan every morning at 3:37 AM.</p></div>`});
- const st=stages(n),offV=(n.videos||[]).filter(v=>v.storage_path&&FILES.has(v.storage_path)).length;
  return page({nav:'today',eyebrow:dateL,title:greet()+', Bohdan',body:stag([
   installCard(),
   jobCardDl(n,true),
+  tripWxHtml(n),
+  plainQuickCard(n),
+  mainActionsHtml(n,false),
   partsHeroHtml(n),
-  animBtn(n),
-  guideBtn(n),
-  nextHtml(n,st),
-  `<a class="btn ghost" href="#job-${esc(n.id)}">🔧 Whole job, steps &amp; offline explanations</a>`,
-  (n.videos||[]).length?`<a class="btn ghost vidlink" href="#sec-${esc(n.id)}-videos">▶ Watch ${n.videos.length} videos${offV?` (${offV} offline ✓)`:''}</a>`:'',
-  manualsBtn(n),
-  offlBox(n),
   up.length>1?`<div class="card"><h2>Coming up</h2>${up.slice(1).map(j=>jobCardDl(j)).join('<div style="height:12px"></div>')}</div>`:''])})}
-function vJob(id){const j=job(id);if(!j)return vMissing();const st=stages(j);const dn=st.filter(x=>x.done).length;const m=model(j.model_id);
+function vJob(id){const j=job(id);if(!j)return vMissing();const st=stages(j);const dn=st.filter(x=>x.done).length;const assets=jobAssets(j);
  return page({nav:'jobs',back:'#today',backL:'Today',eyebrow:`Job ${esc(j.job_no)} · ${esc(j.window_text||'')}`,title:esc(j.title),bar:dn/st.length*100,barL:`${dn} of ${st.length} parts of the day done`,body:stag([
+  tripWxHtml(j),
+  plainQuickCard(j),
+  mainActionsHtml(j,true),
   partsHeroHtml(j),
-  animBtn(j),
-  guideBtn(j),
-  offFilesCard(j),
   nextHtml(j,st),
+  `<h2 style="margin:24px 2px 0">Your day on this job</h2>`,roadHtml(j,st),
   videosCard(j),
-  offlBox(j),
-  `<h2 style="margin:30px 2px 0;padding-top:4px">Your day on this job</h2>`,roadHtml(j,st),
-  `<h2 style="margin:30px 2px 0;padding-top:4px">Need something?</h2>`,tilesHtml(j),
-  manualsBtn(j),
+  `<h2 style="margin:24px 2px 0">Quick tools</h2>`,tilesHtml(j),
+  `<details class="card accbox"><summary><span>📥 All Offline Files &amp; Manuals (${assets.length})</span><span class="chev">›</span></summary>${offFilesCard(j)}</details>`,
   `<button class="btn amber" data-call="dylan">Not sure? Call Dylan</button>`])})}
 function secPage(j,title,eyebrow,body){return page({nav:'jobs',back:'#job-'+j.id,backL:'Back to the job',eyebrow,title,body})}
 function vSec(id,name){const j=job(id);if(!j)return vMissing();const pack=j.pack||[],pk=store.get('fb-pack-'+j.id,{}),r=j.results||{};
@@ -876,7 +963,7 @@ function wire(h){
  let m;
  const jm=h.match(/^(?:job|guide)-(.+)$/)||h.match(/^step-(.+)-\d+$/)||h.match(/^sec-(.+)-[a-z]+$/);
  const jj=jm?job(jm[1]):(h==='today'||!h?DB.jobs.filter(x=>x.job_date>=today()&&x.status!=='Done').sort((a,b)=>a.job_date.localeCompare(b.job_date))[0]:null);
- if(jj){$$('[data-ph]').forEach(b=>b.onclick=()=>lightbox(jj,+b.dataset.ph));$$('[data-pkph]').forEach(b=>b.onclick=()=>lightbox(jj,+b.dataset.pkph,packPhotos(jj)));loadImgs(jj);
+ if(jj){$$('[data-ph]').forEach(b=>b.onclick=()=>lightbox(jj,+b.dataset.ph));$$('[data-pkph]').forEach(b=>b.onclick=()=>lightbox(jj,+b.dataset.pkph,packPhotos(jj)));loadImgs(jj);hydTripWx(jj);
   const si=$('#snapin');if(si){si.onchange=async()=>{const file=si.files[0];if(!file)return;const im=$('#snapimg');im.src=URL.createObjectURL(file);im.hidden=false;$('#snapstat').innerHTML='<div class="note">Sending the photo…</div>';
     try{const img=await shrink(file);const rs=await send('fb_upload',{tok:TOK(),job:jj.id,img,kind:'nameplate',note:null});if(rs.error)throw rs.error;if(rs.queued){DB.uploads=[{id:'q'+Date.now(),job_id:jj.id,kind:'nameplate',status:'queued',result:{},created_at:new Date().toISOString()},...(DB.uploads||[])];saveCopy();$('#snapstat').innerHTML=uploadsHtml(jj);toast(QMSG);return}DB.uploads=[rs.data,...(DB.uploads||[])];$('#snapstat').innerHTML=uploadsHtml(jj);toast('Photo sent ✓');const r=im.getBoundingClientRect();burst(r.left+r.width/2,r.top+40)}catch(e){$('#snapstat').innerHTML=`<div class="note stop">Not sent: ${esc(e.message)}. Check signal and try again.</div>`}};
    $('#snapsave').onclick=async()=>{const res=Object.assign({},jj.results||{},{new_model:$('#snapmodel').value.trim(),new_serial:$('#snapserial').value.trim(),install_date:today()});const rs=await send('fb_save_results',{tok:TOK(),job:jj.id,res,st:jj.status==='Scheduled'?'In progress':jj.status});if(rs.error)return toast('Not saved: '+rs.error.message);jj.results=res;if(jj.status==='Scheduled')jj.status='In progress';saveCopy();toast(rs.queued?QMSG:'Model and serial saved ✓');const r=$('#snapsave').getBoundingClientRect();burst(r.left+r.width/2,r.top)}}}
