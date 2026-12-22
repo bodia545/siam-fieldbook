@@ -448,6 +448,27 @@ label.f input,label.f textarea,label.f select,.search{border:2px solid var(--ste
 .pad button{background:var(--ground);box-shadow:none;font-weight:900}.pad button:active{background:var(--violet)}
 .dots span.on{background:var(--violet);border-color:var(--violet)}
 #netbar>div{margin:0 18px 8px;padding:10px 16px;border-radius:18px;font-weight:600}
+/* parts list */
+.p3{display:block;flex:none;width:var(--p,84px);height:var(--p,84px);background:url(parts3d.webp) 0 0/1000% 600% no-repeat;filter:drop-shadow(0 5px 5px #2a180a2e)}
+.c8{background:linear-gradient(170deg,#FFB057,#FF8F2B);box-shadow:0 12px 22px -12px #C2600Cb0;color:var(--ink)}
+.pbar{display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;margin:0 -18px;padding:8px 18px 10px;background:var(--ground)}.pbar b{flex:none;font:900 21px var(--body);font-variant-numeric:tabular-nums}.pbar .bar{flex:1;margin:0;height:14px}.pbar .bar i{width:0;background:var(--green);transition:width .3s}
+.phd{display:flex;align-items:center;justify-content:space-between;margin:12px 4px 10px}.phd h2{font-size:22px}.phd button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#fff;box-shadow:var(--sh);color:var(--ink);font:800 15px var(--body);cursor:pointer}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:158px;padding:14px 8px 12px;border:0;border-radius:26px;background:#fff;box-shadow:var(--sh);color:var(--ink);font-family:var(--body);text-align:center;cursor:pointer;transition:transform .12s,background .15s;touch-action:manipulation}
+.pt:active{transform:scale(.96)}.pt b{max-width:100%;overflow-wrap:anywhere;font:900 17px/1.15 var(--body)}.pt small{font:700 15px/1.15 var(--body);color:var(--muted);margin-top:-2px}
+.pt .ck{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--ground);color:transparent;display:grid;place-items:center;font:900 19px var(--body);box-shadow:inset 0 0 0 3px var(--steel2)}
+.pt.on{background:#CFF3DF;box-shadow:inset 0 0 0 3px var(--green)}.pt.on .ck{background:var(--green);color:#fff;box-shadow:none}.pt.on .p3,.pt.on .pph{opacity:.55}.pt.on small{color:#2F5F45}
+.pph{width:84px;height:84px;border-radius:18px;object-fit:cover;background:var(--steel)}
+.pwhy{display:flex;gap:14px;align-items:center;padding:12px 16px}.pwhy .p3{--p:56px}.pwhy .packthumb{flex:0 0 56px;width:56px;height:56px}.pwhy b{display:block;font:800 17px/1.2 var(--body)}.pwhy span{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+/* my photos */
+.tl.off{opacity:.5}
+label.tl{cursor:pointer}
+.shgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.sh{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--steel)}.sh>button[data-shv]{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}.sh img{width:100%;height:100%;object-fit:cover;display:block}
+.sb{position:absolute;left:6px;bottom:6px;padding:4px 8px;border-radius:10px;background:#2A2420e0;color:#fff;font:800 12px/1.1 var(--body);pointer-events:none}.sb.b{background:var(--blue)}.sb.g{background:var(--green)}.sb.y{background:var(--amber);color:var(--ink)}.sb.r{background:var(--red)}
+.sx{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#fff;font:900 17px var(--body);text-shadow:0 1px 5px #000,0 0 2px #000;cursor:pointer}
+/* three quiet buttons */
+.quiet.q3{grid-template-columns:repeat(3,1fr);gap:10px}.quiet.q3 a{flex-direction:column;gap:4px;min-height:84px;font-size:16px}.quiet.q3 .i3{--s:38px}
 @media(max-width:374px){.tl{font-size:22px;gap:10px}.tl .i3{--s:58px}.w4 .i3{--s:54px}.w4{font-size:19px;gap:9px}.r2 .i3{--s:70px}.w2{font-size:19px}.rowb small{display:none}.face{width:70px;height:70px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -831,6 +852,68 @@ const row=(k,t,sm,at,good)=>`<${/^href=/.test(at)?'a':'button type="button"'} cl
 const rows=a=>{const x=a.filter(Boolean);return x.length?`<div class="rows">${x.join('')}</div>`:''};
 const openAt=(j,it)=>`data-openjob="${esc(j.id)}" data-filekey="${esc(it.key)}"`;
 
+/* ---------- parts list: one 3D picture for each thing, tap = check mark ---------- */
+const P3='head hp lineset pad cover drain cable surge holesaw stud level flare cutter torque nitro soap vac micron hex tag cloth shoes salt gloves glasses gauges tank drill stat tape furnace ahu filter cap contactor board flex duct statwire ladder dolly recover leak pump screws gas caulk shopvac light paper meter clamp torch elbow disco breaker bracket insul bag flash'.split(' ');
+const PK=[['head',/wall head|\bhead\b|MSZ/i],['stat',/thermostat|\bT6\b|TH6220|THX|S1200|\bTC500/i],['furnace',/furnace|unit heater|reznor/i],['ahu',/air handler|cased coil|heat kit|\bcoil\b|5TDM/i],['board',/board|module|\bRDS\b|sensor|detector \+ tube|economizer/i],['hp',/heat pump|\bHP\b|condenser|outdoor unit|\bMUZ|WSK090/i],['statwire',/stat (?:cable|wire)|18\/\d|thermostat wire/i],['recover',/recover/i],['tank',/tank|R-?(?:22|454B|410A|32)\b(?!.*gauge)/i],['gauges',/gauge(?!.*micron)|manifold|manometer/i],['lineset',/line ?set|copper line/i],['pump',/condensate pump/i],['drain',/drain|p-?trap|pvc/i],['filter',/filter/i],['pad',/\bpad\b|riser/i],['bracket',/bracket|strut|rod/i],['cover',/line cover|wall cap/i],['gas',/gas (?:shutoff|pipe|valve)|drip leg|pipe dope|union/i],['surge',/surge/i],['breaker',/breaker/i],['disco',/disconnect|whip|fuse/i],['cable',/cable|\bwire\b|14\/2/i],['holesaw',/hole ?saw/i],['drill',/drill/i],['stud',/stud/i],['level',/level/i],['flare',/flare/i],['cutter',/cutter|reamer/i],['torque',/torque|wrench/i],['nitro',/nitrogen/i],['soap',/soap|bubble/i],['vac',/vacuum pump|\bvac\b/i],['micron',/micron|core tool/i],['hex',/hex|allen|valve key/i],['leak',/leak detector/i],['tag',/\btag|lock.?out|LOTO/i],['cloth',/cloth|canopy|tarp/i],['shoes',/shoe/i],['salt',/salt/i],['gloves',/glove|PPE/i],['glasses',/glasses/i],['ladder',/ladder|lift/i],['dolly',/dolly|hand truck/i],['duct',/duct|vent|roof jack/i],['tape',/tape|mastic/i],['caulk',/caulk|putty|silicone|sleeve|gasket/i],['screws',/screw|anchor/i],['meter',/multimeter|thermometer|scale|analyzer/i],['paper',/paper|form|pdf|label/i],['cap',/capacitor/i],['contactor',/contactor/i],['insul',/insulation/i]];
+const pic=p=>{let k=p.icon;if(P3.indexOf(k)<0){const f=PK.find(([,r])=>r.test(p.t));k=f?f[0]:'bag'}const n=P3.indexOf(k);return `<i class="p3" aria-hidden="true" style="background-position:${(n%10)*100/9}% ${Math.floor(n/10)*20}%"></i>`};
+const pKey=p=>'t:'+p.t;
+const packState=j=>{const pk=store.get('fb-pack-'+j.id,{}),a=(j.pack||[]).map(normPack);return{pk,a,n:a.length,done:a.filter((p,i)=>pk[pKey(p)]||pk[i]).length}};
+function packPage(j){const {pk,a,n,done}=packState(j);if(!n)return['<div class="card empty">Nothing special for this job.</div>'];
+ const tool=p=>/tool|safety|truck/i.test(p.cat||''),groups=[['Pick up',a.map((p,i)=>[p,i]).filter(([p])=>!tool(p))],['Tools on the truck',a.map((p,i)=>[p,i]).filter(([p])=>tool(p))]].filter(g=>g[1].length);
+ const pps=packPhotos(j),li=new Map(pps.map((x,k)=>[x.pi,k]));
+ return[`<div class="pbar"><b id="pcnt">${done} of ${n}</b><div class="bar"><i id="pbarw" style="width:${done/n*100}%"></i></div></div>`,
+  ...groups.map(([t,g],gi)=>`<section><div class="phd"><h2>${t}</h2><button type="button" data-pall="${g.map(x=>x[1]).join(',')}">Check all</button></div><div class="pgrid">${g.map(([p,i])=>{const on=pk[pKey(p)]||pk[i];return `<button type="button" class="pt ${on?'on':''}" data-pt="${i}" aria-pressed="${on?'true':'false'}">${p.photo_id||p.img?`<img class="pph" data-pkid="${esc(p.photo_id||'')}" data-pksrc="${esc(p.img||'')}" alt="">`:pic(p)}<b>${esc(p.t)}</b>${p.qty&&p.qty!=='1'?`<small>${esc(p.qty)}</small>`:''}<span class="ck" aria-hidden="true">✓</span></button>`}).join('')}</div></section>`),
+  `<details class="fold"><summary>Sizes and why${CHV}</summary><div class="rows">${a.map((p,i)=>`<div class="pwhy">${li.has(i)?`<button type="button" class="packthumb" data-pkph="${li.get(i)}" aria-label="Zoom ${esc(p.t)}"><img data-pkid="${esc(p.photo_id||'')}" data-pksrc="${esc(p.img||'')}" alt=""></button>`:pic(p)}<div><b>${esc(p.t)}${p.qty&&p.qty!=='1'?', '+esc(p.qty):''}</b>${p.spec?`<span>${esc(p.spec)}</span>`:''}${p.why?`<span class="muted">${esc(p.why)}</span>`:''}</div></div>`).join('')}</div></details>`]}
+function wirePack(j){const upd=()=>{const s=packState(j);const c=$('#pcnt');if(c)c.textContent=`${s.done} of ${s.n}`;const w=$('#pbarw');if(w)w.style.width=s.done/s.n*100+'%';$$('[data-pt]').forEach(b=>{const p=s.a[+b.dataset.pt],on=!!s.pk[pKey(p)];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return s};
+ /* old check marks were saved by number: move them to the name once */
+ const s0=packState(j);let ch=false;s0.a.forEach((p,i)=>{if(s0.pk[i]!==undefined){if(s0.pk[i])s0.pk[pKey(p)]=true;delete s0.pk[i];ch=true}});if(ch)store.set('fb-pack-'+j.id,s0.pk);
+ const set=(ix,v)=>{const s=packState(j);ix.forEach(i=>{const k=pKey(s.a[i]);if(v)s.pk[k]=true;else delete s.pk[k]});store.set('fb-pack-'+j.id,s.pk);const z=upd();if(v&&z.done===z.n){burst(innerWidth/2,innerHeight/3);toast('Everything is packed ✓')}};
+ $$('[data-pt]').forEach(b=>b.onclick=()=>set([+b.dataset.pt],!b.classList.contains('on')));
+ $$('[data-pall]').forEach(b=>b.onclick=()=>set(b.dataset.pall.split(',').map(Number),true))}
+
+/* ---------- my photos: up to 100 for each job. They wait on the phone until he taps Upload ---------- */
+const MAXSH=100;
+const SDB=(()=>{let d=null;const open=()=>d||(d=new Promise((res,rej)=>{const r=indexedDB.open('fieldbook-shots',1);r.onupgradeneeded=()=>{const s=r.result.createObjectStore('shots',{keyPath:'id'});s.createIndex('job','job')};r.onsuccess=()=>res(r.result);r.onerror=()=>{d=null;rej(r.error)}}));
+ const run=(m,f)=>open().then(b=>new Promise((res,rej)=>{const t=b.transaction('shots',m),q=f(t.objectStore('shots'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error||new Error('Phone storage full'))}));
+ return{put:x=>run('readwrite',o=>o.put(x)),del:id=>run('readwrite',o=>o.delete(id)),job:j=>run('readonly',o=>o.index('job').getAll(j)).then(x=>x||[],()=>[]),count:j=>run('readonly',o=>o.index('job').count(j)).catch(()=>0)}})();
+const SH={job:null,local:[],cloud:[],busy:null,urls:new Map(),err:''};
+const newId=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+function shotJpg(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const mk=(w,q)=>new Promise(r=>{const k=Math.min(1,w/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{c.width=c.height=0;r(b)},'image/jpeg',q)});(async()=>{const b=await mk(2000,.82),t=await mk(260,.7);URL.revokeObjectURL(u);if(!b||!t)throw new Error('Could not read the picture');res({b:await b.arrayBuffer(),t:await t.arrayBuffer()})})().catch(rej)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Could not open the picture'))};im.src=u})}
+const shUrl=(id,buf)=>{if(!SH.urls.has(id))SH.urls.set(id,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})));return SH.urls.get(id)};
+async function shotsLoad(id){if(SH.job!==id){SH.urls.forEach(u=>URL.revokeObjectURL(u));SH.urls.clear();Object.assign(SH,{job:id,local:[],cloud:store.get('fb-shots-'+id,[]),err:''})}
+ SH.local=(await SDB.job(id)).sort((a,b)=>a.at-b.at);
+ if(navigator.onLine){try{const r=await within(api.rpc('fb_shots',{tok:TOK(),job:id}),12000);if(!r.error&&Array.isArray(r.data)&&SH.job===id){SH.cloud=r.data;store.set('fb-shots-'+id,r.data)}}catch(_){}}
+ return SH}
+function shotsHtml(j){const L=SH.job===j.id?SH.local:[],C=SH.job===j.id?SH.cloud:[],up=new Set(C.map(x=>x.id)),wait=L.filter(x=>!up.has(x.id)),n=C.length+wait.length,cnt=s=>C.filter(x=>x.st===s).length,want=cnt('want'),sent=cnt('sent'),not=C.length-want-sent+wait.length,b=SH.busy,thumb=new Map(L.map(x=>[x.id,x]));
+ const btn=(c,k,t,sm,at)=>`<button type="button" class="tl ${c}" ${at}>${i2(k)}<span class="tx"><b>${t}</b>${sm?`<small>${esc(sm)}</small>`:''}</span></button>`;
+ return `<div class="bento"><label class="tl c2 ${n>=MAXSH?'off':''}">${i2('camera')}<span class="tx"><b>Add pictures</b><small>${n?`${n} of ${MAXSH}`:`Up to ${MAXSH} for this job`}</small></span><input id="shin" type="file" accept="image/*" multiple hidden ${n>=MAXSH?'disabled':''}></label>
+ ${b?`<div class="tl c1" role="status">${i2('sync')}<span class="tx"><b>${esc(b.t)}</b><small>Keep the app open</small></span><span class="tlbar"><i style="width:${b.p}%"></i></span></div>`
+  :`${not?btn('c7','truck','Send to ServiceTitan',`${not} picture${not>1?'s':''}, 20 at a time`,'data-shsend'):''}${wait.length?btn('c6','save',`Upload ${wait.length} to the app`,'Use Wi-Fi','data-shup'):''}`}</div>
+ ${SH.err?`<div class="note stop">${esc(SH.err)}</div>`:''}
+ ${want?`<div class="note warn"><b>${want} waiting for ServiceTitan.</b> Your PC sends them. Keep the PC on.</div>`:''}${sent?`<div class="note go"><b>${sent} in ServiceTitan ✓</b></div>`:''}
+ ${n?`<div class="shgrid">${wait.map(x=>`<div class="sh"><button type="button" data-shv="${x.id}"><img src="${shUrl(x.id,x.t)}" alt="Picture on this phone"></button><span class="sb">on phone</span><button type="button" class="sx" data-shdel="${x.id}" aria-label="Delete this picture">✕</button></div>`).join('')}${C.slice().reverse().map(x=>{const l=thumb.get(x.id);return `<div class="sh"><button type="button" data-shv="${x.id}">${l?`<img src="${shUrl(x.id,l.t)}" alt="Uploaded picture">`:`<img data-shc="${esc(x.path)}" alt="Uploaded picture">`}</button><span class="sb ${x.st==='sent'?'g':x.st==='want'?'y':x.st==='error'?'r':'b'}">${x.st==='sent'?'ServiceTitan ✓':x.st==='want'?'waiting':x.st==='error'?'try again':'uploaded ✓'}</span></div>`}).join('')}</div>`:'<p class="empty">Take pictures with your phone like always. Then tap Add pictures and pick them all.</p>'}`}
+function shotsPaint(j){const b=$('#shots');if(!b||SH.job!==j.id)return;b.innerHTML=shotsHtml(j);wireShots(j,true)}
+async function shotsUpload(j){const up=new Set(SH.cloud.map(x=>x.id)),q=SH.local.filter(x=>!up.has(x.id));if(!q.length)return true;
+ if(!navigator.onLine){SH.err='No signal. The pictures are safe on this phone. Try again on Wi-Fi.';shotsPaint(j);return false}
+ const tot=q.length;let done=0,bad='';SH.err='';const say=()=>{SH.busy={t:`Uploading ${Math.min(done+1,tot)} of ${tot}`,p:done/tot*100};shotsPaint(j)};say();let wl=null;try{wl=await navigator.wakeLock?.request('screen')}catch(_){}
+ const one=async x=>{const p=`jobs/${j.id}/shots/${x.id}.jpg`,rs=await within(fetch(FILES_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({tok:TOK(),action:'sign_upload',paths:[p]})}),30000),js=await rs.json().catch(()=>({}));if(!rs.ok||!js.uploads||!js.uploads[p])throw new Error(js.error||'HTTP '+rs.status);
+  const pr=await within(fetch(js.uploads[p],{method:'PUT',headers:{'Content-Type':'image/jpeg'},body:new Blob([x.b],{type:'image/jpeg'})}),90000);if(!pr.ok)throw new Error('HTTP '+pr.status);
+  const r=await within(api.rpc('fb_shot_add',{tok:TOK(),job:j.id,shot:x.id,bytes:x.b.byteLength,taken:new Date(x.at).toISOString()}),20000);if(r.error)throw new Error(r.error.message);
+  SH.cloud.push(r.data);store.set('fb-shots-'+j.id,SH.cloud);await SDB.put({id:x.id,job:x.job,at:x.at,t:x.t}).catch(()=>{})};
+ const work=async()=>{while(q.length){const x=q.shift();let ok=false;for(let a=0;a<3&&!ok;a++){try{await one(x);ok=true}catch(e){bad=e.message||String(e);if(/Signed out|100 pictures/.test(bad)||!navigator.onLine)break;await sleep(900*(a+1))}}if(ok)done++;say()}};
+ await Promise.all([work(),work(),work()]);SH.busy=null;try{wl&&wl.release()}catch(_){}
+ SH.local=(await SDB.job(j.id)).sort((a,b)=>a.at-b.at);if(done<tot)SH.err=`${tot-done} did not upload (${bad}). They are safe on this phone. Tap again.`;else toast(`${tot} picture${tot>1?'s':''} uploaded ✓`);shotsPaint(j);return done===tot}
+async function shotsSend(j){if(SH.busy)return;if(!await shotsUpload(j))return;SH.busy={t:'Sending to your PC',p:100};shotsPaint(j);let r;try{r=await within(api.rpc('fb_shots_send',{tok:TOK(),job:j.id}),20000)}catch(e){r={error:e}}SH.busy=null;if(r.error){SH.err='Not sent: '+r.error.message+'. Tap again.'}else{SH.cloud.forEach(x=>{if(x.st==='none'||x.st==='error')x.st='want'});store.set('fb-shots-'+j.id,SH.cloud);toast('Done. Your PC puts them in ServiceTitan')}shotsPaint(j)}
+async function shotsAdd(j,files){const up=new Set(SH.cloud.map(x=>x.id)),room=MAXSH-SH.cloud.length-SH.local.filter(x=>!up.has(x.id)).length,fs=[...files].slice(0,Math.max(0,room)),tot=fs.length;let n=0,bad=0;askPersist();SH.err='';
+ for(const f of fs){SH.busy={t:`Adding ${n+1} of ${tot}`,p:n/tot*100};if(n%3===0)shotsPaint(j);try{const g=await shotJpg(f);await SDB.put({id:newId(),job:j.id,at:f.lastModified||Date.now(),b:g.b,t:g.t})}catch(e){bad++;SH.err=/storage|quota/i.test(e.message)?'The phone storage is full.':''}n++}
+ SH.busy=null;SH.local=(await SDB.job(j.id)).sort((a,b)=>a.at-b.at);if(bad)SH.err=(SH.err+` ${bad} picture${bad>1?'s':''} could not be added.`).trim();if(files.length>tot)SH.err=(SH.err+` Only ${MAXSH} pictures fit for one job. ${files.length-tot} were left out.`).trim();shotsPaint(j)}
+function wireShots(j,again){const f=$('#shin');if(f)f.onchange=()=>{const fs=[...f.files];if(fs.length)shotsAdd(j,fs)};
+ const s=$('[data-shsend]');if(s)s.onclick=()=>shotsSend(j);const u=$('[data-shup]');if(u)u.onclick=()=>{if(!SH.busy)shotsUpload(j)};
+ $$('[data-shdel]').forEach(b=>b.onclick=async()=>{await SDB.del(b.dataset.shdel).catch(()=>{});SH.local=SH.local.filter(x=>x.id!==b.dataset.shdel);shotsPaint(j)});
+ $$('[data-shv]').forEach(b=>b.onclick=async()=>{const id=b.dataset.shv,l=SH.local.find(x=>x.id===id),c=SH.cloud.find(x=>x.id===id);let src='';if(l&&l.b)src=URL.createObjectURL(new Blob([l.b],{type:'image/jpeg'}));else if(c&&navigator.onLine)try{src=(await signPaths([c.path]))[c.path]}catch(_){}if(!src)src=l?shUrl(id,l.t):'';if(!src)return toast('Needs signal');lightbox(j,0,[{src,type:'My picture',date:new Date(l?l.at:c.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}])});
+ const im=$$('img[data-shc]').filter(x=>!x.src);if(im.length&&navigator.onLine)signPaths(im.map(x=>x.dataset.shc)).then(m=>im.forEach(x=>{if(m[x.dataset.shc]){x.loading='lazy';x.src=m[x.dataset.shc]}})).catch(()=>{});
+ if(!again)shotsLoad(j.id).then(()=>shotsPaint(j))}
+
 /* ---------- short words ---------- */
 const relDay=d=>{const t=today();return !d?'':d===t?'Today':d===addDays(t,1)?'Tomorrow':d===addDays(t,-1)?'Yesterday':new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
 function fmtWin(s){const m=String(s||'').match(/(\d{1,2})(?::(\d\d))?\s*(AM|PM)?\s*[-–]\s*(\d{1,2})(?::(\d\d))?\s*(AM|PM)?/i);if(!m)return String(s||'');const mm=x=>x&&x!=='00'?':'+x:'',a=(m[3]||'').toUpperCase(),b=(m[6]||'').toUpperCase();return `${m[1]}${mm(m[2])}${a&&a!==b?' '+a:''} to ${m[4]}${mm(m[5])}${b?' '+b:''}`}
@@ -863,8 +946,9 @@ function driveSub(j){const t=tripData(j);return [cityOf(j),t.mins!=null&&j.addre
 function jobScreen(j){
  const S=x=>`href="#sec-${esc(j.id)}-${x}"`,stop=stopOf(j),n=(j.steps||[]).length,at=n?stepAt(j):0,sd=(j.steps||[]).filter((_,i)=>stepDone(j,i)).length,m=moneyTile(j),done=j.status==='Done';
  const start=!n||done?'':at<0?tile('c7','done','Finish the job','All steps done',S('snap'),GO):tile('c7','steps',sd||at?`Go on: step ${at+1}`:'Start the steps',sd?`${sd} of ${n} done`:'',`href="#step-${esc(j.id)}-${at}"`,GO+(sd?`<span class="tlbar"><i style="width:${sd/n*100}%"></i></span>`:''));
- return[`<div class="bento">${tile('c1','pin','Drive there',driveSub(j),j.address?`href="${esc(mapsUrl(j))}" target="_blank" rel="noopener"`:S('map'))}${mediaTiles(j)}${m}${tile('c6 '+(m?'w2 col':''),'phone','Call','',S('call'))}${stop?`<div class="stopbar" role="note">${i2('stop')}<span>${esc(stop)}</span></div>`:''}${start}${done&&n?tile('c7','done','Job done','See the steps',S('steps'),GO):''}</div>`,
-  `<div class="quiet"><a ${S('more')}>${i2('more')}More</a><a href="#jobs">${i2('cal')}All jobs</a></div>`,
+ const ps=packState(j),pt=ps.n&&ps.done<ps.n&&!done&&!sd&&j.job_date>=today()?tile('c8','box','Morning parts',`${ps.done} of ${ps.n} ready`,S('pack'),GO):'';
+ return[`<div class="bento">${pt}${tile('c1','pin','Drive there',driveSub(j),j.address?`href="${esc(mapsUrl(j))}" target="_blank" rel="noopener"`:S('map'))}${mediaTiles(j)}${m}${tile('c6 '+(m?'w2 col':''),'phone','Call','',S('call'))}${stop?`<div class="stopbar" role="note">${i2('stop')}<span>${esc(stop)}</span></div>`:''}${start}${done&&n?tile('c7','done','Job done','See the steps',S('steps'),GO):''}</div>`,
+  `<div class="quiet q3"><a ${S('shots')}>${i2('camera')}My photos</a><a ${S('more')}>${i2('more')}More</a><a href="#jobs">${i2('cal')}All jobs</a></div>`,
   jobDlBar(j)]}
 /* top of the job: when, what, and a round photo of the house */
 function jobHead(j){const ph=phList(j).findIndex(p=>p.visit!=='Guide'),w=fmtWin(j.window_text),d=relDay(j.job_date);
@@ -879,7 +963,7 @@ function vToday(){const up=upcoming(),n=up[0];
 function vJob(id){const j=job(id);if(!j)return vMissing();
  return page(Object.assign(jobHead(j),{back:'#jobs',backL:'All jobs',body:stag(jobScreen(j))}))}
 /* More: 4 big tiles, everything else is folded away */
-function moreRows(j){const S=x=>`href="#sec-${esc(j.id)}-${x}"`,g=priGuide(j),m=model(j.model_id),ph=phList(j).length,v=howVids(j).length,r=j.results||{},pack=j.pack||[],pk=store.get('fb-pack-'+j.id,{}),pn=pack.filter((_,i)=>pk[i]).length;
+function moreRows(j){const S=x=>`href="#sec-${esc(j.id)}-${x}"`,g=priGuide(j),m=model(j.model_id),ph=phList(j).length,v=howVids(j).length,r=j.results||{},pack=j.pack||[],pn=packState(j).done;
  const mt=(k,t,sm,at,ok)=>`<a class="mt" ${at}>${i2(k)}<b>${t}</b>${sm?`<small class="${ok?'good':''}">${esc(sm)}</small>`:''}</a>`;
  return[`<div class="mgrid">${mt('box','Parts to bring',pack.length?(pn===pack.length?'packed ✓':`${pn} of ${pack.length} packed`):'',S('pack'),pack.length&&pn===pack.length)}${mt('photo','House photos',ph?ph+' photos':'',S('photos'))}${mt('camera','Name plate photo',r.new_serial?'saved ✓':'',S('snap'),!!r.new_serial)}${mt('done','Finish the job',j.status==='Done'?'done ✓':'',S('finish'),j.status==='Done')}</div>`,
   `<button class="btn amber" data-call="dylan">Not sure? Call Dylan</button>`,
@@ -889,14 +973,15 @@ function stepsPage(j){const s=j.steps||[],at=stepAt(j);let p2=false;
   `<div class="card" style="padding:6px 18px">${s.map((x,i)=>{const d=stepDone(j,i),two=/^PART 2:\s*/i.test(x.title||''),hd=two&&!p2?`<div class="partline">PART 2: another day</div>`:'';if(two)p2=true;return `${hd}<a class="steprow ${d?'done':i===at?'now':''}" href="#step-${esc(j.id)}-${i}"><span class="n">${d?'✓':i+1}</span><span class="t">${esc(String(x.title||'').replace(/^PART 2:\s*(\w)/i,(_,c)=>c.toUpperCase()))}</span>${CHV}</a>`}).join('')}</div>`]}
 function moneyPage(j){const m=moneyOf(j),c=(cl,k,o,z)=>o?`<div class="mcard"><div class="sum ${cl}">${i2(k)}<div><b>${esc(o.amt||(o.no?'None':'Yes'))}</b><span>${z}: ${esc(o.st)}</span></div></div><ul class="pts2">${o.txt.split(/(?<=\.)\s+(?=\D)/).map(x=>`<li>${esc((x[0].toUpperCase()+x.slice(1)).replace(/^yes\.$/i,'Yes, this job has a rebate.'))}</li>`).join('')}</ul></div>`:'';
  return[c('c5','dollar',m.pay,'Payment'),c('c4','leaf',m.reb,'Rebate'),`<button class="btn ghost" data-call="shawn">Ask Shawn</button>`]}
-function secPage(j,title,eyebrow,body,back){const m=back||(/^(more|call|money|steps|videos)$/.test(eyebrow)?'':'more');return page({back:m?`#sec-${esc(j.id)}-${m}`:'#job-'+esc(j.id),backL:m==='more'?'More':m==='steps'?'All steps':'Job',eyebrow:esc(jobName(j)),title,body})}
-function vSec(id,name){const j=job(id);if(!j)return vMissing();const pack=j.pack||[],pk=store.get('fb-pack-'+j.id,{}),r=j.results||{};
+function secPage(j,title,eyebrow,body,back){const m=back||(/^(more|call|money|steps|videos|pack|shots)$/.test(eyebrow)?'':'more');return page({back:m?`#sec-${esc(j.id)}-${m}`:'#job-'+esc(j.id),backL:m==='more'?'More':m==='steps'?'All steps':'Job',eyebrow:esc(jobName(j)),title,body})}
+function vSec(id,name){const j=job(id);if(!j)return vMissing();const r=j.results||{};
  if(name==='more')return secPage(j,'More','more',stag(moreRows(j)));
  if(name==='steps')return secPage(j,'Do the steps','steps',stag(stepsPage(j)));
  if(name==='money')return secPage(j,'Payment and rebate','money',stag(moneyPage(j)));
  if(name==='files')return secPage(j,'Files on this phone','files',stag([offFilesCard(j)]));
  if(name==='st')return secPage(j,'ServiceTitan','st',stag([stCard(j)]));
- if(name==='pack'){const pp=packPhotos(j),pkMap=new Map(pp.map((x,li)=>[x.pi,li])),pn=pack.filter((_,i)=>pk[i]).length;return secPage(j,'Parts to bring','pack',stag([`<div class="card"><div class="packtop"><span class="packcnt">${pn} of ${pack.length} packed</span></div>${pack.length?pack.map((p,i)=>packRowHtml(p,i,pk,pkMap)).join(''):'<p class="muted">Nothing special for this job.</p>'}</div>`,`<a class="btn" href="#job-${esc(j.id)}">Back to the job</a>`]))}
+ if(name==='pack')return secPage(j,'Parts to bring','pack',stag(packPage(j)));
+ if(name==='shots')return secPage(j,'My photos','shots',`<div id="shots">${SH.job===j.id?shotsHtml(j):'<p class="empty">Opening…</p>'}</div>`);
  if(name==='map')return secPage(j,'Where the unit goes','map',stag([mapCard(j)+tripLine(j)]));
  if(name==='call')return secPage(j,'Who to call','call',stag([contactsCard(j)]));
  if(name==='photos')return secPage(j,'Photos of the house','photos',stag([photosCard(j)||'<div class="card empty">No photos yet.</div>']));
@@ -976,10 +1061,12 @@ function vFixes(){return page({back:'#jobs',backL:'Jobs',title:'Problems I fixed
  ${DB.trouble.map(f=>{const m=model(f.model_id);return `<div class="card"><div class="muted" style="font-size:14px">${new Date(f.created_at).toLocaleDateString()}${m?' · '+esc(m.brand+' '+m.model):''}</div><h2 style="font-size:22px;margin-top:4px">${esc(f.problem)}</h2>${f.findings?`<p><b>Found:</b> ${esc(f.findings)}</p>`:''}${f.fix?`<p><b>Fix:</b> ${esc(f.fix)}</p>`:''}${(f.sources||[]).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||'Source')}</a>`).join(' · ')}</div>`}).join('')||'<p class="empty">No fixes logged yet.</p>'}`})}
 function vHelp(){const fold=(t,b,op)=>`<details class="card"${op?' open':''}><summary>${t}${CHV}</summary>${b}</details>`,how=(k,b,t)=>`<div class="card how">${i2(k)}<div><b>${b}</b><span>${t}</span></div></div>`;
  return page({back:'#today',backL:'My job',title:'How to use this app',body:stag([
+  how('box','Orange: morning parts','Tap each thing you have. It gets a green check mark.'),
   how('pin','Blue: drive there','Opens the map to the house.'),
   how('play','Violet: watch the video','Look at it before you start.'),
   how('dollar','Green: the money','Collect a payment? Do rebate papers? Tap to see.'),
   how('steps','Black: start the steps','One small thing at a time. Tap <b>Done</b> after each.'),
+  how('camera','My photos','Add up to 100 pictures. Then one tap sends them all to ServiceTitan.'),
   how('stopr','Red stop sign','Do not go on. Call Dylan.'),
   `<a class="btn" href="#today" style="min-height:62px;font-size:20px">Show my job</a>`,
   isApp()?'':fold('Put this app on your phone',installCard(true)),
@@ -1054,8 +1141,7 @@ function wire(h){
  if(m=h.match(/^sec-(.+)-[a-z]+$/)){const j=job(m[1]);if(!j)return;
   const hb=$('[data-here]');if(hb)hb.onclick=()=>{const s=store.get('fb-j-'+j.id,{});s.here=true;store.set('fb-j-'+j.id,s);const f=(j.steps||[]).findIndex((_,si)=>!stepDone(j,si));location.hash=`step-${j.id}-${Math.max(0,f)}`};
   const cn=$('#copyNotes');if(cn)cn.onclick=async()=>{const txt=$('#onotes')?.innerText||'';try{await navigator.clipboard.writeText(txt);toast('Notes copied ✓')}catch(e){toast('Hold text to copy')}};
-  $$('[data-pack]').forEach(b=>b.onchange=()=>{const pk=store.get('fb-pack-'+j.id,{});pk[b.dataset.pack]=b.checked;store.set('fb-pack-'+j.id,pk);const row=b.closest('.packrow,.chk');if(row)row.classList.toggle('on',b.checked);const cnt=$('.packcnt');const pack=j.pack||[];const pn=pack.filter((_,idx)=>pk[idx]).length;if(cnt)cnt.textContent=`${pn} of ${pack.length} packed`;if(b.checked&&pn===pack.length){const r=b.getBoundingClientRect();burst(r.left+14,r.top);toast('Everything is packed ✓')}});
-  $$('[data-pkchk]').forEach(el=>el.onclick=()=>{const cb=$(`[data-pack="${el.dataset.pkchk}"]`);if(cb)cb.click()});
+  if(/-pack$/.test(h))wirePack(j);if(/-shots$/.test(h))wireShots(j);
   const rf=$('#resform');if(rf)rf.onsubmit=async e=>{e.preventDefault();const f=Object.assign({},j.results||{},Object.fromEntries(new FormData(e.target)));const status=f.status;delete f.status;const rs=await send('fb_save_results',{tok:TOK(),job:j.id,res:f,st:status});if(rs.error)return toast('Not saved: '+rs.error.message);Object.assign(j,{results:f,status});saveCopy();toast(rs.queued?QMSG:'Results saved ✓');const r=e.target.querySelector('.btn').getBoundingClientRect();burst(r.left+r.width/2,r.top)}}
  if(m=h.match(/^step-(.+)-(\d+)$/)){const j=job(m[1]),si=+m[2];if(!j)return;
   const pins=$$('.pinG');const focusMode=!!$('#fcard');
