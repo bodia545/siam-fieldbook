@@ -1,6 +1,6 @@
 /* Field Book service worker: keeps the app AND downloaded multi-GB job files
    working seamlessly with no signal via OPFS + IndexedDB chunks (206 Range). */
-const V = 'fb-shell-v13';
+const V = 'fb-shell-v14';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const RUNTIME = 'fb-runtime-v1';
@@ -51,7 +51,7 @@ async function readChunkRange(meta, start, end) {
   const csz = meta.chunkSize || 4194304, c0 = Math.floor(start / csz), c1 = Math.floor(end / csz), slices = [];
   for (let i = c0; i <= c1; i++) {
     const raw = await idbGet('file_chunks', `${meta.key}#${i}`);
-    if (!raw) throw new Error('Missing offline chunk');
+    if (!raw) throw new Error('Missing chunk ' + i);
     const b = raw instanceof Uint8Array ? raw : new Uint8Array(raw), cs = i * csz;
     slices.push(b.subarray(Math.max(0, start - cs), Math.min(b.byteLength, end - cs + 1)));
   }
@@ -95,7 +95,7 @@ async function serveOfflineFile(req, fileKey) {
 
 async function networkFirst(req, key) {
   const c = await caches.open(V);
-  const net = fetch(key === 'index.html' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Reque|Ý(req, { cache: 'no-cache' }))
+  const net = fetch(key === 'index.html' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(req, { cache: 'no-cache' }))
     .then(res => { if (res && res.ok) c.put(key, res.clone()); return res; });
   const saved = c.match(key, { ignoreSearch: true }).then(m => m || (key === 'index.html' ? c.match('./') : undefined));
   try {

@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Field Book">
 <title>Field Book · Siam HVAC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /*
  VOICE   a calm foreman beside a beginner: one step at a time, plain words
@@ -176,7 +176,7 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:700
 .dlg{position:fixed;inset:0;background:#0D2238b3;display:grid;place-items:end center;z-index:60;padding:16px;animation:fade .2s}
 .dlg .card{width:min(520px,100%);animation:up .35s var(--ease)}
 @keyframes fade{from{opacity:0}}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:70;box-shadow:0 8px 24px #0006;animation:up .3s var(--ease)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:70;box-shadow:0 8px 24px #0006;animation:up .3s var(--ease)}
 .burst{position:fixed;pointer-events:none;z-index:80;width:10px;height:10px;border-radius:2px;animation:burst .9s var(--ease) forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .empty{padding:28px;text-align:center;color:var(--muted)}
@@ -285,11 +285,11 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:700
 .packrow .chkpick input:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
 .packthumb{position:relative;flex:0 0 82px;width:82px;height:82px;padding:0;border:2px solid var(--steel2);border-radius:12px;overflow:hidden;background:#F1F5F9;cursor:pointer}
 .packthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.packthumb::after{content:"🔍";position:absolute;right:4px;bottom:4px;background:#0D2238cc;color:#fff;font-size:11px;line-height:1;padding:3px 4px;border-radius:6px}
+.packthumb::after{content:"+";position:absolute;right:4px;bottom:4px;background:#0D2238cc;color:#fff;font-size:11px;line-height:1;padding:3px 4px;border-radius:6px}
 .packinfo{flex:1;cursor:pointer}
 .packmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
 .pkcat{font:700 11px var(--cond);letter-spacing:.06em;text-transform:uppercase;background:var(--navy);color:#fff;padding:2px 7px;border-radius:5px}
-.pkqty{font:700 12px var(--cond);letter-spacing:.04em;background:#FFF4D6;color:#7C4D00;border:1px solid #F2D27A;padding:1px 8px;border-radius:5px}
+.pkqty{white-space:nowrap;vertical-align:2px;font:700 14px var(--body);letter-spacing:.04em;background:#FFF4D6;color:#7C4D00;border:1px solid #F2D27A;padding:1px 8px;border-radius:5px}
 .packtitle{font-weight:700;font-size:17px;line-height:1.25;color:var(--navy)}
 .packrow.on .packtitle{color:var(--muted);text-decoration:line-through;text-decoration-color:#0004}
 .packspec{font-size:14px;color:var(--ink);margin-top:4px;line-height:1.35}
@@ -373,6 +373,124 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:700
 .accbox[open] .chev{transform:rotate(90deg)}
 .accbox .offpack{margin-top:12px;padding:0;box-shadow:none;background:transparent;border-radius:0}
 @media(max-width:360px){.tripwx,.actgrid{grid-template-columns:1fr}}
+/* --- v14: one simple screen. Layout idea: Gemini mockup, 21 Dec 2026 ---
+   2 big buttons, 2 money lines, 4 numbered cards. Everything else is behind "More". */
+:root{--teal-d:#0A6F69;--line:#DDE4EA;--ground:#EEF2F5}
+body,.app{background:var(--ground)}
+h1,h2,h3{font-family:var(--body);font-weight:800;letter-spacing:-.015em;line-height:1.12}
+.card h2{font-size:21px}
+.btn{background:var(--teal-d);box-shadow:0 4px 0 #064E4A}
+.btn.glow{animation:none}
+a{color:var(--teal-d)}
+.hd h1{font-size:clamp(27px,7.4vw,34px);line-height:1.08}
+.hd::after{animation:none}
+.hd .back{min-height:44px;min-width:64px;display:inline-flex;align-items:center;margin:-8px 0 2px;color:#D4DEE7}
+.hd .help{width:44px;height:44px}
+.eyebrow{font:700 15px var(--body);letter-spacing:.01em;text-transform:none}
+.barlbl{font-weight:600}
+.view{animation:inF .2s var(--ease) both}
+@keyframes inF{from{opacity:0}}
+@keyframes inB{from{opacity:0}}
+.st>*{animation:up .24s var(--ease) both;animation-delay:calc(var(--i,0)*18ms)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+/* two-colour icons */
+.i2{width:44px;height:44px;flex:none;display:block}
+.i2 .t{fill:var(--teal)}.i2 .n{fill:var(--navy)}.i2 .w{fill:#fff}.i2 .y{fill:#FFC21A}.i2 .g{fill:var(--green)}.i2 .r{fill:var(--red)}.i2 .o{fill:#C77700}
+.i2 .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* job header with the two big buttons on its edge */
+.hd.tall{padding-bottom:62px}
+.hsub{margin:4px 0 0;font-size:18px;font-weight:600;line-height:1.3;color:#fff}
+.hline{margin:4px 0 0;font-size:15px;line-height:1.35;color:#C6D3DF}
+.go2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:-62px 0 0;position:relative;z-index:2}
+.gobig{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;border-radius:20px;background:#fff;color:var(--navy);font:800 20px var(--body);text-decoration:none;box-shadow:0 6px 18px #0d22382b;transition:transform .12s}
+.gobig.y{background:#FFC21A}.gobig.y .y{fill:#fff}
+.gobig .i2{width:32px;height:32px}
+.gobig:active,.n4:active,.rowb:active{transform:scale(.975)}
+/* money lines */
+.money{background:#fff;border-radius:18px;margin-top:14px;overflow:hidden}
+.mrow{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 12px 7px 14px;color:var(--navy);text-decoration:none;font:700 17px/1.2 var(--body)}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.mrow .i2{width:32px;height:32px}
+.mrow .amt{margin-left:auto;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mrow .amt small{display:block;font-weight:700;font-size:14px;color:#8A5300}
+.mrow .amt small.good{color:var(--green)}.mrow .amt small.bad{color:var(--red)}
+.chv{flex:none;width:10px;height:18px;fill:none;stroke:#8596A5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* stop line */
+.stopbar{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:18px;background:var(--red);color:#fff;font:700 17px/1.28 var(--body)}
+.stopbar .i2{width:32px;height:32px}
+/* four numbered cards */
+.num4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.n4{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:128px;padding:14px 8px 12px;border:0;border-radius:20px;background:#fff;color:var(--navy);text-align:center;text-decoration:none;cursor:pointer;font-family:var(--body);box-shadow:0 1px 0 #CFD9E1,0 8px 20px #0d22380f;transition:transform .12s}
+.n4 i{position:absolute;left:14px;top:9px;font:800 25px/1 var(--body);font-style:normal}
+.n4 .i2{width:56px;height:56px}
+.n4 b{font:800 19px/1.15 var(--body)}
+.n4 small{font:600 14px/1.2 var(--body);color:var(--muted);margin-top:-5px}
+.n4.done{background:#E6F5EC}.n4.done small{color:var(--green)}
+.n4:last-child:nth-child(odd){grid-column:1/-1}
+/* rows */
+.rows{background:#fff;border-radius:18px;margin-top:12px;overflow:hidden}
+.rowb{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 14px;border:0;background:none;color:var(--navy);text-align:left;text-decoration:none;cursor:pointer;font:700 18px/1.2 var(--body);transition:transform .12s}
+.rows>*+*{border-top:1px solid var(--line)}
+.rowb .i2{width:34px;height:34px}
+.rowb span{flex:1}
+.rowb small{flex:none;font:700 15px var(--body);color:var(--muted);max-width:46%;text-align:right}
+.rowb small.good{color:var(--green)}
+.rows details summary{list-style:none}.rows details summary::-webkit-details-marker{display:none}
+.rows details[open] .chv{transform:rotate(90deg)}
+.rows details p{margin:0;padding:0 16px 16px;font-size:17px;line-height:1.45}
+.rh{margin:22px 4px 0;font:800 17px var(--body);color:var(--navy)}
+/* a job in a list */
+.jrow{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 14px;min-height:78px;border-radius:18px;background:#fff;color:var(--navy);text-decoration:none}
+.jrow .d{flex:none;width:54px;border-radius:12px;background:var(--navy);color:#fff;text-align:center;padding:6px 0 7px;font:700 14px/1.1 var(--body)}
+.jrow .d b{display:block;font:800 23px/1.05 var(--body)}
+.jrow.old .d{background:#DDE5EC;color:var(--navy)}
+.jrow .j{flex:1}
+.jrow .j b{display:block;font:800 18px/1.2 var(--body)}
+.jrow .j small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:500 15px/1.3 var(--body);color:var(--muted)}
+.jrow.next{box-shadow:inset 0 0 0 3px #FFC21A}
+/* save on phone */
+.jobdl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px 10px 14px;border:0;border-radius:18px;background:#fff;box-shadow:none}
+.jobdl.saved{background:#E6F5EC}.jobdl.upd{background:#FFF4D6}
+.jobdl .i2{width:34px;height:34px}
+.dlt{flex:1;min-width:130px;font:700 17px/1.2 var(--body);color:var(--navy)}
+.dlt small{display:block;margin-top:2px;font:500 14px/1.25 var(--body);color:var(--muted)}
+.jobdl .dlbtn{flex:none;min-height:46px;font:800 16px var(--body)}
+.jobdl .dlbar{flex:1 0 100%;margin:0}
+.dlbtn{background:var(--teal-d);box-shadow:none;min-height:48px;font:800 16px var(--body)}
+.dlbtn.ghost,.dlbtn.danger{box-shadow:none}
+/* money page */
+.sum{display:flex;align-items:center;gap:14px}.sum .i2{width:48px;height:48px}
+.sum b{display:block;font:800 32px/1 var(--body);color:var(--navy);font-variant-numeric:tabular-nums}
+.sum span{font:700 17px var(--body);color:var(--muted)}
+.pts2{margin:14px 0 0;padding:0;list-style:none}.pts2 li{padding:11px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.35}
+/* people */
+.who{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 0;border-top:1px solid var(--line)}
+.who:first-of-type{border-top:0}
+.who .t{flex:1;font:800 18px/1.2 var(--body);color:var(--navy)}
+.who .t small{display:block;margin-top:2px;font:500 15px/1.3 var(--body);color:var(--muted)}
+.who .btn{width:auto;margin:0;min-height:50px;padding:0 20px;flex:none}
+/* step list */
+.steprow{min-height:62px}.steprow .t{font-size:18px;line-height:1.2}
+.steprow .n{font:800 19px var(--body)}
+.steprow.now .n{background:#FFC21A;color:var(--navy)}
+.partline{padding:16px 0 4px;font:800 15px var(--body);color:var(--muted)}
+.ftext{font-size:22px;line-height:1.38;font-weight:700}
+/* bottom bar: 3 tabs */
+.nav{grid-template-columns:repeat(3,1fr);padding-top:4px}
+.nav a{gap:3px;padding:7px 0 8px;font:700 14px var(--body);color:#536473}
+.nav a svg{width:27px;height:27px;fill:currentColor}
+.nav a.on{color:var(--teal-d)}
+.nav a.on svg{animation:none}
+.nav a.on::before{content:"";position:absolute;top:0;width:52px;height:4px;border-radius:0 0 4px 4px;background:var(--teal-d)}
+/* help */
+.how{display:flex;gap:16px;align-items:center}.how .i2{width:58px;height:58px}
+.how div>b{display:block;font:800 20px/1.2 var(--body);color:var(--navy)}.how span{font-size:17px;line-height:1.35}
+details.card>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;cursor:pointer;font:800 18px var(--body);color:var(--navy)}
+details.card>summary::-webkit-details-marker{display:none}
+details.card[open]>summary{margin-bottom:10px}
+details.card[open]>summary .chv{transform:rotate(90deg)}
+details.card .card{box-shadow:none;padding:0;margin:0;border:0}
+@media(max-width:350px){.gobig{font-size:18px}.n4 b{font-size:17px}.rowb small{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -608,9 +726,10 @@ function installCard(force){if(isApp()||(!force&&store.get('fb-inst-hide',false)
 const ytId=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''};
 const ytLink=v=>{const id=ytId(v.url);return id?`https://www.youtube.com/watch?v=${id}${v.start?'&t='+(+v.start)+'s':''}`:v.url};
 const fmtVTime=s=>{const n=Math.max(0,Math.floor(+s||0));return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`};
-const vidPlat=x=>{const u=String((x&&x.url)||''),s=String((x&&x.source)||'').toLowerCase();return s.includes('tiktok')||/tiktok\.com/i.test(u)?'TikTok':s.includes('instagram')||/instagram\.com/i.test(u)?'Instagram':'YouTube'};
-function videosCard(j,full){const v=j.videos||[];if(!v.length)return'';const offCnt=v.filter(x=>x.storage_path&&FILES.has(x.storage_path)).length;
- return `<div class="card vids"><div class="lbl">▶ WATCH FIRST · ${v.length} VIDEO${v.length>1?'S':''}${offCnt?` · ${offCnt} OFFLINE ✓`:''}</div><h2>Learn it before you go</h2><p class="muted" style="margin:6px 0 0;font-size:15px">Matched to this exact unit &amp; top views (YouTube, TikTok &amp; Instagram). ${offCnt?'Saved videos play with zero signal on this phone.':'Tap Update job to download files; archived items open on Drive.'}</p>${v.map((x,i)=>{const id=ytId(x.url),plat=vidPlat(x),hasOff=x.storage_path&&FILES.has(x.storage_path),stSec=+x.start||0,th=x.thumb||(id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:'');return `<details class="vid"${full&&i===0?' open':''}><summary><span class="th" ${!th?'style="background:linear-gradient(135deg,#0D2238,#16324F)"':''}>${th?`<img loading="lazy" alt="" onerror="this.remove()" src="${esc(th)}">`:`<span style="position:absolute;top:5px;left:6px;font:700 10px var(--cond);color:#7FE0D6;letter-spacing:.04em">${esc(plat.toUpperCase())}</span>`}<span class="play">▶</span>${x.length?`<span class="len">${esc(x.length)}</span>`:''}</span><span class="vt"><b>${i+1}. ${esc(x.title)}${hasOff?' <span class="offpill ok" style="vertical-align:middle">Offline ✓</span>':''}${x.action_tag?` <span class="offpill drive" style="vertical-align:middle">${esc(x.action_tag)}</span>`:''}</b><small>${esc([x.channel,x.views,x.why].filter(Boolean).join(' · '))}</small></span></summary><div class="vhow">${x.watch?`<p><b>Watch:</b> ${esc(x.watch)}</p>`:''}${(x.how||[]).length?`<p><b>How to do it:</b></p><ol>${x.how.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}${x.note?`<p class="muted" style="font-size:14px">${esc(x.note)}</p>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${x.storage_path?`<button type="button" class="btn small" style="margin:0;flex:1 1 auto" data-openjob="${esc(j.id)}" data-filekey="${esc(x.storage_path)}" data-vstart="${stSec}">${hasOff?'▶ Play Offline ✓':'📥 Download &amp; Play'}${stSec?` (${fmtVTime(stSec)})`:''}</button>`:''}${x.gdrive_url?`<a class="btn small drive" style="margin:0;flex:1 1 auto" href="${esc(x.gdrive_url)}" target="_blank" rel="noopener">☁️ Watch on Drive</a>`:''}${x.url?`<a class="btn small ${x.storage_path||x.gdrive_url?'ghost':''}" style="margin:0;flex:1 1 auto" href="${esc(ytLink(x))}" target="_blank" rel="noopener">▶ ${plat==='YouTube'?'Play on YouTube':'Open on '+plat}</a>`:''}</div></div></details>`}).join('')}</div>`}
+const vidPlat=x=>{const u=String((x&&x.url)||''),s=String((x&&x.source)||'').toLowerCase();return s.includes('tiktok')||/tiktok\.com/i.test(u)?'TikTok':s.includes('instagram')||/instagram\.com/i.test(u)?'Instagram':/drive\.google/i.test(u)||!u?'Drive':'YouTube'};
+const howVids=j=>{const own=new Set((j.files||[]).flatMap(f=>[f.storage_path,f.gdrive_url]).filter(Boolean));return (j.videos||[]).filter(v=>!own.has(v.storage_path)&&!own.has(v.url)&&!own.has(v.gdrive_url))};
+function videosCard(j,full){const v=howVids(j);if(!v.length)return'';
+ return `<div class="card vids"><p class="muted" style="margin:0">Tap one to see what to look for.</p>${v.map((x,i)=>{const id=ytId(x.url),plat=vidPlat(x),hasOff=x.storage_path&&FILES.has(x.storage_path),stSec=+x.start||0,th=x.thumb||(id?`https://i.ytimg.com/vi/${id}/mqdefault.jpg`:'');return `<details class="vid"${full&&i===0?' open':''}><summary><span class="th" ${!th?'style="background:linear-gradient(135deg,#0D2238,#16324F)"':''}>${th?`<img loading="lazy" alt="" onerror="this.remove()" src="${esc(th)}">`:`<span style="position:absolute;top:5px;left:6px;font:700 10px var(--cond);color:#7FE0D6;letter-spacing:.04em">${esc(plat.toUpperCase())}</span>`}<span class="play">▶</span>${x.length?`<span class="len">${esc(x.length)}</span>`:''}</span><span class="vt"><b>${i+1}. ${esc(x.title)}${hasOff?' <span class="offpill ok" style="vertical-align:middle">Offline ✓</span>':''}${x.action_tag?` <span class="offpill drive" style="vertical-align:middle">${esc(x.action_tag)}</span>`:''}</b><small>${esc([x.channel,x.views,x.why].filter(Boolean).join(' · '))}</small></span></summary><div class="vhow">${x.watch?`<p><b>Watch:</b> ${esc(x.watch)}</p>`:''}${(x.how||[]).length?`<p><b>How to do it:</b></p><ol>${x.how.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}${x.note?`<p class="muted" style="font-size:14px">${esc(x.note)}</p>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${x.storage_path?`<button type="button" class="btn small" style="margin:0;flex:1 1 auto" data-openjob="${esc(j.id)}" data-filekey="${esc(x.storage_path)}" data-vstart="${stSec}">Play${stSec?` (${fmtVTime(stSec)})`:''}</button>`:''}${x.gdrive_url?`<a class="btn small drive" style="margin:0;flex:1 1 auto" href="${esc(x.gdrive_url)}" target="_blank" rel="noopener">Watch on Drive</a>`:''}${x.url?`<a class="btn small ${x.storage_path||x.gdrive_url?'ghost':''}" style="margin:0;flex:1 1 auto" href="${esc(ytLink(x))}" target="_blank" rel="noopener">${plat==='YouTube'?'Play on YouTube':'Open on '+plat}</a>`:''}</div></div></details>`}).join('')}</div>`}
 
 const model=id=>DB.models.find(m=>m.id===id);
 const job=id=>DB.jobs.find(j=>j.id===id);
@@ -686,88 +805,45 @@ function illus(key,n){const I=ILL[key];if(!I)return'';const a=I.a.slice(0,n);
  </svg></div><div class="cap">${esc(I.labels)} · yellow pin = do that number here</div></div>`}
 
 /* ---------- shells ---------- */
-const ICON={today:'<path d="M4 6h16v14H4z M8 3v5 M16 3v5 M4 10h16"/>',jobs:'<path d="M4 7h16v12H4z M9 7V5h6v2"/>',units:'<path d="M3 5h18v14H3z M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>',fixes:'<path d="M14 6l4 4-9 9H5v-4z M13 7l4 4"/>',help:'<path d="M12 21a9 9 0 1 1 0-18a9 9 0 0 1 0 18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14 M12 17h.01"/>'};
-function nav(on){return `<nav class="nav">${[['today','Today'],['jobs','Jobs'],['units','Units'],['fixes','Fixes'],['help','Help']].map(([h,l])=>`<a href="#${h}" class="${on===h?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[h]}</svg>${l}</a>`).join('')}</nav>`}
-function page(o){return `<div class="view ${dir==='back'?'back':dir==='still'?'still':''}"><header class="hd ${o.red?'red':''}">${o.back?`<a class="back" href="${o.back}" data-back>← ${esc(o.backL||'Back')}</a>`:''}${o.help!==false?'<a class="help" href="#help" aria-label="How to use">?</a>':''}<div class="eyebrow">${o.eyebrow||''}</div><h1>${o.title}</h1>${o.bar!=null?`<div class="bar"><i id="hbar" data-w="${o.bar}"></i></div><div class="barlbl">${o.barL||''}</div>`:''}</header><div id="netbar">${netHtml()}</div><main class="st">${o.body}</main></div>${nav(o.nav)}`}
+const NI={today:'<path d="M7 2a1.500 1.500 0 0 1 1.500 1.500V4h7v-.5a1.500 1.500 0 0 1 3 0V4H20a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1.500v-.5A1.500 1.500 0 0 1 7 2zM5 10v9h14v-9zm2.500 2.500h4v4h-4z"/>',jobs:'<path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v3.500H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm.5 2.500V7h5V5.500zM2 14.500h7V16a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1.500h7V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>',more:'<circle cx="4.500" cy="12" r="2.700"/><circle cx="12" cy="12" r="2.700"/><circle cx="19.500" cy="12" r="2.700"/>'};
+const TAB={units:'more',fixes:'more',help:'more'};
+function nav(on){on=TAB[on]||on;return `<nav class="nav" aria-label="Main">${[['today','Today'],['jobs','Jobs'],['more','More']].map(([h,l])=>`<a href="#${h}" class="${on===h?'on':''}"${on===h?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${NI[h]}</svg>${l}</a>`).join('')}</nav>`}
+function page(o){return `<div class="view ${dir==='back'?'back':dir==='still'?'still':''}"><header class="hd ${o.red?'red':''} ${o.tall?'tall':''}">${o.back?`<a class="back" href="${o.back}" data-back>← ${esc(o.backL||'Back')}</a>`:''}${o.nav==='today'?'<a class="help" href="#help" aria-label="How to use this app">?</a>':''}${o.eyebrow?`<div class="eyebrow">${o.eyebrow}</div>`:''}<h1>${o.title}</h1>${o.sub||''}${o.bar!=null?`<div class="bar"><i id="hbar" data-w="${o.bar}"></i></div><div class="barlbl">${o.barL||''}</div>`:''}</header><div id="netbar">${netHtml()}</div><main class="st">${o.body}</main></div>${nav(o.nav)}`}
 const st=(html,i)=>html.replace(/^<(\w+)/,`<$1 style="--i:${i}"`);
 const stag=arr=>arr.filter(Boolean).map((h,i)=>st(h,i)).join('');
 
 /* ---------- views ---------- */
 function greet(){const h=+new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'America/Los_Angeles'});return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
-function jobCard(j,big){const m=model(j.model_id);return `<a class="tag ${big?'':'small'} ${j.status==='Done'?'done':''}" data-tilt href="#job-${esc(j.id)}"><div class="when">${big?'Your next job · ':''}${esc(fmtDate(j.job_date))}${j.window_text?' · '+esc(j.window_text):''}</div><h3>${esc(j.title)}</h3><div class="where">${esc(j.address||j.city||'')}</div><div class="where" style="margin-top:4px">${m?esc(m.brand+' '+m.model)+' · ':''}Job ${esc(j.job_no||'')} · ${esc(j.status||'')}</div></a>`}
-const TIC={map:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',photos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>',old:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="11" cy="12" r="4.5"/><path d="M11 7.5v9M6.5 12h9"/>',notes:'<path d="M7 3h10v18H7z M10 8h4 M10 12h4 M10 16h2"/>',manual:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M19 19v2H6"/>',pack:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',check:'<path d="M5 12l5 5 9-10"/>',work:'<path d="M8 5l11 7-11 7z"/>',drive:'<path d="M3 13l2-6h14l2 6v5h-3v-2H6v2H3z M3 13h18"/>',st:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/>'};
-const ic=(k,cls)=>`<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg>`;
-function stages(j){const pack=j.pack||[],pk=store.get('fb-pack-'+j.id,{}),pn=pack.filter((_,i)=>pk[i]).length,steps=j.steps||[],sd=steps.filter((_,si)=>stepDone(j,si)).length,first=steps.findIndex((_,si)=>!stepDone(j,si)),jst=store.get('fb-j-'+j.id,{}),r=j.results||{},ups=(DB.uploads||[]).filter(u=>u.job_id===j.id);
- const a=[
-  {k:'pack',icon:'pack',t:'Pack the truck',sub:pack.length?`${pn} of ${pack.length} packed`:'Nothing special to pack',done:pn===pack.length,go:`#sec-${j.id}-pack`,btn:'Open the pack list'},
-  {k:'drive',icon:'drive',t:'Drive there',sub:jst.here?'You are there':(j.city||'Map and directions'),done:!!jst.here,go:`#sec-${j.id}-map`,btn:'Show the map'},
-  {k:'work',icon:'work',t:`Do the work`,sub:steps.length?`${sd} of ${steps.length} steps done`:'No steps',done:steps.length>0&&sd===steps.length,go:`#step-${j.id}-${Math.max(0,first)}`,btn:first>=0&&steps[first]?`Step ${first+1}: ${steps[first].title}`:'Review the steps'},
-  {k:'snap',icon:'camera',t:'Snap the new nameplate',sub:r.new_serial?`Serial ${r.new_serial}`:ups.length?'Photo sent':'Model and serial',done:!!(r.new_serial||ups.length),go:`#sec-${j.id}-snap`,btn:'Take the nameplate photo'},
-  {k:'finish',icon:'check',t:'Finish the job',sub:j.status==='Done'?'Done':'Save results, then Complete in ServiceTitan',done:j.status==='Done',go:`#sec-${j.id}-finish`,btn:'Finish the job'}];
- const now=a.findIndex(x=>!x.done);a.forEach((x,i)=>x.now=i===now);return a}
-function roadHtml(j,st){return `<div class="road">${st.map((x,i)=>`<a href="${esc(x.go)}" class="${x.done?'done':''} ${x.now?'now':''}"><span class="dot">${ic(x.done?'check':x.icon)}</span><span class="t">${i+1}. ${esc(x.t)}<small>${esc(x.sub)}</small></span><span class="chev">›</span></a>`).join('')}</div>`}
-function nextHtml(j,st){const n=st.find(x=>x.now);if(!n)return `<div class="alldone"><b>✓ Job finished</b><p style="margin:6px 0 0">Nice work.</p></div>`;return `<div class="nextcard"><div class="lbl">DO THIS NEXT</div><div class="what">${esc(n.t)}</div><div class="why">${esc(n.sub)}</div><a class="btn ${n.k==='finish'?'':'glow'}" href="${esc(n.go)}">${esc(n.btn)} →</a></div>`}
-function tilesHtml(j){const m=model(j.model_id);const T=[
-  ['map','Map','Where the unit is',`#sec-${j.id}-map`,'#10A39A'],
-  ['call','Call','Customer and boss',`#sec-${j.id}-call`,'#1E8A4C'],
-  ['photos','Photos',`${phList(j).length} from past visits`,`#sec-${j.id}-photos`,'#2B63D9'],
-  ['old','Old unit','Model and serial',`#sec-${j.id}-old`,'#6D44C9'],
-  ['notes','Office notes','What the office said',`#sec-${j.id}-notes`,'#F2A900'],
-  ['st','ServiceTitan','Dispatch · Arrive',`#sec-${j.id}-map`,'#0D2238']];
- return `<div class="tiles">${T.map(([k,b,sm,href,c])=>`<a class="tile" href="${esc(href)}"><span class="ic" style="background:${c}">${ic(k)}</span><b>${esc(b)}</b><small>${esc(sm)}</small></a>`).join('')}</div>`}
 const normPack=p=>typeof p==='string'?{t:p}:Object.assign({t:p.t||p.text||p.name||''},p);
 function packPhotos(j){return (j.pack||[]).map((raw,i)=>{const p=normPack(raw);return (p.photo_id||p.img)?{id:p.photo_id,src:p.img,pi:i,type:`${p.qty?p.qty+' × ':''}${p.t}`,date:p.cat||'Material / Pickup',note:[p.spec?'Spec: '+p.spec:'',p.why?'Verify: '+p.why:''].filter(Boolean).join('\n')}:null}).filter(Boolean)}
-function partsHeroHtml(j){const pack=j.pack||[];if(!pack.length)return'';const pk=store.get('fb-pack-'+j.id,{}),pn=pack.filter((_,i)=>pk[i]).length,done=pn===pack.length,pp=packPhotos(j);
- return `<div class="card packhero ${done?'done':''}"><div class="packtop"><span class="lbl">📦 BEFORE YOU START · PICK UP & PACK</span><span class="packcnt">${pn} of ${pack.length} ready${done?' ✓':''}</span></div><h2>Parts & Materials List</h2><p class="muted" style="margin:2px 0 0;font-size:14px">${done?'All materials packed ✓ Tap any picture to double-check a part.':'Verify every part & picture below before starting. Tap any photo to zoom.'}</p>${pp.length?`<div class="packstrip">${pp.map((x,li)=>`<button type="button" data-pkph="${li}" class="${pk[x.pi]?'on':''}" title="${esc(x.type)}"><img data-pkid="${esc(x.id||'')}" data-pksrc="${esc(x.src||'')}" alt=""><small>${esc(normPack(pack[x.pi]).t)}</small></button>`).join('')}</div>`:''}<a class="btn ${done?'ghost':''}" href="#sec-${esc(j.id)}-pack">${done?`Review all ${pack.length} parts & photos`:`Open pickup checklist (${pack.length} items w/ photos) →`}</a></div>`}
 function packRowHtml(raw,i,pk,pkMap){const p=normPack(raw),hasImg=p.photo_id||p.img,li=hasImg?pkMap.get(i):null;
- return `<div class="packrow ${pk[i]?'on':''}"><label class="chkpick"><input type="checkbox" data-pack="${i}" ${pk[i]?'checked':''}></label>${hasImg?`<button type="button" class="packthumb" data-pkph="${li}" aria-label="Zoom ${esc(p.t)}"><img data-pkid="${esc(p.photo_id||'')}" data-pksrc="${esc(p.img||'')}" alt=""></button>`:''}<div class="packinfo" data-pkchk="${i}">${p.cat||p.qty?`<div class="packmeta">${p.cat?`<span class="pkcat">${esc(p.cat)}</span>`:''}${p.qty?`<span class="pkqty">${esc(p.qty)}</span>`:''}</div>`:''}<div class="packtitle">${esc(p.t)}</div>${p.spec?`<div class="packspec">${esc(p.spec)}</div>`:''}${p.why?`<div class="packwhy">${esc(p.why)}</div>`:''}</div></div>`}
+ return `<div class="packrow ${pk[i]?'on':''}"><label class="chkpick"><input type="checkbox" data-pack="${i}" ${pk[i]?'checked':''}></label>${hasImg?`<button type="button" class="packthumb" data-pkph="${li}" aria-label="Zoom ${esc(p.t)}"><img data-pkid="${esc(p.photo_id||'')}" data-pksrc="${esc(p.img||'')}" alt=""></button>`:''}<div class="packinfo" data-pkchk="${i}"><div class="packtitle">${esc(p.t)}${p.qty&&!/^1$/.test(p.qty)?` <span class="pkqty">${esc(p.qty)}</span>`:''}</div>${p.spec?`<div class="packspec">${esc(p.spec)}</div>`:''}${p.why?`<div class="packwhy">${esc(p.why)}</div>`:''}</div></div>`}
 const priGuide=j=>{const it=jobAssets(j);return it.find(x=>x.kind==='guide')||it.find(x=>/\.html?$/i.test(x.name||''))||null};
 const priPdf=j=>{const it=jobAssets(j);return it.find(x=>x.is_primary_pdf)||it.find(x=>x.kind==='pdf')||null};
+/* one slim line: save the job on the phone (it goes green when saved) */
 function jobDlBar(j){
- if(!j)return'';const m=jOffMeta(j);
- if(m.dl){const pct=Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100));return `<div class="jobdl" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">Downloading… ${pct}% <small>${fmtBytes(m.dl.done)} / ${fmtBytes(m.dl.total)}</small></span><button type="button" class="dlbtn danger" data-dlstop="${esc(j.id)}">Stop</button></div><div class="dlbar"><i style="width:${pct}%"></i></div></div>`}
- if(m.allSaved&&!m.updateReady){const w=m.pinned&&m.pinned.at?hhmm(m.pinned.at):'';return `<div class="jobdl saved" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">✓ Packed offline · ${fmtBytes(m.totalBytes)}<small>${w?' · '+esc(w)+' · ':' · '}3D + PDF + explanations + videos + manuals</small></span></div><div class="dlbtns"><button type="button" class="dlbtn ghost" data-dljob="${esc(j.id)}" data-force="1">↻ Update job</button><a class="dlbtn" href="#job-${esc(j.id)}">Open offline →</a></div></div>`}
- if(!m.pinned&&m.offItems.length===0&&m.driveItems.length>0&&m.missingPhotos.length===0)return `<div class="jobdl" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">☁️ Heavy files moved to Google Drive <small>${m.driveItems.length} files · keeps iPhone light (max ${MAX_OFFLINE_JOBS} jobs)</small></span></div></div>`;
- if(m.pinned)return `<div class="jobdl upd" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">🔔 Updates ready · ${fmtBytes(m.totalBytes)} <small>Packs 3D, PDF, explanations, videos &amp; manuals</small></span></div><div class="dlbtns"><button type="button" class="dlbtn amber" data-dljob="${esc(j.id)}">↻ Update job on phone</button></div></div>`;
- return `<div class="jobdl" data-jobdl="${esc(j.id)}"><div class="dlhead"><span class="dlstat">Not on phone yet <small>Packs 3D, PDF, explanations, ${m.items.length} files &amp; ${m.photoIds.length} photos · ${fmtBytes(m.totalBytes)}</small></span></div><div class="dlbtns"><button type="button" class="dlbtn" data-dljob="${esc(j.id)}">📥 Download job to phone · ${fmtBytes(m.totalBytes)}</button></div></div>`;
-}
-const jobCardDl=(j,big)=>`<div class="jobwrap">${jobCard(j,big)}${jobDlBar(j)}</div>`;
-const A_IC={guide:'📐',pdf:'📄',video:'🎬',manual:'📚'};
+ if(!j)return'';const m=jOffMeta(j),id=esc(j.id);
+ if(m.dl){const pct=Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100));return `<div class="jobdl" data-jobdl="${id}">${i2('save')}<span class="dlt">Saving, ${pct}%<small>Keep the app open</small></span><button type="button" class="dlbtn danger" data-dlstop="${id}">Stop</button><div class="dlbar"><i style="width:${pct}%"></i></div></div>`}
+ if(m.offItems.length===0&&m.photoIds.length===0)return'';
+ if(m.allSaved&&!m.updateReady)return `<div class="jobdl saved" data-jobdl="${id}">${i2('done')}<span class="dlt">Saved on this phone<small>Opens with no signal</small></span></div>`;
+ return `<div class="jobdl ${m.pinned?'upd':''}" data-jobdl="${id}">${i2('save')}<span class="dlt">${m.pinned?'New files for this job':'Save for no signal'}<small>${fmtBytes(m.totalBytes)}, use Wi-Fi</small></span><button type="button" class="dlbtn ${m.pinned?'amber':''}" data-dljob="${id}">${m.pinned?'Update':'Save'}</button></div>`}
+const A_IC={guide:'cube',pdf:'pdf',video:'video',manual:'book',image:'photo'};
 function offFilesCard(j){
- if(!j)return'';const m=jOffMeta(j),pct=m.dl?Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100)):0,sc=m.allSaved&&!m.updateReady?'saved':m.pinned?'upd':'';
- return `<div class="card offpack ${sc}" data-jobdl="${esc(j.id)}" data-full="1"><div class="packtop"><span class="lbl">📥 OFFLINE ACCESS · WORKS WITH NO SIGNAL</span><span class="packcnt">${m.dl?`${pct}% saving`:m.allSaved?`Saved ✓ · ${fmtBytes(m.totalBytes)}`:`${fmtBytes(m.totalBytes)} total`}</span></div><h2 style="margin:0 0 4px">Job Files &amp; Full Explanation</h2><p class="muted" style="margin:0;font-size:14px">${m.offItems.length===0&&m.driveItems.length>0?`Older job archived to Google Drive so your phone keeps only the ${MAX_OFFLINE_JOBS} newest jobs.`:m.allSaved&&!m.updateReady?`Saved on this phone (max ${MAX_OFFLINE_JOBS} jobs kept offline; older jobs stay on Supabase &amp; Google Drive).`:`Download on Wi-Fi (auto-removes jobs older than ${MAX_OFFLINE_JOBS} on phone while keeping them on Drive).`}</p>${m.offItems.length===0&&m.photoIds.length===0?'':m.dl?`<div class="dlbar" style="margin-top:12px"><i style="width:${pct}%"></i></div><div class="dlhead" style="margin-top:6px"><span class="muted" style="font-size:13px">${esc(m.dl.label)} (${fmtBytes(m.dl.done)} / ${fmtBytes(m.dl.total)})</span></div><div class="dlbtns"><button type="button" class="dlbtn danger" data-dlstop="${esc(j.id)}">Stop download</button></div>`:`<div class="dlbtns"><button type="button" class="dlbtn ${m.allSaved&&!m.updateReady?'ghost':m.pinned?'amber':''}" data-dljob="${esc(j.id)}" ${m.allSaved?'data-force="1"':''}>${m.allSaved&&!m.updateReady?'↻ Update job on phone':m.pinned?'↻ Download updates now':`📥 Download job to phone · ${fmtBytes(m.totalBytes)}`}</button>${m.pinned?`<button type="button" class="dlbtn danger" data-dlrm="${esc(j.id)}">Remove</button>`:''}</div>`}<div class="offfiles"><a class="offfile ready" href="#sec-${esc(j.id)}-explain"><span class="fic">📘</span><span class="ftxt"><b>Complete Job &amp; Unit Explanation</b><small>All ${(j.steps||[]).length} steps, parts, safety alerts, video steps &amp; unit notes</small></span><span class="offpill ok">Offline ✓</span></a>${m.items.map(it=>{const s=!it.driveOnly&&FILES.has(it.key);const bCls=it.driveOnly?'drive':s?'ok':'warn';const bTxt=it.driveOnly?'On Drive ☁️':s?'Offline ✓':'Cloud';return `<button type="button" class="offfile ${s?'ready':''}" data-openjob="${esc(j.id)}" data-filekey="${esc(it.key)}"><span class="fic">${A_IC[it.kind]||'📄'}</span><span class="ftxt"><b>${esc(it.title)}</b><small>${esc(it.sub||it.name)} · ${fmtBytes(it.size)}${it.driveOnly?' · stored in Drive':''}</small></span><span class="offpill ${bCls}">${bTxt}</span></button>`}).join('')}</div></div>`;
-}
-function animBtn(j){const g=priGuide(j);if(!g)return'';const s=FILES.has(g.key);return `<button type="button" class="btn guidebtn anim3d" data-openjob="${esc(j.id)}" data-filekey="${esc(g.key)}"><span style="font-size:28px;line-height:1;flex:none">📐</span><span>3D Animated Guide · Look up everything in 3D<small>${s?'Saved on phone ✓ Opens with no signal':'Tap to open interactive 3D walkthrough'}</small></span></button>`}
+ if(!j)return'';const m=jOffMeta(j),pct=m.dl?Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100)):0,ok=m.allSaved&&!m.updateReady,id=esc(j.id),none=m.offItems.length===0&&m.photoIds.length===0;
+ return `<div class="card offpack ${ok?'saved':m.pinned?'upd':''}" data-jobdl="${id}" data-full="1"><h2>${none?'Files are on Google Drive':ok?'Saved on this phone':'Save this job on your phone'}</h2><p class="muted" style="margin:0">${none?'This is an old job. You need signal to open its files.':ok?'Everything opens with no signal.':`Do it on Wi-Fi, ${fmtBytes(m.totalBytes)}. Then it opens with no signal.`} The phone keeps the ${MAX_OFFLINE_JOBS} newest jobs.</p>${none?'':m.dl?`<div class="dlbar" style="margin-top:12px"><i style="width:${pct}%"></i></div><p class="muted" style="font-size:14px;margin:6px 0 0">${pct}%, ${esc(m.dl.label)}</p><div class="dlbtns"><button type="button" class="dlbtn danger" data-dlstop="${id}">Stop</button></div>`:`<div class="dlbtns"><button type="button" class="dlbtn ${ok?'ghost':m.pinned?'amber':''}" data-dljob="${id}" ${m.allSaved?'data-force="1"':''}>${m.pinned?'Update':'Save on phone'}</button>${m.pinned?`<button type="button" class="dlbtn danger" data-dlrm="${id}">Remove</button>`:''}</div>`}<div class="rows" style="margin:14px -18px -18px;border-radius:0 0 16px 16px;border-top:1px solid var(--line)">${row('note','The whole job in words','','href="#sec-'+id+'-explain"')}${m.items.map(it=>row(A_IC[it.kind]||'pdf',it.title,it.driveOnly?'Drive':FILES.has(it.key)?'saved ✓':fmtBytes(it.size),openAt(j,it),!it.driveOnly&&FILES.has(it.key))).join('')}</div></div>`}
 function guideBtn(j){const p=priPdf(j);if(p){const s=FILES.has(p.key);return `<button type="button" class="btn guidebtn" data-openjob="${esc(j.id)}" data-filekey="${esc(p.key)}"><span style="font-size:28px;line-height:1;flex:none">📄</span><span>${esc(p.title)}<small>${s?'Saved on phone ✓ Opens with no signal':'Tap to open or download for offline'}</small></span></button>`}return j.pdf_url?`<a class="btn guidebtn" href="${esc(j.pdf_url)}" target="_blank" rel="noopener"><span style="font-size:28px;line-height:1;flex:none">📄</span><span>Open PDF guide &amp; setup sheet<small>Arrows, start-up and commissioning</small></span></a>`:''}
-function manualsBtn(j){const m=model(j.model_id);if(!m)return'';const mc=(m.manuals||[]).length;return `<a class="btn ghost" href="#unit-${esc(m.id)}">📚 Unit &amp; Manuals${mc?` (${mc})`:''}</a>`}
 const SHOP={name:'Serenity Air Shop',short:'Puyallup Shop',addr:'3211 23rd St SW, Puyallup, WA 98373',lat:47.16194,lng:-122.32273};
 const CITY_LL={enumclaw:[47.2043,-121.9915],puyallup:[47.1854,-122.2929],tacoma:[47.2529,-122.4443],'university place':[47.2357,-122.5504],sumner:[47.2032,-122.2404],'federal way':[47.3223,-122.3126],kent:[47.3809,-122.2348],'black diamond':[47.3087,-122.0031],auburn:[47.3073,-122.2285],'bonney lake':[47.177,-122.1865],buckley:[47.1632,-122.0273],orting:[47.0979,-122.2032],spanaway:[47.104,-122.4346],graham:[47.0529,-122.2943],lakewood:[47.1718,-122.5185],fife:[47.2393,-122.3571],milton:[47.2482,-122.3132],edgewood:[47.2501,-122.2937],renton:[47.4829,-122.2171],seattle:[47.6062,-122.3321],olympia:[47.0379,-122.9007],'gig harbor':[47.3293,-122.5801],lacey:[47.0343,-122.8232],yelm:[46.942,-122.606]};
 function wmoInfo(c){const n=+c;if(n===0)return['☀️','Clear'];if(n>=1&&n<=3)return['⛅',n===1?'Mostly clear':n===2?'Partly cloudy':'Overcast'];if(n===45||n===48)return['🌫️','Fog'];if(n>=51&&n<=57)return['🌦️','Drizzle'];if(n>=61&&n<=65)return['🌧️','Rain'];if(n===66||n===67)return['🌨️','Freezing rain'];if(n>=71&&n<=77)return['❄️','Snow'];if(n>=80&&n<=82)return['🌧️','Showers'];if(n>=95)return['⛈️','Storm'];return['🌤️','Cloudy']}
 function jobCoords(j){const t=j&&j.results&&j.results._trip;if(t&&t.lat!=null&&t.lng!=null)return[+t.lat,+t.lng];const c=String((j&&j.city)||(j&&j.address)||'').split(',')[0].trim().toLowerCase();return CITY_LL[c]||null}
 function havMi(a,b){const R=3958.8,r=x=>x*Math.PI/180,dLat=r(b[0]-a[0]),dLon=r(b[1]-a[1]),h=Math.sin(dLat/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function tripWxHtml(j){
- if(!j)return'';
- const tr=(j.results&&j.results._trip)||{},cached=store.get('fb-tw-'+j.id,null);
- const cFresh=cached&&cached.at&&(Date.now()-cached.at<2*3600*1000)&&cached.date===j.job_date;
- const dist=cFresh&&cached.miles?cached:tr.shop_miles!=null?{miles:tr.shop_miles,mins:tr.shop_mins}:null;
- const coords=jobCoords(j);
- const fbMi=coords?Math.round(havMi([SHOP.lat,SHOP.lng],coords)*12.8)/10:null;
- const fbMin=fbMi!=null?Math.max(5,Math.round(fbMi/36*60)):null;
- const miShow=dist?dist.miles:fbMi,mnShow=dist?dist.mins:fbMin;
- const qDst=encodeURIComponent(j.address||j.city||''),qOrg=encodeURIComponent(SHOP.addr);
- const shopUrl=`https://www.google.com/maps/dir/?api=1&origin=${qOrg}&destination=${qDst}`;
- const hereUrl=`https://www.google.com/maps/dir/?api=1&destination=${qDst}`;
- const cityShort=String(j.city||j.address||'Job').split(',')[0].trim();
- const wx=(cFresh&&cached.wx)||tr.wx||null;
- const [wIc,wDesc]=wx?wmoInfo(wx.code):['🌤️','Tap Wi-Fi to load'];
- const wet=wx&&((wx.prob!=null&&+wx.prob>=50)||[51,53,55,61,63,65,66,67,71,73,75,80,81,82,95].includes(+wx.code));
- const wTip=wx?(wx.tip||(wet?'Rain/wet: cover flares & outdoor board':(+wx.low<=35?'Cold: watch condensation & lineset':'Dry weather window'))):'';
- const dTxt=j.job_date?new Date(j.job_date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
- return `<div class="tripwx" data-tripwx="${esc(j.id)}">`
-  +`<div class="twbox"><div><div class="twlbl">🏢 Shop ↔ Job</div><div class="twbig">${miShow!=null?`${miShow} mi · ~${mnShow}m`:esc(cityShort)}</div><div class="twsub">${esc(SHOP.short)} → ${esc(cityShort)}${!dist&&fbMi?' (est)':''}</div></div>${qDst?`<div class="twlinks"><a class="twpill go" href="${shopUrl}" target="_blank" rel="noopener">Shop route</a><a class="twpill" href="${hereUrl}" target="_blank" rel="noopener">From here</a></div>`:''}</div>`
-  +`<div class="twbox"><div><div class="twlbl">${wIc} Weather${dTxt?' · '+esc(dTxt):''}</div><div class="twbig">${wx?`${wIc} ${Math.round(wx.high)}° / ${Math.round(wx.low)}°F`:'Forecast'}</div><div class="twsub">${wx?`${esc(wx.desc||wDesc)}${wx.prob!=null?` · ${wx.prob}% rain`:''}${wx.wind!=null?` · ${Math.round(wx.wind)} mph`:''}`:(navigator.onLine?'Checking forecast…':'Needs signal once')}</div></div>${wTip?`<div class="twtip ${wet?'':'ok'}">${wet?'☔ ':''}${esc(wTip)}</div>`:''}</div>`
-  +`</div>`;
-}
+function tripData(j){
+ const tr=(j.results&&j.results._trip)||{},c=store.get('fb-tw-'+j.id,null),fresh=c&&c.at&&(Date.now()-c.at<2*3600*1000)&&c.date===j.job_date;
+ const xy=jobCoords(j),est=xy?Math.round(havMi([SHOP.lat,SHOP.lng],xy)*12.8)/10:null,d=fresh&&c.miles?c:tr.shop_miles!=null?{miles:tr.shop_miles,mins:tr.shop_mins}:null;
+ return{est:!d,miles:d?d.miles:est,mins:d?d.mins:est!=null?Math.max(5,Math.round(est/36*60)):null,wx:(fresh&&c.wx)||tr.wx||null}}
+function tripLine(j){const t=tripData(j),w=t.wx,wet=w&&((w.prob!=null&&+w.prob>=50)||[51,53,55,61,63,65,66,67,71,73,75,80,81,82,95].includes(+w.code)),a=[];
+ if(t.mins!=null&&j.address)a.push(`${t.est?'about ':''}${t.mins} min from the shop`);if(w)a.push(`${Math.round(w.low)} to ${Math.round(w.high)}°F, ${wet?'wet':esc(String(w.desc||wmoInfo(w.code)[1]).toLowerCase())}`);
+ return `<p class="hline" data-tripline="${esc(j.id)}">${a.join(' · ')}</p>`}
 async function hydTripWx(j){
  if(!j||!navigator.onLine)return;
  const cached=store.get('fb-tw-'+j.id,null);
@@ -781,75 +857,143 @@ async function hydTripWx(j){
   reqs.push(fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles&forecast_days=7`).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.daily&&d.daily.time){const i=Math.max(0,d.daily.time.indexOf(j.job_date));const [,desc]=wmoInfo(d.daily.weather_code[i]);wx=Object.assign({},wx||{},{date:d.daily.time[i],code:d.daily.weather_code[i],desc,high:d.daily.temperature_2m_max[i],low:d.daily.temperature_2m_min[i],prob:d.daily.precipitation_probability_max[i],wind:d.daily.wind_speed_10m_max[i]})}}).catch(()=>{}));
   await Promise.all(reqs);
   store.set('fb-tw-'+j.id,{at:Date.now(),date:j.job_date,miles,mins,wx});
-  $$(`[data-tripwx="${j.id}"]`).forEach(el=>{el.outerHTML=tripWxHtml(j)});
+  $$(`[data-tripline="${j.id}"]`).forEach(el=>{el.outerHTML=tripLine(j)});
  }catch(_){}
 }
-function plainQuickCard(j){
- const s=String((j&&j.plain_summary)||'').trim();if(!s)return'';
- const pts=s.split(/\s+(?=\d+[.)]\s)/).map(x=>x.replace(/^\d+[.)]\s*/,'').trim()).filter(Boolean);
- const body=pts.length>1?`<ol class="pts">${pts.slice(0,5).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:`<p style="margin:0;font-size:14.5px;line-height:1.4;color:var(--navy)">${esc(s)}</p>`;
- return `<div class="quickplain"><div class="lbl">⚡ At a glance · Read first</div>${body}</div>`;
-}
-function mainActionsHtml(j,inJob){
- const g=priGuide(j),p=priPdf(j),ph=phList(j).length,steps=j.steps||[],sd=steps.filter((_,si)=>stepDone(j,si)).length,vCnt=(j.videos||[]).length,m=model(j.model_id);
- const pdfTile=p?`<button type="button" class="acttile pdf" data-openjob="${esc(j.id)}" data-filekey="${esc(p.key)}"><span class="aic">📄</span><span><b>Simple PDF Guide</b><small>${FILES.has(p.key)?'Saved offline ✓':'Tap to open · arrows &amp; wiring'}</small></span></button>`:(j.pdf_url?`<a class="acttile pdf" href="${esc(j.pdf_url)}" target="_blank" rel="noopener"><span class="aic">📄</span><span><b>Open PDF Guide</b><small>Arrows &amp; start-up</small></span></a>`:'');
- const d3Tile=g?`<button type="button" class="acttile d3" data-openjob="${esc(j.id)}" data-filekey="${esc(g.key)}"><span class="aic">📐</span><span><b>3D Guide &amp; Voice</b><small>${FILES.has(g.key)?'Saved offline ✓':'Animated 3D + photos'}</small></span></button>`:(vCnt?`<a class="acttile d3" href="#sec-${esc(j.id)}-videos"><span class="aic">▶</span><span><b>Watch First (${vCnt})</b><small>Videos for this job</small></span></a>`:'');
- const photosTile=`<a class="acttile parts" href="#sec-${esc(j.id)}-photos"><span class="aic">📸</span><span><b>Site Photos (${ph})</b><small>Existing unit &amp; panel</small></span></a>`;
- const fourthTile=inJob
-  ?(m?`<a class="acttile steps" href="#unit-${esc(m.id)}"><span class="aic">📚</span><span><b>Unit &amp; Manuals</b><small>${(m.manuals||[]).length} manuals &amp; codes</small></span></a>`:(vCnt?`<a class="acttile steps" href="#sec-${esc(j.id)}-videos"><span class="aic">▶</span><span><b>Video${vCnt===1?'':'s'} (${vCnt})</b><small>Watch how-to clip${vCnt===1?'':'s'}</small></span></a>`:''))
-  :`<a class="acttile steps" href="#job-${esc(j.id)}"><span class="aic">✅</span><span><b>Steps &amp; Tools</b><small>${sd}/${steps.length} done${vCnt?` · ${vCnt} video${vCnt===1?'':'s'}`:''}</small></span></a>`;
- return `<div class="actgrid">${pdfTile}${d3Tile}${photosTile}${fourthTile}</div>`;
-}
-function vToday(){const t=today();const up=DB.jobs.filter(j=>j.job_date>=t&&j.status!=='Done').sort((a,b)=>a.job_date.localeCompare(b.job_date));const n=up[0];
- const dateL=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'America/Los_Angeles'});
- if(!n)return page({nav:'today',eyebrow:dateL,title:greet()+', Bohdan',body:installCard()+`<div class="card empty"><h2>No jobs on the board</h2><p>New jobs come in from ServiceTitan every morning at 3:37 AM.</p></div>`});
- return page({nav:'today',eyebrow:dateL,title:greet()+', Bohdan',body:stag([
-  installCard(),
-  jobCardDl(n,true),
-  tripWxHtml(n),
-  plainQuickCard(n),
-  mainActionsHtml(n,false),
-  partsHeroHtml(n),
-  up.length>1?`<div class="card"><h2>Coming up</h2>${up.slice(1).map(j=>jobCardDl(j)).join('<div style="height:12px"></div>')}</div>`:''])})}
-function vJob(id){const j=job(id);if(!j)return vMissing();const st=stages(j);const dn=st.filter(x=>x.done).length;const assets=jobAssets(j);
- return page({nav:'jobs',back:'#today',backL:'Today',eyebrow:`Job ${esc(j.job_no)} · ${esc(j.window_text||'')}`,title:esc(j.title),bar:dn/st.length*100,barL:`${dn} of ${st.length} parts of the day done`,body:stag([
-  tripWxHtml(j),
-  plainQuickCard(j),
-  mainActionsHtml(j,true),
-  partsHeroHtml(j),
-  nextHtml(j,st),
-  `<h2 style="margin:24px 2px 0">Your day on this job</h2>`,roadHtml(j,st),
-  videosCard(j),
-  `<h2 style="margin:24px 2px 0">Quick tools</h2>`,tilesHtml(j),
-  `<details class="card accbox"><summary><span>📥 All Offline Files &amp; Manuals (${assets.length})</span><span class="chev">›</span></summary>${offFilesCard(j)}</details>`,
-  `<button class="btn amber" data-call="dylan">Not sure? Call Dylan</button>`])})}
-function secPage(j,title,eyebrow,body){return page({nav:'jobs',back:'#job-'+j.id,backL:'Back to the job',eyebrow,title,body})}
+/* ---------- icons: two colours, solid, one style ---------- */
+const I2={
+ pin:'<path class="n" d="M24 3C15.2 3 8 10 8 18.8 8 30.6 24 45 24 45s16-14.400 16-26.200C40 10 32.800 3 24 3z"/><circle class="y" cx="24" cy="19" r="6.500"/>',
+ phone:'<path class="n" d="M13.200 21.600c2.900 5.700 7.500 10.300 13.200 13.200l4.400-4.400c.6-.6 1.400-.7 2-.5 2.200.7 4.700 1.100 7.200 1.100a2 2 0 0 1 2 2V40a2 2 0 0 1-2 2C21.200 42 6 26.800 6 8a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2c0 2.500.4 4.900 1.100 7.200.2.7.1 1.500-.5 2z"/>',
+ dollar:'<circle class="g" cx="24" cy="24" r="21"/><path class="ln" stroke="#fff" stroke-width="4" d="M31 17.500c-1-2.700-3.700-4-7-4-4 0-7 1.900-7 5 0 3.300 3 4.400 7 5.300 4.200.9 7.300 2.200 7.300 5.600 0 3.300-3.100 5.300-7.300 5.300-3.800 0-6.600-1.600-7.600-4.500M24 9.500v4M24 34.700v4"/>',
+ leaf:'<path class="o" d="M43 5C24 5 7 11.500 7 28c0 3.100.9 5.900 2.300 8.100C13.500 26.500 20.500 21 30 18c-9 5.300-16 12.500-19.700 24.300l4 1.300c.9-2.600 1.900-4.900 3.100-6.900 2 .9 4.300 1.400 6.900 1.400C40.500 38.100 43 19.500 43 5z"/>',
+ stop:'<path class="w" d="M15.300 3h17.400L45 15.300v17.400L32.700 45H15.300L3 32.700V15.300z"/><path class="r" d="M21 11h6l-1 17h-4z"/><circle class="r" cx="24" cy="34.500" r="3.500"/>',
+ stopr:'<path class="r" d="M15.300 3h17.400L45 15.300v17.400L32.700 45H15.300L3 32.700V15.300z"/><path class="w" d="M21 11h6l-1 17h-4z"/><circle class="w" cx="24" cy="34.500" r="3.500"/>',
+ play:'<circle class="t" cx="24" cy="24" r="21"/><path class="n" d="M19 14.500v19c0 1.100 1.200 1.800 2.200 1.200l15-9.500c.9-.6.9-1.900 0-2.400l-15-9.500c-1-.6-2.200.1-2.200 1.200z"/>',
+ pdf:'<path class="t" d="M12 3h17l11 11v28a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path class="n" d="M29 3l11 11H31a2 2 0 0 1-2-2z"/><path class="ln" stroke="#0D2238" stroke-width="3.500" d="M16 22h16M16 29h16M16 36h10"/>',
+ wire:'<path class="ln" stroke="#0D2238" stroke-width="4.500" d="M12 20v5c0 7 8 6 8 13v7"/><path class="ln" stroke="#10A39A" stroke-width="4.500" d="M24 20v25"/><path class="ln" stroke="#C8312B" stroke-width="4.500" d="M36 20v5c0 7-8 6-8 13v7"/><rect class="n" x="3" y="4" width="42" height="17" rx="4"/><circle class="w" cx="12" cy="12.500" r="4.300"/><circle class="w" cx="24" cy="12.500" r="4.300"/><circle class="w" cx="36" cy="12.500" r="4.300"/>',
+ steps:'<rect class="t" x="7" y="7" width="34" height="38" rx="5"/><path class="n" d="M17 5h3a4 4 0 0 1 8 0h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path class="ln" stroke="#0D2238" stroke-width="3.500" d="M13 24l3 3 5-6M13 35l3 3 5-6M27 25h8M27 36h8"/>',
+ box:'<path class="t" d="M24 3l19 9-19 9-19-9z"/><path class="n" d="M4 15l18 8.500V45L4 36z"/><path class="n" opacity=".72" d="M44 15l-18 8.500V45l18-9z"/>',
+ more:'<circle class="n" cx="8" cy="24" r="5.500"/><circle class="n" cx="24" cy="24" r="5.500"/><circle class="n" cx="40" cy="24" r="5.500"/>',
+ info:'<circle class="t" cx="24" cy="24" r="21"/><circle class="n" cx="24" cy="13.500" r="3.300"/><path class="ln" stroke="#0D2238" stroke-width="5.500" d="M24 23v12"/>',
+ photo:'<rect class="t" x="3" y="7" width="42" height="34" rx="5"/><path class="n" d="M7 37l11-14 8 9 5-6 10 11z"/><circle class="w" cx="33" cy="17" r="4"/>',
+ video:'<rect class="n" x="3" y="8" width="42" height="32" rx="7"/><path class="y" d="M19.500 16.500v15l13-7.500z"/>',
+ cube:'<path class="t" d="M24 3l18 10-18 10L6 13z"/><path class="n" d="M5 16l17.500 9.700V45L5 35z"/><path class="t" opacity=".6" d="M43 16l-17.500 9.700V45L43 35z"/>',
+ book:'<path class="t" d="M4 8c8-2.500 14-1.500 18.500 2v31C18 38 12 37.500 4 39.500z"/><path class="n" d="M44 8c-8-2.500-14-1.500-18.500 2v31C30 38 36 37.500 44 39.500z"/>',
+ note:'<path class="y" d="M7 5h34v26L29 43H7z"/><path class="n" d="M41 31H31a2 2 0 0 0-2 2v10z"/><path class="ln" stroke="#0D2238" stroke-width="3.500" d="M14 14h20M14 22h13"/>',
+ unit:'<rect class="n" x="3" y="7" width="42" height="33" rx="4"/><circle class="w" cx="19" cy="23.500" r="12"/><path class="t" d="M19 23.500c-1-6 1-9.500 5-9.500 1.500 4-.5 8-5 9.500zm0 0c5.700-2.100 9.800-.4 11 3.500-4 2.200-8.400 1-11-3.500zm0 0c1 6-1 9.500-5 9.500-1.500-4 .5-8 5-9.500zm0 0c-5.700 2.100-9.800.4-11-3.500 4-2.200 8.400-1 11 3.500z"/><path class="ln" stroke="#fff" stroke-width="2.500" d="M36 15v17M40.500 15v17"/><path class="n" d="M8 40h6v4H8zM34 40h6v4h-6z"/>',
+ camera:'<path class="n" d="M16 7h16l3.500 5H41a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4h5.500z"/><circle class="w" cx="24" cy="26" r="10"/><circle class="t" cx="24" cy="26" r="6.500"/>',
+ done:'<circle class="g" cx="24" cy="24" r="21"/><path class="ln" stroke="#fff" stroke-width="5.500" d="M14 25l7 7 13.500-15"/>',
+ truck:'<path class="t" d="M2 11h27v24H2z"/><path class="n" d="M31 18h7.500L46 26v9H31z"/><circle class="n" cx="12" cy="36" r="6"/><circle class="w" cx="12" cy="36" r="2.300"/><circle class="n" cx="37" cy="36" r="6"/><circle class="w" cx="37" cy="36" r="2.300"/>',
+ save:'<path class="t" d="M19 3h10v16h9L24 34 10 19h9z"/><path class="n" d="M4 31h6v7h28v-7h6v14H4z"/>',
+ help:'<circle class="n" cx="24" cy="24" r="21"/><path class="ln" stroke="#fff" stroke-width="4.500" d="M17.500 18.500a6.500 6.500 0 1 1 9.500 5.700c-2 1.100-3 2.200-3 4.300"/><circle class="w" cx="24" cy="36" r="3"/>',
+ fix:'<path class="n" d="M42.500 12.500l-6.800 6.800-6-1.300-1.300-6 6.800-6.800a12 12 0 0 0-15.400 15.300L5 35.300a5.500 5.500 0 0 0 7.800 7.800l14.700-14.800a12 12 0 0 0 15-15.800z"/><circle class="y" cx="9.500" cy="38.500" r="2.500"/>',
+ lock:'<path class="ln" stroke="#0D2238" stroke-width="5" d="M14 22v-7a10 10 0 0 1 20 0v7"/><rect class="t" x="7" y="21" width="34" height="24" rx="5"/><circle class="n" cx="24" cy="33" r="4"/>',
+ home:'<path class="n" d="M24 3L2 22l3.500 4L24 10l18.500 16 3.500-4z"/><path class="t" d="M24 14L9 27v18h11V33h8v12h11V27z"/>'};
+const i2=k=>`<svg class="i2" viewBox="0 0 48 48" aria-hidden="true">${I2[k]||''}</svg>`;
+const CHV='<svg class="chv" viewBox="0 0 10 18" aria-hidden="true"><path d="M2 2l6 7-6 7"/></svg>';
+const row=(k,t,sm,at,good)=>`<${/^href=/.test(at)?'a':'button type="button"'} class="rowb" ${at}>${i2(k)}<span>${esc(t)}</span>${sm?`<small class="${good?'good':''}">${esc(sm)}</small>`:''}${CHV}</${/^href=/.test(at)?'a':'button'}>`;
+const rows=a=>{const x=a.filter(Boolean);return x.length?`<div class="rows">${x.join('')}</div>`:''};
+const openAt=(j,it)=>`data-openjob="${esc(j.id)}" data-filekey="${esc(it.key)}"`;
+
+/* ---------- short words ---------- */
+const relDay=d=>{const t=today();return !d?'':d===t?'Today':d===addDays(t,1)?'Tomorrow':d===addDays(t,-1)?'Yesterday':new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+function fmtWin(s){const m=String(s||'').match(/(\d{1,2})(?::(\d\d))?\s*(AM|PM)?\s*[-–]\s*(\d{1,2})(?::(\d\d))?\s*(AM|PM)?/i);if(!m)return String(s||'');const mm=x=>x&&x!=='00'?':'+x:'',a=(m[3]||'').toUpperCase(),b=(m[6]||'').toUpperCase();return `${m[1]}${mm(m[2])}${a&&a!==b?' '+a:''} to ${m[4]}${mm(m[5])}${b?' '+b:''}`}
+const cityOf=j=>String(j.city||'').split(',')[0].trim();
+function whoShort(j){const c=String(j.customer||'').replace(/\s*\(.*$/,'').split(' - ')[0].trim();if(!c)return'';const w=c.split(/\s+/),biz=/\b(inc|llc|church|office|floor|lottery|school|company|co|restaurant|store|carpet|city|apartments?|dental|clinic)\b/i.test(c);return biz||w.length===1?c.split(' of ')[0]:w[w.length-1]}
+const jobName=j=>{const w=whoShort(j),c=cityOf(j);return w?(w+(c&&(w+c).length<21?', '+c:'')):(c||shortTitle(j))};
+const shortTitle=j=>{const t=String(j.title||'').split(/\.\s|\s*[(+]|\s-\s/)[0].trim();return t.length>64?t.slice(0,62).replace(/\s\S*$/,'')+'…':t};
+const lines=s=>String(s||'').replace(/([.?!])\s+/g,'$1\n').split('\n').map(x=>x.trim()).filter(Boolean);
+/* the office notes carry two fixed lines: "PAYMENT: ..." and "REBATE: ..." */
+function moneyOf(j){const n=String(j.office_notes||''),g=k=>{const m=n.match(new RegExp('^\\s*'+k+'\\s*:\\s*(.+)$','mi'));return m?m[1].trim():''},amt=s=>(s.match(/\$[\d,]+(?:\.\d\d)?/)||[''])[0],p=g('PAYMENT'),r=g('REBATE');
+ const paid=/paid in full|already paid|nothing to collect|no balance|zero balance/i.test(p)&&!/not paid/i.test(p),no=/^(no\b|none)/i.test(r);
+ return{pay:p?{txt:p,amt:amt(p),paid,st:paid?'paid':'not paid yet'}:null,reb:r?{txt:r,amt:no?'':amt(r),no,st:no?'no rebate':/photo/i.test(r)?'take photos':'yes'}:null}}
+const stopOf=j=>{const n=((j.steps||[])[0]||{}).note;return n&&n.tone==='stop'?n.text:''};
+const stepAt=j=>(j.steps||[]).findIndex((_,i)=>!stepDone(j,i));
+const mapsUrl=j=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(j.address||j.city||'')}`;
+
+/* ---------- the one job screen (Today and Job use the same one) ---------- */
+function fourCards(j){
+ const it=jobAssets(j),vid=it.find(x=>x.kind==='video'&&/3d/i.test(x.name+x.title))||it.find(x=>x.kind==='video'),g=priGuide(j),p=priPdf(j),w=it.find(x=>x!==p&&x.kind!=='video'&&x.kind!=='manual'&&/wir(e|ing)/i.test(x.title+' '+x.name)),n=(j.steps||[]).length,sd=(j.steps||[]).filter((_,i)=>stepDone(j,i)).length,ph=phList(j).length,c=[];
+ const film=vid||g;
+ if(film)c.push(['play',/3d/i.test(film.name+film.title)?'3D video':'Watch video','',openAt(j,film)]);
+ else if(howVids(j).length)c.push(['play','Watch videos','',`href="#sec-${esc(j.id)}-videos"`]);
+ if(p)c.push(['pdf','PDF guide','',openAt(j,p)]);else if(j.pdf_url)c.push(['pdf','PDF guide','',`href="${esc(j.pdf_url)}" target="_blank" rel="noopener"`]);
+ if(w)c.push(['wire','Wiring','',openAt(j,w)]);else if(ph)c.push(['photo','Photos','',`href="#sec-${esc(j.id)}-photos"`]);
+ if(n)c.push([sd===n?'done':'steps','Do the steps',sd?`${sd} of ${n} done`:'',`href="#sec-${esc(j.id)}-steps"`,sd===n]);
+ return c.length?`<div class="num4">${c.map(([k,t,sm,at,dn],i)=>{const a=/^href=/.test(at);return `<${a?'a':'button type="button"'} class="n4 ${dn?'done':''}" ${at}><i>${i+1}</i>${i2(k)}<b>${esc(t)}</b>${sm?`<small>${esc(sm)}</small>`:''}</${a?'a':'button'}>`}).join('')}</div>`:''}
+function moneyHtml(j){const m=moneyOf(j),r=[];
+ if(m.pay)r.push(`<a class="mrow" href="#sec-${esc(j.id)}-money">${i2('dollar')}<span>Payment</span><span class="amt">${esc(m.pay.amt)}<small class="${m.pay.paid?'good':'bad'}">${esc(m.pay.st)}</small></span>${CHV}</a>`);
+ if(m.reb)r.push(`<a class="mrow" href="#sec-${esc(j.id)}-money">${i2('leaf')}<span>Rebate</span><span class="amt">${esc(m.reb.amt)}<small>${esc(m.reb.st)}</small></span>${CHV}</a>`);
+ return r.length?`<div class="money">${r.join('')}</div>`:''}
+function jobScreen(j){
+ const pack=j.pack||[],pk=store.get('fb-pack-'+j.id,{}),pn=pack.filter((_,i)=>pk[i]).length,stop=stopOf(j),n=(j.steps||[]).length,all=n&&stepAt(j)<0&&j.status!=='Done';
+ return[
+  `<div class="go2">${j.address?`<a class="gobig y" href="${esc(mapsUrl(j))}" target="_blank" rel="noopener">${i2('pin')}Directions</a>`:`<a class="gobig y" href="#sec-${esc(j.id)}-map">${i2('pin')}Map</a>`}<a class="gobig" href="#sec-${esc(j.id)}-call">${i2('phone')}Call</a></div>`,
+  moneyHtml(j),
+  stop?`<div class="stopbar" role="note">${i2('stop')}<span>${esc(stop)}</span></div>`:'',
+  all?`<a class="btn" href="#sec-${esc(j.id)}-snap" style="min-height:64px;font-size:20px">All steps done. Finish the job</a>`:'',
+  fourCards(j),
+  jobDlBar(j),
+  `<div class="rows">${j.plain_summary?`<details><summary class="rowb">${i2('info')}<span>What is this job?</span>${CHV}</summary><p>${esc(j.plain_summary)}</p></details>`:''}${pack.length?row('box','Parts to bring',pn===pack.length?'packed ✓':`${pn} of ${pack.length}`,`href="#sec-${esc(j.id)}-pack"`,pn===pack.length):''}${row('more','More for this job','',`href="#sec-${esc(j.id)}-more"`)}</div>`]}
+const jobHead=j=>({tall:true,eyebrow:esc([relDay(j.job_date),fmtWin(j.window_text)].filter(Boolean).join(', ')),title:esc(jobName(j)),sub:`<p class="hsub">${esc(shortTitle(j))}</p>${tripLine(j)}`});
+function jobRow(j,cls){const d=j.job_date?new Date(j.job_date+'T12:00:00'):null;return `<a class="jrow ${cls||''}" href="#job-${esc(j.id)}">${d?`<span class="d">${d.toLocaleDateString('en-US',{month:'short'})}<b>${d.getDate()}</b></span>`:''}<span class="j"><b>${esc(jobName(j))}</b><small>${esc(shortTitle(j))}</small></span>${CHV}</a>`}
+const upcoming=()=>{const t=today();return DB.jobs.filter(j=>j.job_date>=t&&j.status!=='Done').sort((a,b)=>a.job_date.localeCompare(b.job_date))};
+function vToday(){const up=upcoming(),n=up[0];
+ if(!n)return page({nav:'today',eyebrow:greet(),title:'No job yet',body:`<div class="card empty"><p style="margin:0">New jobs come in every evening before 7 PM.</p></div><a class="btn ghost" href="#jobs">See old jobs</a>`});
+ return page(Object.assign(jobHead(n),{nav:'today',body:stag([...jobScreen(n),
+  up.length>1?`<h2 class="rh">Next jobs</h2>`:'',...up.slice(1,4).map(j=>jobRow(j)),
+  isApp()||store.get('fb-inst-hide',false)?'':rows([row('home','Put this app on your phone','','href="#help"')])])}))}
+function vJob(id){const j=job(id);if(!j)return vMissing();
+ return page(Object.assign(jobHead(j),{nav:'jobs',back:'#jobs',backL:'All jobs',body:stag(jobScreen(j))}))}
+function moreRows(j){const S=x=>`href="#sec-${esc(j.id)}-${x}"`,g=priGuide(j),m=model(j.model_id),ph=phList(j).length,v=howVids(j).length,r=j.results||{};
+ return[
+  `<h2 class="rh">Before you go</h2>`,
+  rows([v&&row('video','How-to videos',v,S('videos')),row('pin','Where the unit goes','',S('map')),j.office_notes&&row('note','Office notes','',S('notes')),row('save','Files on this phone','',S('files'))]),
+  `<h2 class="rh">At the house</h2>`,
+  rows([j.appt_id&&row('truck','ServiceTitan','Dispatch, Arrive',S('st')),g&&row('cube','3D guide, one step at a time','',openAt(j,g)),ph&&row('photo','Photos of the house',ph,S('photos')),(j.equipment||[]).length&&row('unit','Model and serial','',S('old')),m&&row('book','Manuals',(m.manuals||[]).length||'',`href="#unit-${esc(m.id)}"`)]),
+  `<h2 class="rh">When you finish</h2>`,
+  rows([row('camera','Name plate photo',r.new_serial?'saved ✓':'',S('snap'),!!r.new_serial),row('done','Finish the job',j.status==='Done'?'done ✓':'',S('finish'),j.status==='Done')]),
+  `<button class="btn amber" data-call="dylan">Not sure? Call Dylan</button>`]}
+function stepsPage(j){const s=j.steps||[],at=stepAt(j);let p2=false;
+ return[at>=0?`<a class="btn" style="min-height:66px;font-size:20px" href="#step-${esc(j.id)}-${at}">${at?'Go on with':'Start'} step ${at+1}</a>`:`<a class="btn" style="min-height:66px;font-size:20px" href="#sec-${esc(j.id)}-snap">All done. Finish the job</a>`,
+  `<div class="card" style="padding:6px 16px">${s.map((x,i)=>{const d=stepDone(j,i),two=/^PART 2:\s*/i.test(x.title||''),hd=two&&!p2?`<div class="partline">PART 2: another day</div>`:'';if(two)p2=true;return `${hd}<a class="steprow ${d?'done':i===at?'now':''}" href="#step-${esc(j.id)}-${i}"><span class="n">${d?'✓':i+1}</span><span class="t">${esc(String(x.title||'').replace(/^PART 2:\s*(\w)/i,(_,c)=>c.toUpperCase()))}</span>${CHV}</a>`}).join('')}</div>`]}
+function moneyPage(j){const m=moneyOf(j),c=(k,o,z)=>o?`<div class="card"><div class="sum">${i2(k)}<div><b>${esc(o.amt||(o.no?'None':'Yes'))}</b><span>${z}, ${esc(o.st)}</span></div></div><ul class="pts2">${lines(o.txt).map(x=>`<li>${esc(x.replace(/^yes\.$/i,'Yes, this job has a rebate.'))}</li>`).join('')}</ul></div>`:'';
+ return[c('dollar',m.pay,'Payment'),c('leaf',m.reb,'Rebate'),`<button class="btn amber" data-call="shawn">Ask Shawn</button>`]}
+function vMore(){return page({nav:'more',title:'More',body:stag([
+  rows([row('unit','Units I worked on',DB.models.length||'','href="#units"'),row('fix','Problems I fixed',DB.trouble.length||'','href="#fixes"')]),
+  rows([row('help','How to use this app','','href="#help"'),row('save','Get new jobs now','','data-sync'),row('lock','Lock the app','','href="#lock"')])])})}
+function secPage(j,title,eyebrow,body,back){const m=back||(/^(more|call|money|steps|pack|videos)$/.test(eyebrow)?'':'more');return page({nav:'jobs',back:m?`#sec-${esc(j.id)}-${m}`:'#job-'+esc(j.id),backL:m==='more'?'More':m==='steps'?'All steps':'Job',eyebrow:esc(jobName(j)),title,body})}
 function vSec(id,name){const j=job(id);if(!j)return vMissing();const pack=j.pack||[],pk=store.get('fb-pack-'+j.id,{}),r=j.results||{};
- if(name==='pack'){const pp=packPhotos(j),pkMap=new Map(pp.map((x,li)=>[x.pi,li]));return secPage(j,'Parts & Materials','Part 1 of the day · Pick up before starting',stag([`<div class="card"><div class="packtop"><span class="lbl">TAP ANY PHOTO TO ZOOM</span><span class="packcnt">${pack.filter((_,i)=>pk[i]).length} of ${pack.length} packed</span></div>${pack.length?pack.map((p,i)=>packRowHtml(p,i,pk,pkMap)).join(''):'<p class="muted">Nothing special for this job.</p>'}</div>`,`<a class="btn" href="#sec-${esc(j.id)}-map">Everything is packed: show the map →</a>`]))}
- if(name==='map')return secPage(j,'Drive there','Part 2 of the day',stag([mapCard(j),stCard(j),`<button class="btn" data-here>I'm there ✓ Start the work</button>`]));
- if(name==='call')return secPage(j,'Who to call','Phone numbers',stag([contactsCard(j),`<button class="btn amber" data-call="dylan">Call Dylan (boss)</button>`,`<button class="btn ghost" data-call="shawn">Call Shawn (backup)</button>`]));
- if(name==='photos')return secPage(j,'Site photos','From past visits',stag([photosCard(j)||'<div class="card empty">No photos yet.</div>']));
- if(name==='old')return secPage(j,'The old unit','What is there now',stag([equipCard(j)||'<div class="card empty">No equipment saved.</div>',j.model_id?`<a class="btn ghost" href="#unit-${esc(j.model_id)}">Manuals and known problems</a>`:'']));
- if(name==='notes')return secPage(j,'Office notes','What the office said',stag([j.plain_summary?`<div class="card plain"><h2>In plain words</h2><p style="margin:0;font-size:18px">${esc(j.plain_summary)}</p></div>`:'',j.office_notes?`<div class="card"><h2>Exactly what the office wrote</h2><p id="onotes" style="margin:0;white-space:pre-line;line-height:1.45">${esc(j.office_notes)}</p><button class="btn ghost" id="copyNotes">📋 Copy notes</button></div>`:'',guideBtn(j)]));
- if(name==='explain'){const m=model(j.model_id),steps=j.steps||[],vids=j.videos||[];return secPage(j,'Complete Job Explanation','100% Offline Dossier · Every step & manual note',stag([
+ if(name==='more')return secPage(j,'More for this job','more',stag(moreRows(j)));
+ if(name==='steps')return secPage(j,'Do the steps','steps',stag(stepsPage(j)));
+ if(name==='money')return secPage(j,'Payment and rebate','money',stag(moneyPage(j)));
+ if(name==='files')return secPage(j,'Files on this phone','files',stag([offFilesCard(j)]));
+ if(name==='st')return secPage(j,'ServiceTitan','st',stag([stCard(j)]));
+ if(name==='pack'){const pp=packPhotos(j),pkMap=new Map(pp.map((x,li)=>[x.pi,li])),pn=pack.filter((_,i)=>pk[i]).length;return secPage(j,'Parts to bring','pack',stag([`<div class="card"><div class="packtop"><span class="packcnt">${pn} of ${pack.length} packed</span></div>${pack.length?pack.map((p,i)=>packRowHtml(p,i,pk,pkMap)).join(''):'<p class="muted">Nothing special for this job.</p>'}</div>`,`<a class="btn" href="#job-${esc(j.id)}">Back to the job</a>`]))}
+ if(name==='map')return secPage(j,'Where the unit goes','map',stag([mapCard(j)]));
+ if(name==='call')return secPage(j,'Who to call','call',stag([contactsCard(j)]));
+ if(name==='photos')return secPage(j,'Photos of the house','photos',stag([photosCard(j)||'<div class="card empty">No photos yet.</div>']));
+ if(name==='old')return secPage(j,'Model and serial','old',stag([equipCard(j)||'<div class="card empty">No equipment saved.</div>',j.model_id?`<a class="btn ghost" href="#unit-${esc(j.model_id)}">Manuals and known problems</a>`:'']));
+ if(name==='notes')return secPage(j,'Office notes','notes',stag([j.office_notes?`<div class="card"><p id="onotes" style="margin:0;white-space:pre-line;line-height:1.5">${esc(j.office_notes)}</p><button class="btn ghost" id="copyNotes">Copy notes</button></div>`:'<div class="card empty">No notes.</div>']));
+ if(name==='explain'){const m=model(j.model_id),steps=j.steps||[],vids=j.videos||[];return secPage(j,'The whole job in words','explain',stag([
   j.plain_summary||j.office_notes?`<div class="card plain"><h2>In plain words</h2>${j.plain_summary?`<p style="margin:0;font-size:17px">${esc(j.plain_summary)}</p>`:''}${j.office_notes?`<p class="muted" style="margin:10px 0 0;font-size:14px;white-space:pre-line">${esc(j.office_notes)}</p>`:''}</div>`:'',
-  equipCard(j),
   m?`<div class="card"><h2>Unit: ${esc(m.brand+' '+m.model)}</h2><p class="muted" style="margin:0 0 8px">${esc(m.type||'')} · ${esc(m.refrigerant||'')}</p><ul style="padding-left:18px;margin:0">${(m.specs||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${(m.known_issues||[]).length?`<div class="note warn" style="margin-top:12px"><b>Watch out (from other techs):</b><ul style="padding-left:18px;margin:6px 0 0">${m.known_issues.map(k=>`<li>${esc(k.text||k)}</li>`).join('')}</ul></div>`:''}</div>`:'',
-  offFilesCard(j),
   steps.length?`<div class="card"><h2>All ${steps.length} Job Steps</h2>${steps.map((s,si)=>`<div style="border-top:${si?'1px solid #E6ECF0':'0'};padding-top:${si?'14px':'0'};margin-top:${si?'14px':'0'}"><div class="packtop"><span class="lbl">STEP ${si+1}</span>${s.minutes?`<span class="packcnt">${esc(s.minutes)} min</span>`:''}</div><h3 style="margin:0 0 6px;color:var(--navy)">${esc(s.title)}</h3>${s.note?`<div class="note ${esc(s.note.tone||'warn')}" style="margin:6px 0">${esc(s.note.text)}</div>`:''}<ol style="padding-left:20px;margin:6px 0 0">${(s.tasks||[]).map(t=>`<li style="margin:5px 0"><b>${esc(TAGN[t.tag]||t.tag||'')}:</b> ${esc(t.text)}</li>`).join('')}</ol>${s.ok?`<p style="margin:6px 0 0;color:var(--green);font-size:14px"><b>✓ Check:</b> ${esc(s.ok)} ${esc(s.okSub||'')}</p>`:''}${s.stop?`<p style="margin:4px 0 0;color:var(--red);font-size:14px"><b>✕ Stop if:</b> ${esc(s.stop)} ${esc(s.stopSub||'')}</p>`:''}</div>`).join('')}</div>`:'',
-  vids.length?`<div class="card"><h2>Video Walkthrough Notes (Offline)</h2>${vids.map((v,i)=>`<div style="border-top:${i?'1px solid #E6ECF0':'0'};padding-top:${i?'12px':'0'};margin-top:${i?'12px':'0'}"><b>${i+1}. ${esc(v.title)}</b>${v.why?`<p class="muted" style="margin:4px 0;font-size:14px">${esc(v.why)}</p>`:''}${v.watch?`<p style="margin:4px 0;font-size:14px"><b>Watch:</b> ${esc(v.watch)}</p>`:''}${(v.how||[]).length?`<ol style="padding-left:20px;margin:4px 0;font-size:14px">${v.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:''}</div>`).join('')}</div>`:'',
-  `<a class="btn" href="#job-${esc(j.id)}">← Back to the job</a>`]))}
- if(name==='videos')return secPage(j,'Watch first','Videos for this job',stag([videosCard(j,true)||'<div class="card empty">No videos for this job yet.</div>',`<a class="btn ghost" href="#job-${esc(j.id)}">Back to the job</a>`]));
- if(name==='snap')return secPage(j,'Snap the new nameplate','Part 4 of the day',stag([snapCard(j),`<a class="btn ghost" href="#sec-${esc(j.id)}-finish">Next: finish the job →</a>`]));
- if(name==='finish')return secPage(j,'Finish the job','Part 5 of the day',stag([`<form class="card" id="resform"><h2>Write down what you found</h2><p class="muted" style="margin:0">Fill what you have. Empty is OK.</p>${[['megger','Megger reading'],['oil','Oil / acid test'],['recovered','Pounds of gas recovered'],['new_model','New model'],['new_serial','New serial'],['vacuum','Vacuum result (microns)'],['charge','Extra gas added']].map(([k,l])=>`<label class="f">${l}<input name="${k}" value="${esc(r[k]||'')}"></label>`).join('')}<label class="f">Status<select name="status">${['Scheduled','In progress','Done'].map(x=>`<option ${j.status===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Notes<textarea name="notes" rows="3">${esc(r.notes||'')}</textarea></label><button class="btn">Save</button></form>`,
+  vids.length?`<div class="card"><h2>What the videos teach</h2>${vids.map((v,i)=>`<div style="border-top:${i?'1px solid #E6ECF0':'0'};padding-top:${i?'12px':'0'};margin-top:${i?'12px':'0'}"><b>${i+1}. ${esc(v.title)}</b>${v.why?`<p class="muted" style="margin:4px 0;font-size:14px">${esc(v.why)}</p>`:''}${v.watch?`<p style="margin:4px 0;font-size:14px"><b>Watch:</b> ${esc(v.watch)}</p>`:''}${(v.how||[]).length?`<ol style="padding-left:20px;margin:4px 0;font-size:14px">${v.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`:''}</div>`).join('')}</div>`:'',
+  `<a class="btn" href="#job-${esc(j.id)}">Back to the job</a>`]),'files')}
+ if(name==='videos')return secPage(j,'How-to videos','videos',stag([videosCard(j,true)||'<div class="card empty">No videos for this job yet.</div>']),'more');
+ if(name==='snap')return secPage(j,'Name plate photo','snap',stag([snapCard(j),`<a class="btn ghost" href="#sec-${esc(j.id)}-finish">Next: finish the job</a>`]));
+ if(name==='finish')return secPage(j,'Finish the job','finish',stag([`<form class="card" id="resform"><h2>Write down what you found</h2><p class="muted" style="margin:0">Fill what you have. Empty is OK.</p>${[['megger','Megger reading'],['oil','Oil / acid test'],['recovered','Pounds of gas recovered'],['new_model','New model'],['new_serial','New serial'],['vacuum','Vacuum result (microns)'],['charge','Extra gas added']].map(([k,l])=>`<label class="f">${l}<input name="${k}" value="${esc(r[k]||'')}"></label>`).join('')}<label class="f">Status<select name="status">${['Scheduled','In progress','Done'].map(x=>`<option ${j.status===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Notes<textarea name="notes" rows="3">${esc(r.notes||'')}</textarea></label><button class="btn">Save</button></form>`,
   j.appt_id?`<div class="card"><h2>Last: complete it in ServiceTitan</h2><p style="margin:0">Open the job, check the forms Claude saved, then tap <b>Complete</b> yourself.</p><a class="btn" href="https://go.servicetitan.com/m/job-appointment/${esc(j.appt_id)}/details" target="_blank" rel="noopener">Open the job in ServiceTitan</a></div>`:'']));
  return vMissing()}
-function mapCard(j){if(!j.address)return'';const q=encodeURIComponent(j.address);return `<div class="card"><h2>How to get there</h2>${j.unit_location?`<p style="margin:0"><b>Where the unit is:</b> ${esc(j.unit_location)}</p>`:''}${navigator.onLine?`<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" title="Map" src="https://maps.google.com/maps?q=${q}&z=17&output=embed"></iframe></div>`:'<div class="note">No signal: the map needs signal. The address is below. The button opens Google Maps.</div>'}<p class="muted" style="font-size:14px;margin:8px 0 0">${esc(j.address)}</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Start directions (Google Maps)</a></div>`}
+function mapCard(j){if(!j.address&&!j.unit_location)return'<div class="card empty">No address yet.</div>';const q=encodeURIComponent(j.address||'');return `<div class="card">${j.unit_location?`<p style="margin:0;font-size:18px">${esc(j.unit_location)}</p>`:''}${j.address&&navigator.onLine?`<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" title="Map" src="https://maps.google.com/maps?q=${q}&z=17&output=embed"></iframe></div>`:''}<p class="muted" style="margin:10px 0 0">${esc(j.address||'')}</p>${j.address?`<a class="btn" href="${esc(mapsUrl(j))}" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(SHOP.addr)}&destination=${q}" target="_blank" rel="noopener">Route from the shop</a>`:''}</div>`}
 const telFmt=p=>{const d=String(p||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:p};
-function contactsCard(j){const c=j.contacts||[];if(!c.length&&!j.customer_phone)return'';const list=c.length?c:[{name:j.customer,role:'Customer',phone:j.customer_phone}];
- return `<div class="card"><h2>Who to call</h2>${list.map(x=>`<div class="steprow" style="cursor:default"><span class="n" style="background:var(--teal)">📞</span><span class="t">${esc(x.name)}<small>${esc(x.role||'')} · ${esc(telFmt(x.phone))}${x.email?' · '+esc(x.email):''}</small></span><a class="btn small" style="width:auto;min-height:44px;margin:0;padding:0 16px" href="tel:${esc(x.phone)}">Call</a></div>`).join('')}</div>`}
-function equipCard(j){const e=j.equipment||[];if(!e.length)return'';return `<div class="card"><h2>Old units at this house</h2>${e.map(x=>`<div class="plate" style="margin-top:10px;padding:16px 18px"><div class="brandline">${esc(x.name)}</div><dl style="margin-top:6px"><dt>Model</dt><dd><b>${esc(x.model)}</b></dd><dt>Serial</dt><dd><b>${esc(x.serial)}</b></dd>${x.installed?`<dt>Installed</dt><dd>${esc(x.installed)}</dd>`:''}</dl></div>`).join('')}</div>`}
-function stCard(j){if(!j.appt_id)return'';const u=`https://go.servicetitan.com/m/job-appointment/${esc(j.appt_id)}/details`;return `<div class="card"><h2>ServiceTitan</h2><p class="muted" style="margin:0">Each button opens this job in ServiceTitan. Then tap <b>JOB ACTIONS</b> and the same word.</p><div class="st3"><a class="btn" href="${u}" target="_blank" rel="noopener">Dispatch</a><a class="btn" href="${u}" target="_blank" rel="noopener">Arrive</a></div><a class="btn ghost" href="${u}" target="_blank" rel="noopener">Open the job</a></div>`}
+function contactsCard(j){const c=(j.contacts||[]).length?[...j.contacts]:[{name:j.customer,role:'Customer',phone:j.customer_phone}];
+ ['Shawn','Dylan'].forEach(n=>{if(!c.some(x=>new RegExp('\\b'+n+'\\b','i').test(x.name||'')))c.push({name:n,role:n==='Dylan'?'Boss':'Backup',phone:''})});
+ const who=x=>/\bdylan\b/i.test(x.name||'')?'dylan':/\bshawn\b/i.test(x.name||'')?'shawn':'';
+ return `<div class="card">${c.map(x=>{const w=who(x);return `<div class="who"><span class="t">${esc(x.name)}<small>${esc([x.role,x.phone&&telFmt(x.phone)].filter(Boolean).join(' · '))}</small></span>${x.phone?`<a class="btn" href="tel:${esc(String(x.phone).replace(/[^\d+]/g,''))}" aria-label="Call ${esc(x.name)}">Call</a>`:w?`<button type="button" class="btn amber" data-call="${w}" aria-label="Call ${esc(x.name)}">Call</button>`:''}</div>`}).join('')}</div>`}
+function equipCard(j){const e=j.equipment||[];if(!e.length)return'';return `<div class="card"><h2>Units at this house</h2>${e.map(x=>`<div class="plate" style="margin-top:10px;padding:16px 18px"><div class="brandline">${esc(x.name)}</div><dl style="margin-top:6px"><dt>Model</dt><dd><b>${esc(x.model)}</b></dd>${x.serial?`<dt>Serial</dt><dd><b>${esc(x.serial)}</b></dd>`:''}${x.installed?`<dt>Installed</dt><dd>${esc(x.installed)}</dd>`:''}</dl></div>`).join('')}</div>`}
+function stCard(j){if(!j.appt_id)return'';const u=`https://go.servicetitan.com/m/job-appointment/${esc(j.appt_id)}/details`;return `<div class="card"><p style="margin:0;font-size:18px">Tap a button. ServiceTitan opens this job. Then tap <b>JOB ACTIONS</b> and the same word.</p><div class="st3"><a class="btn" href="${u}" target="_blank" rel="noopener">Dispatch</a><a class="btn" href="${u}" target="_blank" rel="noopener">Arrive</a></div><a class="btn ghost" href="${u}" target="_blank" rel="noopener">Open the job</a></div>`}
 const PH=new Map();const phList=j=>(j.dbphotos&&j.dbphotos.length)?j.dbphotos.filter(p=>p.visit!=='Parts'):(j.photos||[]).map(p=>Object.assign({src:p.src},p));
 async function phSrc(p){if(p.src)return p.src;if(!p.id)throw new Error('No id');if(PH.has(p.id))return PH.get(p.id);const pr=(async()=>{const c=await IDB.get('photos',p.id);if(c)return c;const {data,error}=await within(api.rpc('fb_photo',{tok:TOK(),pid:p.id}),30000);if(error)throw error;if(keepIds().has(p.id)&&await IDB.put('photos',p.id,data)){NET.saved.add(p.id);updNet()}return data})();PH.set(p.id,pr);try{const d=await pr;PH.set(p.id,d);return d}catch(e){PH.delete(p.id);throw e}}
 function loadImgs(j){const ph=phList(j);const q=[...$$('img[data-pi]').map(im=>({im,p:ph[+im.dataset.pi]})),...$$('img[data-pkid]').map(im=>({im,p:{id:im.dataset.pkid,src:im.dataset.pksrc}}))].filter(x=>x.im&&!x.im.src&&x.p&&(x.p.id||x.p.src));let k=0;const next=()=>{const it=q[k++];if(!it)return;phSrc(it.p).then(d=>{it.im.src=d}).catch(()=>{it.im.alt=navigator.onLine?'Could not load':'Needs signal';it.im.closest('button')?.classList.add('nophoto')}).finally(next)};for(let n=0;n<4;n++)next()}
@@ -857,28 +1001,26 @@ function photosCard(j,limit){const ph=phList(j);if(!ph.length)return'';const gro
  return `<div class="card"><h2>Site photos</h2><p class="muted" style="margin:0">${ph.length} photos from ${Object.keys(groups).length} past visits. Tap one to see it big.</p>${Object.values(groups).map(g=>{const p=g[0][0];const multi=g.some(([x])=>x.type!==p.type);return `<div class="visit">${esc(multi?(p.by+' annotated notes'):p.type)} <small>· ${esc(p.date)} · ${esc(p.by)}</small></div><div class="photos">${g.slice(0,limit||99).map(([x,i])=>`<button data-ph="${i}" title="${esc(x.type)}" aria-label="Photo ${i+1}: ${esc(x.type)}"><img data-pi="${i}" alt=""></button>`).join('')}</div>${multi&&!limit?`<ol style="margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--muted)">${g.map(([x,i])=>`<li style="margin:4px 0"><button type="button" data-ph="${i}" style="background:none;border:0;padding:0;text-align:left;color:var(--navy);font:inherit;font-weight:600;cursor:pointer">${esc(x.type)}</button></li>`).join('')}</ol>`:''}`}).join('')}</div>`}
 const UPS={queued:['Saved on this phone. It sends by itself when you have signal','warn'],new:['Sent. Claude will read it','warn'],read:['Read by Claude','go'],filled:['Saved in ServiceTitan (not completed)','go'],error:['Could not read: send a closer photo','stop']};
 function uploadsHtml(j){const u=(DB.uploads||[]).filter(x=>x.job_id===j.id);if(!u.length)return'';return u.map(x=>{const st=UPS[x.status]||[x.status,'warn'];const r=x.result||{};return `<div class="note ${st[1]}"><b>${esc(st[0])}</b> · ${new Date(x.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${r.model||r.serial?`<br>Model <b>${esc(r.model||'?')}</b> · Serial <b>${esc(r.serial||'?')}</b>`:''}${r.message?`<br>${esc(r.message)}`:''}</div>`}).join('')}
-function snapCard(j){const r=j.results||{};return `<div class="card" id="snap"><h2>Snap the new nameplate</h2><p class="muted" style="margin:0">Take a clear photo of the sticker. It is sent to Claude, who reads the model and serial and fills the ServiceTitan form with <b>Save only</b>. You tap Complete yourself.</p><label class="btn" style="cursor:pointer">📷 Take nameplate photo<input id="snapin" type="file" accept="image/*" capture="environment" hidden></label><img id="snapimg" class="snapprev" alt="Nameplate photo" hidden><div id="snapstat">${uploadsHtml(j)}</div>
+function snapCard(j){const r=j.results||{};return `<div class="card" id="snap"><p style="margin:0;font-size:18px">Take a clear photo of the sticker. Claude reads the model and serial for you.</p><label class="btn" style="cursor:pointer">Take the photo<input id="snapin" type="file" accept="image/*" capture="environment" hidden></label><img id="snapimg" class="snapprev" alt="Nameplate photo" hidden><div id="snapstat">${uploadsHtml(j)}</div>
  <details class="more"><summary>Or type it yourself</summary><label class="f">New model<input id="snapmodel" value="${esc(r.new_model||'')}" autocapitalize="characters"></label><label class="f">New serial<input id="snapserial" value="${esc(r.new_serial||'')}" autocapitalize="characters"></label><button class="btn" id="snapsave">Save model and serial</button></details></div>`}
 function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>rej(new Error('Could not open the photo'));im.src=URL.createObjectURL(file)})}
-function lightbox(j,i,customList){const ph=customList||phList(j);if(!ph.length)return;const d=document.createElement('div');d.className='lb';const close=()=>{stopVoice();d.remove()};const show=()=>{stopVoice();const p=ph[i];const cap=[p.type,p.note].filter(Boolean).join('\n');d.innerHTML=`<div class="lbbar"><span>${i+1} / ${ph.length} · ${esc(p.date||'')}</span><div class="lbact"><button data-sp data-idle="🔊 Listen">🔊 Listen</button><button data-x>Close</button></div></div><img alt="Loading…"><div class="lbcap" style="white-space:pre-line">${esc(cap)}</div><div class="lbnav"><button data-p>← Previous</button><button data-n>Next →</button></div>`;const im=d.querySelector('img');phSrc(p).then(s=>{if(ph[i]===p)im.src=s}).catch(()=>{im.alt='Could not load'});d.querySelector('[data-sp]').onclick=e=>togVoice(e.currentTarget,`${i+1}. ${p.type}. ${p.note||''}`);d.querySelector('[data-x]').onclick=close;d.querySelector('[data-p]').onclick=()=>{i=(i-1+ph.length)%ph.length;show()};d.querySelector('[data-n]').onclick=()=>{i=(i+1)%ph.length;show()}};show();document.body.append(d);let x0=null;d.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});d.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){i=(i+(dx<0?1:-1)+ph.length)%ph.length;show()}x0=null})}
+function lightbox(j,i,customList){const ph=customList||phList(j);if(!ph.length)return;const d=document.createElement('div');d.className='lb';const close=()=>{stopVoice();d.remove()};const show=()=>{stopVoice();const p=ph[i];const cap=[p.type,p.note].filter(Boolean).join('\n');d.innerHTML=`<div class="lbbar"><span>${i+1} / ${ph.length} · ${esc(p.date||'')}</span><div class="lbact"><button data-sp data-idle="Listen">Listen</button><button data-x>Close</button></div></div><img alt="Loading…"><div class="lbcap" style="white-space:pre-line">${esc(cap)}</div><div class="lbnav"><button data-p>← Previous</button><button data-n>Next →</button></div>`;const im=d.querySelector('img');phSrc(p).then(s=>{if(ph[i]===p)im.src=s}).catch(()=>{im.alt='Could not load'});d.querySelector('[data-sp]').onclick=e=>togVoice(e.currentTarget,`${i+1}. ${p.type}. ${p.note||''}`);d.querySelector('[data-x]').onclick=close;d.querySelector('[data-p]').onclick=()=>{i=(i-1+ph.length)%ph.length;show()};d.querySelector('[data-n]').onclick=()=>{i=(i+1)%ph.length;show()}};show();document.body.append(d);let x0=null;d.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});d.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){i=(i+(dx<0?1:-1)+ph.length)%ph.length;show()}x0=null})}
 const mins=m=>m>=60?(m/60)+(m>=120?' hours':' hour'):m+' minutes';
 function vStep(id,si){const j=job(id);if(!j||!j.steps||!j.steps[si])return vMissing();const s=j.steps[si];const c=checks(j);const tasks=s.tasks||[];const last=si===j.steps.length-1;
  const list=store.get('fb-listmode',false);const cur=tasks.findIndex((_,ti)=>!c[si+'-'+ti]);const all=cur<0;
  const focus=all?`<div class="alldone"><b>✓ All ${tasks.length} done</b><p style="margin:6px 0 0">Check the boxes below, then go to the next step.</p></div>`
-  :`<div class="card focus" id="fcard"><div class="fhead"><span class="pin big">${cur+1}</span><span>Do number ${cur+1} of ${tasks.length}<br><span class="chip c-${esc(tasks[cur].tag)}" style="margin-top:4px">${esc(TAGN[tasks[cur].tag]||tasks[cur].tag)}</span></span></div><p class="ftext">${esc(tasks[cur].text)}</p><p class="muted" style="font-size:14px;margin:8px 0 0">Look at yellow pin <b>${cur+1}</b> in the drawing above.</p><button class="btn" id="fdone" data-ti="${cur}">✓ Done${cur+1<tasks.length?': next one':''}</button>${cur>0?`<button class="btn ghost" id="fprev" data-ti="${cur-1}">← Go back one</button>`:''}<div class="fdots">${tasks.map((_,ti)=>`<i class="${c[si+'-'+ti]?'on':ti===cur?'cur':''}"></i>`).join('')}</div></div>`;
+  :`<div class="card focus" id="fcard"><div class="fhead"><span class="pin big">${cur+1}</span><span>${cur+1} of ${tasks.length}<br><span class="chip c-${esc(tasks[cur].tag)}" style="margin-top:4px">${esc(TAGN[tasks[cur].tag]||tasks[cur].tag)}</span></span></div><p class="ftext">${esc(tasks[cur].text)}</p>${ILL[s.illus]?`<p class="muted" style="margin:8px 0 0">Look at yellow pin <b>${cur+1}</b> in the drawing.</p>`:''}<button class="btn" id="fdone" data-ti="${cur}">Done ✓</button>${cur>0?`<button class="btn ghost" id="fprev" data-ti="${cur-1}">Go back one</button>`:''}<div class="fdots">${tasks.map((_,ti)=>`<i class="${c[si+'-'+ti]?'on':ti===cur?'cur':''}"></i>`).join('')}</div></div>`;
  const listCard=`<div class="card"><h2>All instructions</h2>${tasks.map((t,ti)=>`<div class="task ${c[si+'-'+ti]?'on':''}" data-row="${ti}"><span class="pin">${ti+1}</span><div class="body"><span class="chip c-${esc(t.tag)}">${esc(TAGN[t.tag]||t.tag)}</span><div>${esc(t.text)}</div></div><input class="tick" type="checkbox" aria-label="Done" data-k="${si}-${ti}" ${c[si+'-'+ti]?'checked':''}></div>`).join('')}</div>`;
- return page({nav:'jobs',back:'#job-'+j.id,backL:'Job',eyebrow:`Step ${si+1} of ${j.steps.length}${s.minutes?' · about '+mins(s.minutes):''}`,title:esc(s.title),bar:(si+1)/j.steps.length*100,barL:`${tasks.filter((_,ti)=>c[si+'-'+ti]).length} of ${tasks.length} done in this step`,body:stag([
+ return page({nav:'jobs',back:'#sec-'+esc(j.id)+'-steps',backL:'All steps',eyebrow:`Step ${si+1} of ${j.steps.length}${s.minutes?' · about '+mins(s.minutes):''}`,title:esc(String(s.title||'').replace(/^PART 2:\s*(\w)/i,(_,x)=>x.toUpperCase())),bar:(si+1)/j.steps.length*100,barL:`${tasks.filter((_,ti)=>c[si+'-'+ti]).length} of ${tasks.length} done in this step`,body:stag([
   illus(s.illus,tasks.length),
-  `<button class="btn ghost" id="stepvoice" data-idle="🔊 Listen to this step" style="margin-top:10px">🔊 Listen to this step</button>`,
-  s.note?`<div class="note ${esc(s.note.tone)}">${esc(s.note.text)}</div>`:'',
+  s.note?(s.note.tone==='stop'?`<div class="stopbar" role="note">${i2('stop')}<span>${esc(s.note.text)}</span></div>`:`<div class="note ${esc(s.note.tone)}" style="font-size:17px">${esc(s.note.text)}</div>`):'',
   all?focus+listCard:(list?listCard:focus),
-  !list&&!all?`<button class="linkbtn" data-list="1">Show all ${tasks.length} at once</button>`:(list&&!all?`<button class="linkbtn" data-list="0">Show one at a time</button>`:''),
+  `<div class="row2"><button class="btn ghost" id="stepvoice" data-idle="Listen">Listen</button>${all?'':`<button class="btn ghost" data-list="${list?0:1}">${list?'One at a time':`Show all ${tasks.length}`}</button>`}</div>`,
   widget(s.widget,j,si),
   s.ok?`<div class="ok"><b>✓ ${esc(s.ok)}</b>${s.okSub?`<p>${esc(s.okSub)}</p>`:''}</div>`:'',
   s.stop?`<div class="no"><b>✕ ${esc(s.stop)}</b>${s.stopSub?`<p>${esc(s.stopSub)}</p>`:''}</div>`:'',
-  last?`<a class="btn ${all?'glow':'ghost'}" id="nextbtn" href="#sec-${esc(j.id)}-snap">Next: snap the new nameplate →</a>`:`<a class="btn ${all?'glow':'ghost'}" id="nextbtn" href="#step-${esc(j.id)}-${si+1}">Next step: ${esc(j.steps[si+1].title)} →</a>`,
-  `<button class="btn amber" data-call="dylan">Call Dylan</button>`,
-  si>0?`<a class="btn ghost" href="#step-${esc(j.id)}-${si-1}" data-back>← Previous step</a>`:''])})}
+  last?`<a class="btn ${all?'glow':'ghost'}" id="nextbtn" href="#sec-${esc(j.id)}-snap">Next: name plate photo →</a>`:`<a class="btn ${all?'glow':'ghost'}" id="nextbtn" href="#step-${esc(j.id)}-${si+1}">Next step →</a>`,
+  `<div class="row2">${si>0?`<a class="btn ghost" href="#step-${esc(j.id)}-${si-1}" data-back>← Step ${si}</a>`:`<a class="btn ghost" href="#sec-${esc(j.id)}-steps" data-back>All steps</a>`}<button class="btn amber" data-call="dylan">Call Dylan</button></div>`])})}
 function widget(w,j,si){if(!w)return'';
  if(w.type==='megger')return `<div class="widget"><h3>What does the number mean?</h3><svg viewBox="0 0 300 150" role="img" aria-label="Megger dial"><path d="M40 120 A110 110 0 0 1 260 120" fill="none" stroke="#C3CDD6" stroke-width="16"/><path d="M40 120 A110 110 0 0 1 95 25" fill="none" stroke="#C8312B" stroke-width="16"/><path d="M205 25 A110 110 0 0 1 260 120" fill="none" stroke="#1E8A4C" stroke-width="16"/><line class="needle" id="nd" x1="150" y1="120" x2="150" y2="30" stroke="#0D2238" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="120" r="9" fill="#0D2238"/></svg>
   <div class="meaning"><button class="lo" data-meg="-62"><b>0–1 MΩ</b><span>${esc(w.low)}</span></button><button class="hi" data-meg="62" data-stop="1"><b>Very high</b><span>${esc(w.high)}</span></button></div><p class="muted" style="font-size:14px;margin:10px 0 0">Tap the box that matches your reading.</p></div>`;
@@ -891,29 +1033,30 @@ function vStop(id,si,why){const j=job(id);if(!j)return vMissing();
  return page({red:true,nav:'jobs',back:`#step-${j.id}-${si}`,backL:'Back to the step',eyebrow:`Step ${+si+1} · Stop`,title:'STOP. Do not go on yet.',body:`<div class="card shake"><h2 style="color:var(--red)">Why you are stopping</h2><p style="margin:0">${esc(why||'The reading does not match what the job expects.')}</p></div>
   <div class="card"><h2>Do this now</h2>${['Close everything back up. Leave the power OFF.','Take a photo of what you found (reading, oil, test kit).','Call Dylan and tell him what you found. No answer? Call Shawn.'].map((t,i)=>`<div class="stopnum"><span class="pin">${i+1}</span><span>${t}</span></div>`).join('')}</div>
   <button class="btn red" data-call="dylan">Call Dylan now</button><button class="btn amber" data-call="shawn">Call Shawn</button><a class="btn ghost" href="#step-${esc(j.id)}-${si}" data-back>I made a mistake: go back</a>`})}
-function vUnits(){return page({nav:'units',eyebrow:'Every unit you have worked on',title:'Units',body:`<input class="search" id="q" type="search" placeholder="Search model or brand" aria-label="Search units"><div id="list">${unitList('')}</div>`})}
+function vUnits(){return page({nav:'units',back:'#more',backL:'More',title:'Units',body:`<input class="search" id="q" type="search" placeholder="Search model or brand" aria-label="Search units"><div id="list">${unitList('')}</div>`})}
 const unitList=q=>DB.models.filter(m=>!q||JSON.stringify(m).toLowerCase().includes(q)).map((m,i)=>`<a class="plate" data-tilt style="margin-top:14px;--i:${i}" href="#unit-${esc(m.id)}"><div class="brandline">${esc(m.brand).toUpperCase()}</div><div class="model">${esc(m.model)}</div><dl><dt>What it is</dt><dd>${esc(m.type||'')}</dd><dt>Gas inside</dt><dd>${esc(m.refrigerant||'')}</dd></dl></a>`).join('')||'<p class="empty">No units match.</p>';
 function vUnit(id){const m=model(id);if(!m)return vMissing();const w=(m.specs||[]).find(s=>/lb/i.test(s)),p=(m.specs||[]).find(s=>/V/.test(s)&&/ph/i.test(s));
  return page({nav:'units',back:'#units',backL:'Units',eyebrow:'The unit',title:esc(m.brand+' '+m.model),body:stag([
   `<div class="plate" data-tilt><div class="brandline">${esc(m.brand).toUpperCase()}</div><div class="model">${esc(m.model)}</div><dl><dt>What it is</dt><dd>${esc(m.type||'')}</dd><dt>Gas inside</dt><dd>${esc(m.refrigerant||'')}${/A2L/i.test(m.refrigerant||'')?'. No flames near it.':''}</dd>${w?`<dt>Weight</dt><dd>${esc(w)}</dd>`:''}${p?`<dt>Power</dt><dd>${esc(p)}</dd>`:''}</dl></div>`,
   `<div class="card"><h2>Manuals</h2>${(m.manuals||[]).map(x=>x.storage_path?`<button type="button" class="btn ghost" data-openfile="${esc(x.storage_path)}" data-filename="${esc(x.storage_path.split('/').pop())}" data-title="${esc(x.title)}">${FILES.has(x.storage_path)?'✓ ':''}${esc(x.title)}${x.size?` (${fmtBytes(x.size)})`:''}</button>`:`<a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join('')||'<p class="muted">None yet.</p>'}</div>`,
-  (m.known_issues||[]).length?`<div class="card watch"><h2>Watch out: from other techs</h2><ul style="padding-left:18px;margin:0">${m.known_issues.map(k=>`<li>${esc(k.text||k)}${k.source?` <a href="${esc(k.source)}" target="_blank" rel="noopener">source</a>`:''}</li>`).join('')}</ul></div>`:'',
+  (m.known_issues||[]).length?`<div class="card watch"><h2>Watch out: from other techs</h2><ul style="padding-left:18px;margin:0">${m.known_issues.map(k=>`<li>${esc(k.text||k)}${k.source?(/^https?:/i.test(k.source)?` <a href="${esc(k.source)}" target="_blank" rel="noopener">source</a>`:` <small class="muted">(${esc(k.source)})</small>`):''}</li>`).join('')}</ul></div>`:'',
   `<div class="card"><h2>All specs</h2><ul style="padding-left:18px;margin:0">${(m.specs||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${m.notes?`<p class="muted">${esc(m.notes)}</p>`:''}</div>`,
   `<div class="card"><h2>Jobs on this unit</h2>${DB.jobs.filter(j=>j.model_id===id).map(j=>`<p style="margin:6px 0"><a href="#job-${esc(j.id)}">${esc(fmtDate(j.job_date))}: ${esc(j.title)}</a></p>`).join('')||'<p class="muted">None.</p>'}</div>`])})}
-function vJobs(){const pc=Object.keys(PINNED).length;return page({nav:'jobs',eyebrow:'Every job',title:'Jobs',body:`<input class="search" id="q" type="search" placeholder="Search job, customer, city" aria-label="Search jobs">${pc?`<button type="button" class="btn ghost" data-dlall style="margin-top:12px">↻ Update all downloaded jobs (${pc})</button>`:''}<div id="list">${jobList('')}</div>${DB.reports.length?`<div class="card"><h2>Daily reports</h2>${DB.reports.map(r=>`<p style="margin:8px 0"><b>${esc(fmtDate(r.report_date))}</b>: ${esc(r.title||'')}${r.pdf_url?` · <a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:''}</p>`).join('')}</div>`:''}`})}
-const jobList=q=>DB.jobs.filter(j=>!q||JSON.stringify(j).toLowerCase().includes(q)).map(j=>`<div style="margin-top:14px">${jobCardDl(j)}</div>`).join('')||'<p class="empty">No jobs match.</p>';
-function vFixes(){return page({nav:'fixes',eyebrow:'Saved so the same problem is quicker next time',title:'Fixes',body:`<details class="card more"><summary>+ Log a fix</summary><form id="fixform"><label class="f">Unit<select name="model_id"><option value="">—</option>${DB.models.map(m=>`<option value="${esc(m.id)}">${esc(m.brand+' '+m.model)}</option>`).join('')}</select></label><label class="f">Problem<input name="problem" required></label><label class="f">What you found<textarea name="findings" rows="2"></textarea></label><label class="f">What fixed it<textarea name="fix" rows="2"></textarea></label><button class="btn">Save fix</button></form></details>
+function vJobs(){const pc=Object.keys(PINNED).length;return page({nav:'jobs',title:'Jobs',body:`<input class="search" id="q" type="search" placeholder="Name, city or unit" aria-label="Search jobs"><div id="list">${jobList('')}</div>${pc?`<button type="button" class="btn ghost" data-dlall style="margin-top:22px">Update saved jobs (${pc})</button>`:''}${DB.reports.length?`<details class="card"><summary>Daily reports${CHV}</summary>${DB.reports.map(r=>`<p style="margin:8px 0"><b>${esc(fmtDate(r.report_date))}</b>: ${esc(r.title||'')}${r.pdf_url?` · <a href="${esc(r.pdf_url)}" target="_blank" rel="noopener">PDF</a>`:''}</p>`).join('')}</details>`:''}`})}
+const jobList=q=>{const hit=DB.jobs.filter(j=>!q||JSON.stringify(j).toLowerCase().includes(q)),up=upcoming().filter(j=>hit.includes(j)),old=hit.filter(j=>!up.includes(j)).sort((a,b)=>b.job_date.localeCompare(a.job_date));return (up.length?`<h2 class="rh">Next</h2>${up.map((j,i)=>jobRow(j,i?'':'next')).join('')}`:'')+(old.length?`<h2 class="rh">Before</h2>${old.map(j=>jobRow(j,'old')).join('')}`:'')||'<p class="empty">No jobs match.</p>'};
+function vFixes(){return page({nav:'fixes',back:'#more',backL:'More',title:'Problems I fixed',body:`<details class="card more"><summary>+ Log a fix</summary><form id="fixform"><label class="f">Unit<select name="model_id"><option value="">—</option>${DB.models.map(m=>`<option value="${esc(m.id)}">${esc(m.brand+' '+m.model)}</option>`).join('')}</select></label><label class="f">Problem<input name="problem" required></label><label class="f">What you found<textarea name="findings" rows="2"></textarea></label><label class="f">What fixed it<textarea name="fix" rows="2"></textarea></label><button class="btn">Save fix</button></form></details>
  ${DB.trouble.map(f=>{const m=model(f.model_id);return `<div class="card"><div class="muted" style="font-size:14px">${new Date(f.created_at).toLocaleDateString()}${m?' · '+esc(m.brand+' '+m.model):''}</div><h2 style="font-size:22px;margin-top:4px">${esc(f.problem)}</h2>${f.findings?`<p><b>Found:</b> ${esc(f.findings)}</p>`:''}${f.fix?`<p><b>Fix:</b> ${esc(f.fix)}</p>`:''}${(f.sources||[]).map(s=>`<a href="${esc(s.url||s)}" target="_blank" rel="noopener">${esc(s.title||'Source')}</a>`).join(' · ')}</div>`}).join('')||'<p class="empty">No fixes logged yet.</p>'}`})}
-function vHelp(){return page({nav:'help',help:false,eyebrow:'How to use Field Book',title:'Never done this before? Read this once.',body:stag([
-  installCard(true)||`<div class="ok"><b>✓ Field Book is on your Home Screen</b><p>It opens like an app and works with no signal.</p></div>`,
-  `<div class="card"><h2>No signal? It still works. (Max ${MAX_OFFLINE_JOBS} jobs on phone)</h2><p style="margin:0">Tap <b>Download job to phone</b> or <b>Update job</b> while on Wi-Fi. Only the <b>${MAX_OFFLINE_JOBS} newest jobs</b> (current + previous) stay offline on this phone — older jobs clear automatically to save space and stay on Supabase &amp; Google Drive.</p><p style="margin:8px 0 0">If you save something with no signal (results, nameplate photo, a fix), it waits on the phone and sends by itself when signal comes back.</p><div class="offsum" id="offsum">${offSummary()}</div>${Object.keys(PINNED).length?`<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">${Object.entries(PINNED).map(([jid,p])=>`<div class="dlhead" style="background:#F8FAFC;padding:8px 10px;border-radius:10px;border:1px solid #DCE7EE"><span style="font-size:14px;font-weight:700">${esc((p.snapshot&&p.snapshot.job&&p.snapshot.job.title)||jid).slice(0,42)} <small class="muted">(${fmtBytes(p.bytes||0)})</small></span><button type="button" class="dlbtn danger" style="min-height:36px;padding:4px 10px" data-dlrm="${esc(jid)}">Remove</button></div>`).join('')}</div>`:''}<button class="btn ghost" data-sync>Update now</button></div>`,
-  `<div class="card"><h2>Getting tomorrow's job</h2><p style="margin:0">New jobs are added every evening and at 3:37 AM. Open Field Book once with signal (home Wi-Fi is best) the night before or in the morning. It updates by itself as soon as it opens, and again whenever signal comes back.</p></div>`,
-  `<div class="card"><p style="margin:0">Every job is split into small steps. Each step shows a drawing of what you will really see, with numbered yellow pins. The numbers in the drawing match the numbered instructions underneath. Arrows point at the exact part to touch.</p></div>`,
-  `<div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="pin">1</span><b>Yellow pin = do instruction 1 HERE</b></div></div>`,
-  `<div class="card"><h2>What the colored labels mean</h2>${Object.keys(TAGN).map(k=>`<div style="display:flex;gap:12px;align-items:center;padding:7px 0"><span class="chip c-${k}" style="margin:0;min-width:78px;text-align:center">${TAGN[k]}</span><span>${TAGM[k]}</span></div>`).join('')}</div>`,
-  `<div class="ok"><b>Green box = you are on track</b></div>`,`<div class="no"><b>Red box = STOP and call Dylan</b></div>`,
-  `<div class="card"><h2>Phone numbers</h2><p class="muted" style="margin-top:0">Saved on this phone for the Call buttons.</p><button class="btn ghost" data-setc="dylan">Set Dylan's number</button><button class="btn ghost" data-setc="shawn">Set Shawn's number</button></div>`,
-  `<a class="btn" href="#today">Got it: show my job →</a>`,`<a class="btn ghost" href="#lock">Lock the app</a>`])})}
+function vHelp(){const fold=(t,b,op)=>`<details class="card"${op?' open':''}><summary>${t}${CHV}</summary>${b}</details>`,how=(k,b,t)=>`<div class="card how">${i2(k)}<div><b>${b}</b><span>${t}</span></div></div>`;
+ return page({nav:'help',back:'#more',backL:'More',title:'How to use this app',body:stag([
+  how('pin','1. Open Today','It shows your next job. Tap <b>Directions</b> to drive there.'),
+  how('play','2. Go 1, 2, 3, 4','Watch the video, read the PDF, look at the wiring, do the steps.'),
+  how('dollar','3. Look at the money','It shows if you must collect a payment or do a rebate.'),
+  how('stopr','4. Red means stop','Do not go on. Call Dylan.'),
+  `<a class="btn" href="#today" style="min-height:62px;font-size:20px">Show my job</a>`,
+  isApp()?'':fold('Put this app on your phone',installCard(true)),
+  fold('No signal?',`<p style="margin:0">On Wi-Fi, open the job and tap <b>Save</b>. Then it opens with no signal. The phone keeps the ${MAX_OFFLINE_JOBS} newest jobs.</p><p style="margin:8px 0 0">What you save with no signal is sent by itself later.</p><div class="offsum" id="offsum">${offSummary()}</div>${Object.entries(PINNED).map(([jid,p])=>`<div class="who"><span class="t">${esc((p.snapshot&&p.snapshot.job&&jobName(p.snapshot.job))||jid)}<small>${fmtBytes(p.bytes||0)}</small></span><button type="button" class="dlbtn danger" data-dlrm="${esc(jid)}">Remove</button></div>`).join('')}<button class="btn ghost" data-sync>Update now</button>`),
+  fold('Colored words in the steps',Object.keys(TAGN).map(k=>`<div style="display:flex;gap:12px;align-items:center;padding:7px 0"><span class="chip c-${k}" style="margin:0;min-width:84px;text-align:center">${TAGN[k]}</span><span>${TAGM[k]}</span></div>`).join('')+`<div style="display:flex;gap:12px;align-items:center;padding:7px 0"><span class="pin">1</span><span>Yellow pin on a drawing: do number 1 here</span></div>`),
+  fold('Phone numbers',`<button class="btn ghost" data-setc="dylan">Set Dylan's number</button><button class="btn ghost" data-setc="shawn">Set Shawn's number</button>`)])})}
 function vMissing(){return page({nav:'today',title:'Not found',body:'<div class="card empty">That page is not here anymore.</div><a class="btn" href="#today">Go to Today</a>'})}
 
 /* ---------- wiring ---------- */
@@ -921,7 +1064,7 @@ function tiltAll(){$$('[data-tilt],#stage').forEach(el=>{el.addEventListener('po
 function openFileViewer(it,srcUrl,startSec){
  const off=srcUrl.startsWith('offline-file/'),seek=+(startSec!=null?startSec:it.start)||0,v=document.createElement('div');v.className='fview';
  const isV=it.kind==='video'||/\.mp4$/i.test(it.name||'');
- v.innerHTML=`<div class="fvhdr"><span class="fvtit">${esc(it.title||it.name||'File')}</span><div class="fvact"><a href="${esc(srcUrl)}" target="_blank" rel="noopener">↗ Tab</a><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">↓ Save</a><button type="button" data-fvx>Close</button></div></div><div class="fvbody">${isV?`<video controls playsinline preload="metadata" src="${esc(srcUrl)}"></video>`:`<iframe title="${esc(it.title||'Viewer')}" src="${esc(srcUrl)}"></iframe>`}</div><div class="fvfoot"><span>${off?'✓ Saved on this phone (works with no signal)':'Streaming from cloud · tap Download job to keep offline'}</span><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save to Phone Files</a></div>`;
+ v.innerHTML=`<div class="fvhdr"><span class="fvtit">${esc(it.title||it.name||'File')}</span><div class="fvact"><a href="${esc(srcUrl)}" target="_blank" rel="noopener">New tab</a><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save</a><button type="button" data-fvx>Close</button></div></div><div class="fvbody">${isV?`<video controls playsinline preload="metadata" src="${esc(srcUrl)}"></video>`:`<iframe title="${esc(it.title||'Viewer')}" src="${esc(srcUrl)}"></iframe>`}</div><div class="fvfoot"><span>${off?'✓ Saved on this phone':'Tap Save on the job to open it with no signal'}</span><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save to Phone Files</a></div>`;
  v.querySelector('[data-fvx]').onclick=()=>{v.remove();if(srcUrl.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(srcUrl),1000)};
  const ve=isV?v.querySelector('video'):null;if(ve&&seek>0)ve.addEventListener('loadedmetadata',()=>{try{if(seek<ve.duration)ve.currentTime=seek}catch(_){}},{once:true});
  document.body.append(v);
@@ -992,8 +1135,8 @@ function wire(h){
  if(m=h.match(/^guide-(.+)$/)){const gj=job(m[1]),g=gj&&priGuide(gj);if(g)openJobFile(gj.id,g.key)}
 }
 let spkBtn=null;
-function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(spkBtn){spkBtn.dataset.sp='0';spkBtn.textContent=spkBtn.dataset.idle||'🔊 Listen';spkBtn=null}}
-function togVoice(btn,txt){const on=btn&&btn.dataset.sp==='1';stopVoice();if(on||!btn||!window.speechSynthesis||!txt)return;try{const u=new SpeechSynthesisUtterance(txt);u.rate=.98;btn.dataset.sp='1';btn.textContent='⏹ Stop voice';spkBtn=btn;u.onend=u.onerror=()=>{if(spkBtn===btn){btn.dataset.sp='0';btn.textContent=btn.dataset.idle||'🔊 Listen';spkBtn=null}};speechSynthesis.speak(u)}catch(e){toast('Voice not ready on this browser')}}
+function stopVoice(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(spkBtn){spkBtn.dataset.sp='0';spkBtn.textContent=spkBtn.dataset.idle||'Listen';spkBtn=null}}
+function togVoice(btn,txt){const on=btn&&btn.dataset.sp==='1';stopVoice();if(on||!btn||!window.speechSynthesis||!txt)return;try{const u=new SpeechSynthesisUtterance(txt);u.rate=.98;btn.dataset.sp='1';btn.textContent='Stop voice';spkBtn=btn;u.onend=u.onerror=()=>{if(spkBtn===btn){btn.dataset.sp='0';btn.textContent=btn.dataset.idle||'Listen';spkBtn=null}};speechSynthesis.speak(u)}catch(e){toast('Voice not ready on this browser')}}
 function routeFocus(){const h=location.hash.slice(1)||'';const m=h.match(/^step-(.+)-(\d+)$/);if(!m)return'';const j=job(m[1]),s=j&&j.steps&&j.steps[+m[2]];if(!s)return'';return`Step ${+m[2]+1}: ${s.title}. ${s.note?s.note.text+'. ':''}${(s.tasks||[]).map((t,i)=>`Number ${i+1}: ${t.text}`).join('. ')}`}
 let lastIdx=0;
 async function route(){stopVoice();document.querySelectorAll('.fview').forEach(el=>el.remove());NET.pending=false;const h=location.hash.slice(1)||(store.get('fb-seen-help',false)?'today':'help');
@@ -1005,7 +1148,7 @@ async function route(){stopVoice();document.querySelectorAll('.fview').forEach(e
  else if(m=h.match(/^sec-(.+)-([a-z]+)$/))html=vSec(m[1],m[2]);
  else if(m=h.match(/^(?:job|guide)-(.+)$/))html=vJob(m[1]);
  else if(m=h.match(/^unit-(.+)$/))html=vUnit(m[1]);
- else html=({jobs:vJobs,units:vUnits,fixes:vFixes,help:vHelp}[h]||vToday)();
+ else html=({jobs:vJobs,units:vUnits,fixes:vFixes,help:vHelp,more:vMore}[h]||vToday)();
  const keep=dir==='still'?window.scrollY:0;$('#app').innerHTML=html;window.scrollTo(0,keep);wire(h);dir='fwd'}
 function vLogin(msg){return `<div class="login"><div class="card"><div style="font:700 38px var(--cond);color:var(--navy)">Field Book</div><p class="muted" style="margin:4px 0 16px">Enter your code</p><div class="dots" aria-live="polite">${[0,1,2,3].map(i=>`<span data-d="${i}"></span>`).join('')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button type="button" data-key="${k}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('')}</div><p id="lmsg" class="muted" style="min-height:22px;font-size:15px">${esc(msg||'')}</p></div></div>`}
 function wireLogin(){let code='';const dots=$$('[data-d]'),m=$('#lmsg');const show=()=>dots.forEach((d,i)=>d.classList.toggle('on',i<code.length));
