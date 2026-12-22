@@ -349,7 +349,7 @@ main{padding:4px 18px 18px}
 .quiet a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:22px;background:#fff;box-shadow:var(--sh);color:var(--ink);font:800 18px var(--body);text-decoration:none}
 .quiet .i3{--s:32px}
 .savel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;font:700 15px/1.3 var(--body);color:var(--muted);text-align:center}
-.savel.ok{color:var(--green)}
+.savel.good{color:var(--green)}
 .savel button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--teal-d);font:800 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* white tiles (More page) */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -788,7 +788,7 @@ function jobDlBar(j){
  if(!j)return'';const m=jOffMeta(j),id=esc(j.id);
  if(m.dl)return `<div class="savel" data-jobdl="${id}">Saving on this phone, ${Math.min(100,Math.round(m.dl.done/Math.max(m.dl.total,1)*100))}%</div>`;
  if(m.offItems.length===0&&m.photoIds.length===0)return'';
- if(m.allSaved&&!m.updateReady)return `<div class="savel ok" data-jobdl="${id}">✓ Saved. Works with no signal</div>`;
+ if(m.allSaved&&!m.updateReady)return `<div class="savel good" data-jobdl="${id}">✓ Saved. Works with no signal</div>`;
  return `<div class="savel" data-jobdl="${id}"><button type="button" data-dljob="${id}">${m.pinned?'Save the new files':'Save for no signal'} (${fmtBytes(m.totalBytes)})</button></div>`}
 const A_IC={guide:'cube',pdf:'pdf',video:'video',manual:'book',image:'photo'};
 function offFilesCard(j){
