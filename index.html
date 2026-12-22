@@ -910,7 +910,7 @@ const lines=s=>String(s||'').replace(/([.?!])\s+/g,'$1\n').split('\n').map(x=>x.
 /* the office notes carry two fixed lines: "PAYMENT: ..." and "REBATE: ..." */
 function moneyOf(j){const n=String(j.office_notes||''),g=k=>{const m=n.match(new RegExp('^\\s*'+k+'\\s*:\\s*(.+)$','mi'));return m?m[1].trim():''},amt=s=>(s.match(/\$[\d,]+(?:\.\d\d)?/)||[''])[0],p=g('PAYMENT'),r=g('REBATE');
  const paid=/paid in full|already paid|nothing to collect|no balance|zero balance/i.test(p)&&!/not paid/i.test(p),no=/^(no\b|none)/i.test(r);
- return{pay:p?{txt:p,amt:amt(p),paid,st:paid?'paid':'not paid yet'}:null,reb:r?{txt:r,amt:no?'':amt(r),no,st:no?'no rebate':/photo/i.test(r)?'take photos':'yes'}:null}}
+ return{pay:p?{txt:p,amt:amt(p),paid,st:paid?'paid ✓':/\bcollect\b/i.test(p)?'collect today':'not paid yet'}:null,reb:r?{txt:r,amt:no?'':amt(r),no,st:no?'no rebate':/paper|form/i.test(r)?'paper + photos':/photo/i.test(r)?'take photos':'yes'}:null}}
 const stopOf=j=>{const n=((j.steps||[])[0]||{}).note;return n&&n.tone==='stop'?n.text:''};
 const stepAt=j=>(j.steps||[]).findIndex((_,i)=>!stepDone(j,i));
 const mapsUrl=j=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(j.address||j.city||'')}`;
