@@ -332,14 +332,18 @@ details.more{margin-top:14px}details.more summary{cursor:pointer;font-weight:700
 .btn.small.drive{background:#1D4ED8;color:#fff;box-shadow:0 3px 0 #1E40AF}
 .fview{position:fixed;inset:0;z-index:95;background:#0B1929;display:flex;flex-direction:column}
 .fvhdr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff22}
-.fvhdr .fvtit{flex:1;min-width:0;font:700 16px var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fvhdr .fvtit{flex:1;min-width:0;font:800 18px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fvhdr .fvact{display:flex;gap:8px;align-items:center}
-.fvhdr button,.fvhdr a{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid #ffffff30;background:#ffffff18;color:#fff;font:700 14px var(--body);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.fvhdr button,.fvhdr a{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff18;color:#fff;font:700 14px var(--body);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
 .fvbody{flex:1;display:flex;flex-direction:column;background:#000;overflow:hidden}
 .fvbody iframe{flex:1;width:100%;height:100%;border:0;background:#fff}
 .fvbody video{flex:1;width:100%;height:100%;max-height:100%;background:#000}
+.fvbody.pdfv{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#33414F;padding:8px}
+.pg{background:#fff;margin:0 auto 10px;border-radius:4px;overflow:hidden;max-width:900px}.pg canvas{display:block;width:100%;height:auto}
+.fvwait{color:#fff;text-align:center;margin:auto;font-size:18px}
+.fvfoot span{flex:1}
 .fvfoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--navy);color:#cfdbe6;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff22}
-.fvfoot a,.fvfoot button{padding:8px 14px;border-radius:10px;border:0;background:var(--teal);color:#fff;font:700 14px var(--cond);text-decoration:none;cursor:pointer}
+.fvfoot a,.fvfoot button{padding:11px 16px;border-radius:12px;border:0;background:#ffffff1f;color:#fff;font:700 15px var(--body);text-decoration:none;cursor:pointer}
 
 /* --- Simplified Main Screen: Workplace Distance, Weather & 2x2 Action Grid (v13) --- */
 .tripwx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -1061,10 +1065,22 @@ function vMissing(){return page({nav:'today',title:'Not found',body:'<div class=
 
 /* ---------- wiring ---------- */
 function tiltAll(){$$('[data-tilt],#stage').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*8}deg) rotateX(${(el.id==='stage'?9:0)-y*8}deg) translateZ(0)`});el.addEventListener('pointerleave',()=>el.style.transform='')})}
+/* PDF pages as pictures: phones show only page 1 of a PDF inside a frame */
+const PJ='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';let pdfLib=null;
+const loadPdfLib=()=>pdfLib||(pdfLib=new Promise((res,rej)=>{const x=document.createElement('script');x.src=PJ;x.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PJ.replace('pdf.min','pdf.worker.min');res(window.pdfjsLib)};x.onerror=()=>{pdfLib=null;rej(new Error('no PDF viewer'))};document.head.append(x)}));
+async function pdfPages(box,url){
+ const [lib,buf]=await Promise.all([loadPdfLib(),fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()})]);
+ const doc=await lib.getDocument({data:buf}).promise,vp=(await doc.getPage(1)).getViewport({scale:1});box.innerHTML='';box.classList.add('pdfv');
+ const draw=async el=>{if(el.dataset.on)return;el.dataset.on='1';const pg=await doc.getPage(+el.dataset.n),w=el.clientWidth||360,v=pg.getViewport({scale:w/pg.getViewport({scale:1}).width*Math.min(3,(window.devicePixelRatio||1)*1.300)}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;el.style.aspectRatio=`${v.width}/${v.height}`;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(el.dataset.on)el.replaceChildren(c)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)draw(e.target).catch(()=>{});else if(doc.numPages>12){delete e.target.dataset.on;e.target.replaceChildren()}}),{root:box,rootMargin:'900px 0px'});
+ for(let n=1;n<=doc.numPages;n++){const p=document.createElement('div');p.className='pg';p.dataset.n=n;p.style.aspectRatio=`${vp.width}/${vp.height}`;p.setAttribute('role','img');p.setAttribute('aria-label',`Page ${n} of ${doc.numPages}`);box.append(p);io.observe(p)}
+ return doc.numPages}
 function openFileViewer(it,srcUrl,startSec){
  const off=srcUrl.startsWith('offline-file/'),seek=+(startSec!=null?startSec:it.start)||0,v=document.createElement('div');v.className='fview';
  const isV=it.kind==='video'||/\.mp4$/i.test(it.name||'');
- v.innerHTML=`<div class="fvhdr"><span class="fvtit">${esc(it.title||it.name||'File')}</span><div class="fvact"><a href="${esc(srcUrl)}" target="_blank" rel="noopener">New tab</a><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save</a><button type="button" data-fvx>Close</button></div></div><div class="fvbody">${isV?`<video controls playsinline preload="metadata" src="${esc(srcUrl)}"></video>`:`<iframe title="${esc(it.title||'Viewer')}" src="${esc(srcUrl)}"></iframe>`}</div><div class="fvfoot"><span>${off?'✓ Saved on this phone':'Tap Save on the job to open it with no signal'}</span><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save to Phone Files</a></div>`;
+ const isP=!isV&&/pdf/i.test((it.mime||'')+(it.name||''))&&matchMedia('(pointer:coarse)').matches,ti=String(it.title||it.name||'File').replace(/^\d\.\s*/,'');
+ v.innerHTML=`<div class="fvhdr"><span class="fvtit">${esc(ti)}</span><div class="fvact"><button type="button" data-fvx>Close</button></div></div><div class="fvbody">${isV?`<video controls playsinline autoplay preload="metadata" src="${esc(srcUrl)}"></video>`:isP?'<p class="fvwait">Opening the pages…</p>':`<iframe title="${esc(ti)}" src="${esc(srcUrl)}"></iframe>`}</div><div class="fvfoot"><span data-fvs>${off?'✓ Saved on this phone':''}</span><a href="${esc(srcUrl)}" target="_blank" rel="noopener">New tab</a><a href="${esc(srcUrl)}" download="${esc(it.name||'file')}">Save</a></div>`;
+ if(isP){const bx=v.querySelector('.fvbody');pdfPages(bx,srcUrl).then(n=>{v.querySelector('[data-fvs]').textContent=`${n} page${n>1?'s':''}. Swipe up`}).catch(()=>{bx.innerHTML=`<iframe title="${esc(ti)}" src="${esc(srcUrl)}"></iframe>`})}
  v.querySelector('[data-fvx]').onclick=()=>{v.remove();if(srcUrl.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(srcUrl),1000)};
  const ve=isV?v.querySelector('video'):null;if(ve&&seek>0)ve.addEventListener('loadedmetadata',()=>{try{if(seek<ve.duration)ve.currentTime=seek}catch(_){}},{once:true});
  document.body.append(v);
