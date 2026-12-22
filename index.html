@@ -890,7 +890,7 @@ function shotsHtml(j){const L=SH.job===j.id?SH.local:[],C=SH.job===j.id?SH.cloud
  ${b?`<div class="tl c1" role="status">${i2('sync')}<span class="tx"><b>${esc(b.t)}</b><small>Keep the app open</small></span><span class="tlbar"><i style="width:${b.p}%"></i></span></div>`
   :`${not?btn('c7','truck','Send to ServiceTitan',`${not} picture${not>1?'s':''}, 20 at a time`,'data-shsend'):''}${wait.length?btn('c6','save',`Upload ${wait.length} to the app`,'Use Wi-Fi','data-shup'):''}`}</div>
  ${SH.err?`<div class="note stop">${esc(SH.err)}</div>`:''}
- ${want?`<div class="note warn"><b>${want} waiting for ServiceTitan.</b> Your PC sends them. Keep the PC on.</div>`:''}${sent?`<div class="note go"><b>${sent} in ServiceTitan ✓</b></div>`:''}
+ ${want?`<div class="note warn"><b>${want} waiting for ServiceTitan.</b> Tell Claude: send my photos. Your PC must be on.</div>`:''}${sent?`<div class="note go"><b>${sent} in ServiceTitan ✓</b></div>`:''}
  ${n?`<div class="shgrid">${wait.map(x=>`<div class="sh"><button type="button" data-shv="${x.id}"><img src="${shUrl(x.id,x.t)}" alt="Picture on this phone"></button><span class="sb">on phone</span><button type="button" class="sx" data-shdel="${x.id}" aria-label="Delete this picture">✕</button></div>`).join('')}${C.slice().reverse().map(x=>{const l=thumb.get(x.id);return `<div class="sh"><button type="button" data-shv="${x.id}">${l?`<img src="${shUrl(x.id,l.t)}" alt="Uploaded picture">`:`<img data-shc="${esc(x.path)}" alt="Uploaded picture">`}</button><span class="sb ${x.st==='sent'?'g':x.st==='want'?'y':x.st==='error'?'r':'b'}">${x.st==='sent'?'ServiceTitan ✓':x.st==='want'?'waiting':x.st==='error'?'try again':'uploaded ✓'}</span></div>`}).join('')}</div>`:'<p class="empty">Take pictures with your phone like always. Then tap Add pictures and pick them all.</p>'}`}
 function shotsPaint(j){const b=$('#shots');if(!b||SH.job!==j.id)return;b.innerHTML=shotsHtml(j);wireShots(j,true)}
 /* move the counter without drawing all pictures again */
@@ -905,7 +905,7 @@ async function shotsUpload(j){const up=new Set(SH.cloud.map(x=>x.id)),q=SH.local
  const work=async()=>{while(q.length){const x=q.shift();let ok=false;for(let a=0;a<3&&!ok;a++){try{await one(x);ok=true}catch(e){bad=e.message||String(e);if(/Signed out|100 pictures/.test(bad)||!navigator.onLine)break;await sleep(900*(a+1))}}if(ok)done++;say()}};
  await Promise.all([work(),work(),work()]);SH.busy=null;try{wl&&wl.release()}catch(_){}
  SH.local=(await SDB.job(j.id)).sort((a,b)=>a.at-b.at);if(done<tot)SH.err=`${tot-done} did not upload (${bad}). They are safe on this phone. Tap again.`;else toast(`${tot} picture${tot>1?'s':''} uploaded ✓`);shotsPaint(j);return done===tot}
-async function shotsSend(j){if(SH.busy)return;if(!await shotsUpload(j))return;SH.busy={t:'Sending to your PC',p:100};shotsPaint(j);let r;try{r=await within(api.rpc('fb_shots_send',{tok:TOK(),job:j.id}),20000)}catch(e){r={error:e}}SH.busy=null;if(r.error){SH.err='Not sent: '+r.error.message+'. Tap again.'}else{SH.cloud.forEach(x=>{if(x.st==='none'||x.st==='error')x.st='want'});store.set('fb-shots-'+j.id,SH.cloud);toast('Done. Your PC puts them in ServiceTitan')}shotsPaint(j)}
+async function shotsSend(j){if(SH.busy)return;if(!await shotsUpload(j))return;SH.busy={t:'Getting them ready',p:100};shotsPaint(j);let r;try{r=await within(api.rpc('fb_shots_send',{tok:TOK(),job:j.id}),20000)}catch(e){r={error:e}}SH.busy=null;if(r.error){SH.err='Not sent: '+r.error.message+'. Tap again.'}else{SH.cloud.forEach(x=>{if(x.st==='none'||x.st==='error')x.st='want'});store.set('fb-shots-'+j.id,SH.cloud);toast('Ready. Now tell Claude: send my photos')}shotsPaint(j)}
 async function shotsAdd(j,files){const up=new Set(SH.cloud.map(x=>x.id)),room=MAXSH-SH.cloud.length-SH.local.filter(x=>!up.has(x.id)).length,fs=[...files].slice(0,Math.max(0,room)),tot=fs.length;let n=0,bad=0;askPersist();SH.err='';
  for(const f of fs){SH.busy={t:`Adding ${n+1} of ${tot}`,p:n/tot*100};if(n)shotsTick(j);else shotsPaint(j);try{const g=await shotJpg(f);await SDB.put({id:newId(),job:j.id,at:f.lastModified||Date.now(),b:g.b,t:g.t})}catch(e){bad++;SH.err=/storage|quota/i.test(e.message)?'The phone storage is full.':''}n++}
  SH.busy=null;SH.local=(await SDB.job(j.id)).sort((a,b)=>a.at-b.at);if(bad)SH.err=(SH.err+` ${bad} picture${bad>1?'s':''} could not be added.`).trim();if(files.length>tot)SH.err=(SH.err+` Only ${MAXSH} pictures fit for one job. ${files.length-tot} were left out.`).trim();shotsPaint(j)}
@@ -1068,7 +1068,7 @@ function vHelp(){const fold=(t,b,op)=>`<details class="card"${op?' open':''}><su
   how('play','Violet: watch the video','Look at it before you start.'),
   how('dollar','Green: the money','Collect a payment? Do rebate papers? Tap to see.'),
   how('steps','Black: start the steps','One small thing at a time. Tap <b>Done</b> after each.'),
-  how('camera','My photos','Add up to 100 pictures. Then one tap sends them all to ServiceTitan.'),
+  how('camera','My photos','Add up to 100 pictures. Tap Send, then tell Claude: send my photos.'),
   how('stopr','Red stop sign','Do not go on. Call Dylan.'),
   `<a class="btn" href="#today" style="min-height:62px;font-size:20px">Show my job</a>`,
   isApp()?'':fold('Put this app on your phone',installCard(true)),
